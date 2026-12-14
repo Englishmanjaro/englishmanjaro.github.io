@@ -258,6 +258,9 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 .opt.is-correct{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
 .q.right{border-color:var(--ok);background:var(--ok-soft)}
 .q.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-wrong{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad)}
+.q.need{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.btn.closeb{margin-left:auto}
 .q .res{font-size:13.5px;margin-top:8px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .btn{border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px}
@@ -1045,10 +1048,12 @@ function openSt(id,from){
   sheet.innerHTML=`<button class="close" type="button" aria-label="Закрыть">×</button>
     <div class="crumb">Остановка ${s.no+1} · ${esc(HOUSE[s.no].n)}</div><h3 id="sheetTitle">${esc(s.name)}</h3>${body}
     <div class="actions"><button class="btn primary" type="button" id="check">Проверить</button><span class="score" id="score" aria-live="polite"></span><span style="flex:1"></span>
-    <button class="btn ${done.has(id)?'done':'ghost'}" type="button" id="toggleDone">${done.has(id)?'✓ Пройдена':'Отметить как пройденную'}</button></div>`;
-  sheet.querySelector('.close').onclick=closeSt;
+    <button class="btn ${done.has(id)?'done':'ghost'}" type="button" id="toggleDone">${done.has(id)?'✓ Пройдена':'Отметить как пройденную'}</button></div>
+    <div class="actions"><button class="btn ghost closeb" type="button" data-close>Закрыть остановку</button></div>`;
+  sheet.querySelector('.close').onclick=closeSt; sheet.querySelector('[data-close]').onclick=closeSt;
   sheet.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{say(b.dataset.say);}));
-  sheet.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+  sheet.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('is-correct','is-wrong');});
+    const q=g.closest('.q'); q.classList.remove('need','right','wrong'); q.querySelector('.res').hidden=true;}));
   sheet.querySelectorAll('.wslink').forEach(b=>b.onclick=()=>openWs(b.dataset.ws,lastFocus));
   sheet.querySelector('#check').onclick=()=>check(s);
   sheet.querySelector('#toggleDone').onclick=()=>setDone(id,!done.has(id));
@@ -1059,11 +1064,18 @@ function setDone(id,v){
   const b=sheet.querySelector('#toggleDone'); if(b){b.className='btn '+(v?'done':'ghost');b.textContent=v?'✓ Пройдена':'Отметить как пройденную';}
 }
 function check(s){
+  const boxes=s.quiz.map((q,i)=>sheet.querySelector(`.q[data-i="${i}"]`));
+  const empty=boxes.filter(b=>!b.querySelector('.opt[aria-pressed="true"]'));
+  boxes.forEach(b=>b.classList.toggle('need',empty.includes(b)));
+  if(empty.length){
+    sheet.querySelector('#score').textContent=`Сначала выберите ответ в каждом вопросе. Осталось: ${empty.length}`;
+    empty[0].scrollIntoView({behavior:'smooth',block:'center'}); return;
+  }
   let right=0;
   s.quiz.forEach((q,i)=>{
     const box=sheet.querySelector(`.q[data-i="${i}"]`); const sel=box.querySelector('.opt[aria-pressed="true"]'); const ok=!!sel&&+sel.dataset.j===q[2];
     if(ok) right++;
-    box.querySelectorAll('.opt').forEach(o=>o.classList.toggle('is-correct',+o.dataset.j===q[2]));
+    box.querySelectorAll('.opt').forEach(o=>{o.classList.toggle('is-correct',+o.dataset.j===q[2]); o.classList.toggle('is-wrong',o===sel&&!ok);});
     box.classList.toggle('right',ok); box.classList.toggle('wrong',!ok);
     const w=WORD[q[0].toLowerCase()]; const res=box.querySelector('.res'); res.hidden=false;
     res.innerHTML=(ok?'<b>Верно.</b> ':`<b>Правильно: ${esc(q[1][q[2]])}.</b> `)+(w?`[${esc(w.ipa)}]`:'');
@@ -1173,8 +1185,9 @@ function openWs(id,from){
     <div class="ws-box"><b>Проверьте себя.</b> ${esc(w.check)}</div>
     <div class="ws-box bad"><b>Частая ошибка.</b> ${esc(w.bad)}</div>
     <h4>Послушайте и повторите</h4><div class="chips">${PW(w.words).map(chipW).join('')}</div>${pairs}
-    ${HAS_TTS?'':'<p class="noaudio">Озвучка в этом браузере недоступна.</p>'}`;
-  sheet.querySelector('.close').onclick=closeSt;
+    ${HAS_TTS?'':'<p class="noaudio">Озвучка в этом браузере недоступна.</p>'}
+    <div class="actions"><button class="btn ghost closeb" type="button" data-close>Закрыть мастерскую</button></div>`;
+  sheet.querySelector('.close').onclick=closeSt; sheet.querySelector('[data-close]').onclick=closeSt;
   sheet.querySelectorAll('.ws-pick button').forEach(b=>b.onclick=()=>{openWs(b.dataset.ws);sheet.querySelector(`.ws-pick button[data-ws="${b.dataset.ws}"]`).focus();});
   sheet.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.say)));
   const pz=sheet.querySelector('.ws-pause'), svg=sheet.querySelector('svg.mo');
