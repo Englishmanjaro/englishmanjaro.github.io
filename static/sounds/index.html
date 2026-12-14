@@ -109,11 +109,15 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 .sign{transform-origin:89.5px 60px} .gatebar{transform-origin:19.5px 76px} .ring{transform-origin:50px 24px} .flag-w{transform-origin:50px 5px}
 .dog{transform-origin:50px 88px} .hydra{transform-origin:49px 94px} .fire{transform-origin:50% 100%} .say-b{transform-origin:70% 100%}
 .halo{opacity:.28}
+/* Small house animations always play (the user's choice, 2026-12-14): they are tiny and calm.
+   Only the big movements across the map (clouds, river) follow the device's "reduce motion" setting. */
 @media (prefers-reduced-motion:no-preference){
-  .house .blades{animation:spin 24s linear infinite}
-  .house .boo{animation:bob 4.5s ease-in-out infinite}
   .cloud{animation:drift 46s ease-in-out infinite alternate}
   .river-hi{animation:flow 11s linear infinite} .river-hi.f2{animation:flow2 10s linear infinite}
+}
+@media all{
+  .house .blades{animation:spin 24s linear infinite}
+  .house .boo{animation:bob 4.5s ease-in-out infinite}
   .puff{animation:puff 5.2s linear infinite;animation-delay:calc(var(--i)*-1.3s)}
   .fire{animation:fire 1.3s ease-in-out infinite}
   .sign{animation:swing 3.6s ease-in-out infinite;--a:9deg}
@@ -314,7 +318,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 .btn.done{background:var(--ok);color:var(--surface)}
 .score{font-family:var(--f-mono);font-size:14px}
 .noaudio{font-size:13px;color:var(--muted);margin:10px 0 0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.gate-arm){transition:none!important}}
 @media (max-width:560px){.panel,.sheet{padding:18px 16px}}
 </style>
 
