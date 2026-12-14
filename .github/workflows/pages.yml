@@ -26,10 +26,10 @@ jobs:
           python-version: "3.12"
       - name: Build the student map
         run: python3 build.py --site _site
-      - name: Add the sound village (static page, copied from grammar-map/sounds/index.html)
+      - name: Add the sound village (static page + recorded audio, copied from grammar-map/sounds/)
         run: |
           mkdir -p _site/sounds
-          cp static/sounds/index.html _site/sounds/index.html
+          cp -r static/sounds/. _site/sounds/
       - name: Check that no teacher build slipped in
         run: |
           grep -q "const TEACHER = false;" _site/index.html

@@ -127,6 +127,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
   .hydra{animation:sway 5.4s ease-in-out infinite;animation-delay:calc(var(--i)*-1.9s)}
   .ring{animation:swing 2.4s ease-in-out infinite;--a:20deg} .wave-b{animation:ringout 1.2s ease-out infinite;animation-delay:calc(var(--i)*.22s)}
   .flag-w{animation:wind 2.8s ease-in-out infinite}
+  .house:not(.open) .gate-lamp{animation:lamp 1.6s ease-in-out infinite} .house:not(.open) .gate-halo{animation:lamphalo 1.6s ease-in-out infinite}
   .tune{animation:tune 4.8s ease-out infinite;animation-delay:calc(var(--i)*-1.6s)} .horn{animation:horn 2.4s ease-in-out infinite}
 }
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -149,6 +150,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 @keyframes ringout{0%{opacity:0;transform:scaleX(.9)}35%{opacity:1}100%{opacity:0;transform:scaleX(1.08)}}
 @keyframes tune{0%{opacity:0;transform:translate(0,4px) scale(.6)}15%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translate(14px,-30px) scale(1.15)}}
 @keyframes horn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes lamp{0%,100%{opacity:1}50%{opacity:.35}} @keyframes lamphalo{0%,100%{transform:scale(.7);opacity:.1}50%{transform:scale(1.25);opacity:.45}}
 @keyframes wind{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(.86) skewY(7deg)}}
 
 .house{cursor:pointer}
@@ -281,6 +283,17 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 @keyframes moair{to{stroke-dashoffset:-11}} @keyframes movoice{50%{transform:translateY(-1.5px)}}
 .house.workshop .badge circle{fill:var(--ws)} .house.workshop .bn{fill:#fff;font-size:15px} .house.workshop .pill rect{stroke:var(--ws)}
 .st.ws{border-color:var(--ws)} .st.ws .no{color:var(--ws)}
+.house.gate .badge circle{fill:var(--accent)} .house.gate .bn{fill:var(--accent-ink);font-size:14px} .house.gate .pill rect{stroke:var(--accent);stroke-width:2}
+.gate-arm{transform-box:fill-box;transform-origin:0% 50%;transition:transform 1.4s cubic-bezier(.3,1.4,.5,1)} .house.open .gate-arm{transform:rotate(-80deg)}
+.gate-lamp{transform-box:fill-box;transform-origin:center} .gate-halo{transform-box:fill-box;transform-origin:center;opacity:.3}
+.house.open .gate-lamp{fill:#5CC48A} .house.open .gate-halo{fill:#5CC48A}
+.st.gt{border-color:var(--accent)} .st.gt .no{color:var(--accent)}
+.trial{font-size:19px;line-height:1.8;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:14px 0}
+.trial h5{font-family:var(--f-display,inherit);font-size:21px;margin:0 0 10px} .trial p{margin:0 0 12px} .trial p:last-child{margin:0}
+.gate-st{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.gate-st.ok{background:var(--ok-soft);border:1px solid var(--ok);border-radius:12px;padding:12px 14px}
+.btn.armed{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (max-width:560px){.trial{font-size:17.5px;padding:14px 16px}}
 :root{--ws:#3F8580} @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ws:#5BA9A2}} :root[data-theme="dark"]{--ws:#5BA9A2}
 .tune{transform-box:fill-box;transform-origin:center;opacity:0} .horn{transform-box:fill-box;transform-origin:100% 0}
 .wslink{border:1.5px solid var(--ws);color:var(--ws);background:var(--surface);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px}
@@ -354,10 +367,11 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 
   <footer class="note">
     <p><b>Про транскрипцию.</b> Русские буквы дают только приближение. Звёздочка (*) значит, что в русском такого звука нет: ориентируйтесь на звук, а не на буквы. Международная транскрипция показана в квадратных скобках, произношение британское.</p>
-    <p><b>Про озвучку.</b> Слова озвучивает ваш браузер, качество зависит от устройства. Чтобы сверить слово, нажмите значок словаря рядом с ним в зале бунтарей.</p>
+    <p><b>Про озвучку.</b> Все слова записаны заранее одним британским голосом, поэтому звучат одинаково на любом телефоне. Чтобы сверить слово с живым диктором, нажмите значок словаря рядом с ним в зале бунтарей.</p>
     <p><b>Ваш прогресс</b> хранится только в этом браузере. <button class="reset" id="reset" type="button">Сбросить отметки</button></p>
   </footer>
   <p class="credit">© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</p>
+  <p class="credit">Voice: Cori (Piper TTS), trained on the Hi-Fi TTS dataset by NVIDIA, CC BY 4.0; recordings by Cori Samuel for LibriVox.</p>
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -513,14 +527,32 @@ const K1='sound-village-done-v1',K2='sound-village-known-v1',K3='sound-village-r
 const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'));}catch(e){return new Set();}};
 const store=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]));}catch(e){}};
 let done=load(K1), known=load(K2), showRu=true;
+const K4='sound-village-gate-v1'; let gateOpen=false; try{gateOpen=localStorage.getItem(K4)==='1';}catch(e){}
 try{ showRu = localStorage.getItem(K3)!=='0'; }catch(e){}
 
 /* audio */
-const HAS_TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+/* Every word is pre-recorded (Piper, voice Cori) in audio/<word>.wav, so it sounds the same on any phone and browser.
+   A copy opened from disk without the audio folder takes the files from the site; the browser voice is the last resort. */
+const HAS_SPEECH = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+const HAS_TTS = true;
+const AUDIO_BASES=['audio/','https://englishmanjaro.github.io/sounds/audio/']; let audioBase=0, player=null;
+const slugW=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let voices=[];
-if(HAS_TTS){ const lv=()=>{try{voices=speechSynthesis.getVoices();}catch(e){}}; lv(); try{speechSynthesis.addEventListener('voiceschanged',lv);}catch(e){} }
+if(HAS_SPEECH){ const lv=()=>{try{voices=speechSynthesis.getVoices();}catch(e){}}; lv(); try{speechSynthesis.addEventListener('voiceschanged',lv);}catch(e){} }
 function say(text){
-  if(!HAS_TTS) return;
+  try{ if(HAS_SPEECH) speechSynthesis.cancel(); }catch(e){}
+  if(player){ player.pause(); player=null; }
+  const tryAt=i=>{
+    if(i>=AUDIO_BASES.length){ speak(text); return; }
+    const a=new Audio(AUDIO_BASES[i]+slugW(text)+'.wav'); let failed=false; player=a;
+    const fail=()=>{ if(failed||player!==a) return; failed=true; tryAt(i+1); };
+    a.addEventListener('error',fail); a.addEventListener('playing',()=>{audioBase=i;},{once:true});
+    const p=a.play(); if(p&&p.catch) p.catch(e=>{ if(e&&e.name!=='NotAllowedError') fail(); });
+  };
+  tryAt(audioBase);
+}
+function speak(text){
+  if(!HAS_SPEECH) return;
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
@@ -734,6 +766,19 @@ const ART={
     <g class="horn"><path d="M73 42 Q80 38 85 30 L88 18 Q99 22 97 33 L87 35 Q81 41 76 45Z" fill="#E2B34A"/><path d="M88 18 Q99 22 97 33 Q91 31 88 18Z" fill="#7A5A28"/><path d="M78 41 Q83 36 86 31" fill="none" stroke="#FFF3C9" stroke-width="1" opacity=".8"/></g>
     ${['♪','θ','ŋ'].map((t,i)=>`<text class="tune" style="--i:${i}" x="${96+i*2}" y="${16-i*3}" font-size="${i?11:13}" fill="#5B4B8F" ${ATX}>${t}</text>`).join('')}
   </g>`,
+  gate:`<g ${INK}>
+    <ellipse cx="22" cy="95" rx="9" ry="2.6" fill="#A89E8B"/><ellipse cx="80" cy="95" rx="7" ry="2.2" fill="#A89E8B"/>
+    <circle class="gate-halo" cx="22" cy="44" r="11" fill="#F2C36B" stroke="none"/>
+    <rect x="19" y="52" width="7" height="43" fill="#8E6440"/><rect x="23" y="52" width="3" height="43" ${SH}/>
+    <path d="M17 52 H28 L26 48 H19Z" fill="#6E4C30"/>
+    <rect x="18" y="38" width="9" height="10" rx="2" fill="#3D3430"/><circle class="gate-lamp" cx="22.5" cy="43" r="3.2" fill="#F2C36B"/>
+    <path d="M16.5 38 H28.5 L22.5 33Z" fill="#3D3430"/>
+    <rect x="78" y="74" width="5" height="21" fill="#8E6440"/><path d="M76 68 L79 75 M85 68 L82 75" fill="none" stroke-width="1.8"/>
+    <g class="gate-arm"><rect x="26" y="66" width="58" height="6" rx="2" fill="#F7F0DE"/>
+      ${[34,46,58,70].map(x=>`<path d="M${x} 66 h6 l-3 6 h-6Z" fill="#C8473D" stroke="none"/>`).join('')}
+      <rect x="26" y="66" width="58" height="6" rx="2" fill="none"/></g>
+    <circle cx="22.5" cy="69" r="3.6" fill="#B98A2C"/>
+  </g>`,
   bell:`<g ${INK}>
     <path d="M30 96 L32 46 H68 L70 96Z" fill="#E6DAC0"/><path d="M58 46 H68 L70 96 H59Z" ${SH}/>
     <path d="M31 72 H69.4 M30.6 84 H69.8 M38 60 V72 M46 72 V84 M62 72 V84 M36 84 V90 M64 60 V72" fill="none" stroke-width=".7" opacity=".55"/>
@@ -768,13 +813,17 @@ const HOUSE=[
 
 const TOWER={k:'tower',n:'Башня бунтарей',s:'все исключения'};
 const WORKSHOP={k:'workshop',n:'Мастерская звуков',s:'как поставить звук'};
+const GATE={k:'gate',n:'Испытание',s:'текст для чтения вслух'};
 
 /* Layouts: one gently winding road that ends at the foot of the mountain.
    Desktop: left → right; phone: bottom → top, so the whole map fits the screen width. */
 const PHONE=matchMedia('(max-width:700px)');
 const hillBack=x=>260+8*Math.sin(x/170+1), hillFront=x=>304+7*Math.sin(x/205+2.2);
 function layout(){
-  const items=[...HOUSE.map((h,i)=>({...h,s:h.sub||ST[i].name,i})),{...TOWER,i:-1},{...WORKSHOP,i:-2}];
+  const items=[...HOUSE.map((h,i)=>({...h,s:h.sub||ST[i].name,i})),{...TOWER,i:-1},{...WORKSHOP,i:-2},{...GATE,i:-3}];
+  // the barrier stands across the road just before the mountain; its signboard goes beside the road
+  const gateAt=(pts,y,pill)=>{ const g=items[14], c=curve(pts), p=c.reduce((a,b)=>Math.abs(b[1]-y)<Math.abs(a[1]-y)?b:a);
+    g.x=p[0]; g.y=p[1]; g.side='road'; g.pillAt=pill; g.spur=[[g.x,g.y],[g.x,g.y-1]]; };
   if(!PHONE.matches){
     const W=1640,H=925, ry=x=>612+20*Math.sin((x-40)/150), pts=[];
     for(let x=-130;x<=1130;x+=45) pts.push([x,ry(x)]);
@@ -786,6 +835,7 @@ function layout(){
       h.spur = h.side==='above' ? [[h.x,h.y],[h.x,r]]
         : h.side==='below' ? [[h.x-70,ry(h.x-70-dx)],[h.x-84,r+70],[h.x-84,r+130],[h.x-66,y-8],[h.x-30,y],[h.x,y]]
         : [[1386,530],[1420,y+2],[1462,y],[h.x,y]]; });
+    gateAt(pts,352,[168,-40]);
     return {phone:false,W,H,items,pts,sc:1.35,mt:{x:1342,y:74,k:1.14},
       river:[[1140,hillBack(1140)],[1085,300],[980,326],[870,322],[750,338],[620,352],[480,338],[340,350],[200,346],[70,350],[-40,356]],rw:[4,30],
       clouds:[[160,92,1.15],[460,58,.8],[740,112,1],[970,52,.7],[1550,104,.75]]};
@@ -795,6 +845,7 @@ function layout(){
   for(let y=H+40;y>=470;y-=25) pts.push([rx(y),y]);
   pts.push([268,425],[294,372],[318,322],[322,284],[320,hillBack(320)-2]);
   items.forEach((h,k)=>{ if(k===13) k=-1; h.y=y0-100*k; h.side=k%2?'right':'left'; h.x=h.side==='left'?130:390; const y=h.y-3; h.spur=[[rx(y-10),y-10],[(rx(y)+h.x)/2,y],[h.x,y]]; });
+  gateAt(pts,352,[-176,-54]);
   return {phone:true,W,H,items,pts,sc:1.12,mt:{x:322,y:78,k:.9},
     river:[[398,hillBack(398)],[392,296],[430,328],[474,352],[512,372],[560,378]],rw:[4,26],
     clouds:[[80,118,.7],[455,60,.6],[198,108,.4]]};
@@ -925,19 +976,19 @@ function drawDecor(){
   box.innerHTML=out.sort((a,b)=>a[0]-b[0]).map(o=>o[1]).join('');
 }
 function houseEl(h){
-  const isTower=h.i<0, isWs=h.i===-2, s=isTower?null:ST[h.i], {phone,sc}=LAY;
+  const isWs=h.i===-2, isGate=h.i===-3, isTower=h.i===-1, sp=h.i<0, s=sp?null:ST[h.i], {phone,sc}=LAY;
   const el=document.createElementNS(NS,'g');
-  const isDone=!isTower&&done.has(s.id);
-  el.setAttribute('class','house'+(isWs?' workshop':isTower?' tower':'')+(!isTower&&s.lair?' lair':'')+(isDone?' done':''));
+  const isDone=isGate?gateOpen:!sp&&done.has(s.id);
+  el.setAttribute('class','house'+(isWs?' workshop':isTower?' tower':isGate?' gate':'')+(!sp&&s.lair?' lair':'')+(isDone?' done':'')+(isGate&&gateOpen?' open':''));
   el.setAttribute('transform',`translate(${h.x},${h.y.toFixed(1)})`);
   el.setAttribute('tabindex','0'); el.setAttribute('role','button');
-  el.setAttribute('aria-label',isWs?'Мастерская звуков: как поставить трудные звуки':isTower?'Башня бунтарей: все исключения':`Остановка ${h.i+1}, ${h.n}: ${s.name}${isDone?', пройдена':''}`);
-  const ph=phone?54:47;
+  el.setAttribute('aria-label',isGate?`Испытание: прочитать текст вслух${gateOpen?', шлагбаум открыт':''}`:isWs?'Мастерская звуков: как поставить трудные звуки':isTower?'Башня бунтарей: все исключения':`Остановка ${h.i+1}, ${h.n}: ${s.name}${isDone?', пройдена':''}`);
+  const ph=phone?54:47, [px,py]=h.pillAt||[0,10]; el.dataset.px=px; el.dataset.py=py;
   el.innerHTML=`<rect x="${-52*sc}" y="${-92*sc}" width="${104*sc}" height="${92*sc+12}" fill="none" pointer-events="all"/><ellipse class="shd" cx="0" cy="0" rx="${56*sc}" ry="${5*sc}"/>
-    <g class="art"><g transform="scale(${sc}) translate(-50 -96)">${ART[h.k]}</g></g>
-    <g class="pill" transform="translate(0,10)"><rect x="-90" y="0" width="180" height="${ph}" rx="10"/><text class="pn" y="${phone?23:20}">${esc(h.n)}</text><text class="ps" y="${phone?43:37.5}">${esc(h.s)}</text></g>
-    <g class="badge" transform="translate(-90,10)"><circle r="${phone?15:13}"/><text class="bn">${isWs?'♪':isTower?'!':h.i+1}</text><path class="tick" d="M-6,0L-2,4L6,-5"/></g>`;
-  const go=isWs?(()=>openWs(null,el)):isTower?(()=>{tab('rb');document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});}):(()=>openSt(s.id,el));
+    <g class="art"><g transform="scale(${isGate?sc*1.3:sc}) translate(-50 -96)">${ART[h.k]}</g></g>
+    <g class="pill" transform="translate(${px},${py})"><rect x="-90" y="0" width="180" height="${ph}" rx="10"/><text class="pn" y="${phone?23:20}">${esc(h.n)}</text><text class="ps" y="${phone?43:37.5}">${esc(h.s)}</text></g>
+    <g class="badge" transform="translate(${px-90},${py})"><circle r="${phone?15:13}"/><text class="bn">${isGate?'★':isWs?'♪':isTower?'!':h.i+1}</text><path class="tick" d="M-6,0L-2,4L6,-5"/></g>`;
+  const go=isGate?(()=>openGate(el)):isWs?(()=>openWs(null,el)):isTower?(()=>{tab('rb');document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});}):(()=>openSt(s.id,el));
   el.addEventListener('click',go);
   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
   return el;
@@ -946,8 +997,8 @@ function houseEl(h){
 function fitPills(){
   document.querySelectorAll('#houses .house').forEach(g=>{
     const w=Math.max(...[...g.querySelectorAll('.pn,.ps')].map(t=>{try{return t.getComputedTextLength();}catch(e){return 0;}}));
-    if(w>0){const r=g.querySelector('.pill rect'),pw=w+32;r.setAttribute('x',-pw/2);r.setAttribute('width',pw);
-      g.querySelector('.badge').setAttribute('transform',`translate(${(-pw/2).toFixed(1)},9)`);}
+    if(w>0){const r=g.querySelector('.pill rect'),pw=w+32,px=+g.dataset.px||0,py=g.dataset.py===undefined?10:+g.dataset.py;r.setAttribute('x',-pw/2);r.setAttribute('width',pw);
+      g.querySelector('.badge').setAttribute('transform',`translate(${(px-pw/2).toFixed(1)},${py-1})`);}
   });
 }
 function renderHouses(){
@@ -968,10 +1019,13 @@ function renderPaneSt(){
   document.getElementById('paneSt').innerHTML='<ul class="stlist">'+ST.map(s=>`<li><button type="button" class="st${done.has(s.id)?' done':''}${s.lair?' lair':''}" data-id="${s.id}">
     <span class="no">${s.no+1}</span><span class="t">${esc(s.name)}</span><span class="mk">${done.has(s.id)?'✓ пройдена':(s.rebs.length?s.rebs.length+' бунт.':'')}</span>
     <span class="d">${esc(HOUSE[s.no].n)} · ${esc(s.d)}</span></button></li>`).join('')
+    +`<li><button type="button" class="st gt${gateOpen?' done':''}" id="gtItem"><span class="no">★</span><span class="t">Испытание у подножия</span><span class="mk">${gateOpen?'✓ шлагбаум открыт':''}</span>
+    <span class="d">Шлагбаум · связный текст с бунтарями, прочитать вслух преподавателю</span></button></li>`
     +`<li><button type="button" class="st ws" id="wsItem"><span class="no">♪</span><span class="t">Трудные звуки</span><span class="mk">${WS.length} звуков</span>
     <span class="d">Мастерская звуков · ${WS.map(w=>'['+w.ipa+']').join(' ')}: как поставить язык</span></button></li></ul>`;
   document.querySelectorAll('#paneSt .st[data-id]').forEach(b=>b.onclick=()=>openSt(b.dataset.id,b));
   document.getElementById('wsItem').onclick=e=>openWs(null,e.currentTarget);
+  document.getElementById('gtItem').onclick=e=>openGate(e.currentTarget);
 }
 let filt='';
 function renderPaneRb(){
@@ -1194,6 +1248,32 @@ function openWs(id,from){
   if(pz) pz.onclick=()=>{const on=pz.getAttribute('aria-pressed')!=='true'; on?svg.pauseAnimations():svg.unpauseAnimations(); pz.setAttribute('aria-pressed',on); pz.textContent=on?'Продолжить':'Пауза'; svg.classList.toggle('paused',on);};
   overlay.hidden=false; document.body.style.overflow='hidden'; sheet.scrollTop=0; if(!id||from) sheet.querySelector('.close').focus();
 }
+/* The final trial: a connected text full of rebels, read aloud to the teacher. No transcription, no audio: that is the point. */
+const TRIAL={title:'A Wednesday to Remember',text:[
+ 'Every Wednesday my aunt and my young cousin come to our house. Last Wednesday they came early, at half past seven. My mother made bread and soup for breakfast, and my father bought fruit, juice and chocolate.',
+ 'My cousin is only four, but he is very busy. He says he wants to be a doctor, a police officer and a chef. Once he asked me, “Do you love the whole world?” “Of course,” I said.',
+ 'After breakfast we walked through the wood to the island. The weather was great. We could hear birds, and we listened to them for an hour. Although the journey was long, nobody was tired.',
+ 'Suddenly my aunt said, “Look! A bear!” My heart stopped. But it was only a big dog. We laughed and laughed, and my cousin laughed most of all.',
+ 'In the evening I thought about our day. Honestly, it was one of my favourite days. I learned one thing: you don’t need much money to be happy. I will never forget that Wednesday.']};
+function setGate(v){ gateOpen=v; try{v?localStorage.setItem(K4,'1'):localStorage.removeItem(K4);}catch(e){} }
+function openGate(from){
+  lastFocus=from||document.activeElement; let armedG=false,tG;
+  const draw=()=>{
+    sheet.innerHTML=`<button class="close" type="button" aria-label="Закрыть">×</button>
+    <div class="crumb">Финал Деревни звуков</div><h3 id="sheetTitle">Испытание у подножия</h3>
+    <p class="intro">За шлагбаумом начинается гора Englishmanjaro. Чтобы пройти дальше, прочитайте этот текст вслух преподавателю. В нём спрятаны бунтари со всех остановок, поэтому транскрипции и озвучки здесь нет: читайте сами. Если сомневаетесь в слове, вернитесь на его остановку или в Башню бунтарей.</p>
+    <div class="trial" lang="en"><h5>${esc(TRIAL.title)}</h5>${TRIAL.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+    ${gateOpen?`<div class="gate-st ok"><span><b>Шлагбаум открыт!</b> Текст прочитан без ошибок, путь на гору свободен.</span><a class="btn primary" href="https://englishmanjaro.github.io/" target="_blank" rel="noopener">На Englishmanjaro →</a></div>`
+      :`<div class="gate-st"><span>Шлагбаум закрыт. Когда преподаватель примет чтение, нажмите кнопку.</span><button class="btn ${armedG?'armed':'ghost'}" type="button" id="gateBtn">${armedG?'Точно? Нажмите ещё раз':'Преподаватель принял чтение: открыть шлагбаум'}</button></div>`}
+    <div class="actions"><button class="btn ghost closeb" type="button" data-close>Закрыть испытание</button></div>`;
+    sheet.querySelector('.close').onclick=closeSt; sheet.querySelector('[data-close]').onclick=closeSt;
+    const b=sheet.querySelector('#gateBtn');
+    if(b) b.onclick=()=>{ if(!armedG){armedG=true;tG=setTimeout(()=>{armedG=false;const k=sheet.scrollTop;draw();sheet.scrollTop=k;},5000);}
+      else{clearTimeout(tG);armedG=false;setGate(true);renderAll();}
+      const k=sheet.scrollTop; draw(); sheet.scrollTop=k; };
+  };
+  draw(); overlay.hidden=false; document.body.style.overflow='hidden'; sheet.scrollTop=0; sheet.querySelector('.close').focus();
+}
 function closeSt(){
   overlay.hidden=true; document.body.style.overflow=''; if(HAS_TTS){try{speechSynthesis.cancel();}catch(e){}}
   lastFocus&&lastFocus.focus&&lastFocus.focus();
@@ -1208,7 +1288,7 @@ ruT.onchange=()=>{showRu=ruT.checked;try{localStorage.setItem(K3,showRu?'1':'0')
 const reset=document.getElementById('reset'); let armed=false,armT;
 reset.onclick=()=>{
   if(!armed){armed=true;reset.classList.add('confirm');reset.textContent='Нажмите ещё раз, чтобы сбросить';armT=setTimeout(()=>{armed=false;reset.classList.remove('confirm');reset.textContent='Сбросить отметки';},4000);return;}
-  clearTimeout(armT);armed=false;done.clear();known.clear();store(K1,done);store(K2,known);renderAll();
+  clearTimeout(armT);armed=false;done.clear();known.clear();store(K1,done);store(K2,known);setGate(false);renderAll();
   reset.classList.remove('confirm');reset.textContent='Отметки сброшены';setTimeout(()=>reset.textContent='Сбросить отметки',2000);
 };
 
