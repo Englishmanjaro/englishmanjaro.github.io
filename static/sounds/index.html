@@ -1,0 +1,1205 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Деревня звуков</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a village at the foot of the grammar mountain. 13 houses along one winding road (stations), a panel with the station list and a hall of all "rebels" (exceptions); each house opens a card with patterns, rebels and a check. */
+:root{
+  --bg:#E9EFF5; --surface:#FFFFFF; --ink:#14233A; --muted:#566880; --line:#CAD6E2;
+  --accent:#E0951C; --accent-ink:#3A2600;
+  --ok:#2E8A57; --ok-soft:#E1F2E8; --bad:#BF3F38; --bad-soft:#F9E4E2;
+  --rebel:#B2446C; --rebel-soft:#F8E6ED;
+  --sky:#DCE7F1; --rock:#93A6BC; --rock-2:#B4C3D3; --rock-dark:#64798F; --snow:#FFFFFF; --cloud:#FFFFFF;
+  --meadow:#D9E8D2; --meadow-2:#C8DEC4; --sand:#EBDDB8; --sand-edge:#CDB98A; --river:#AFCFE4;
+  --wall:#FBF3E4; --wall-sh:#E9DCC4; --glow:#FFD27A; --glass:#BCD7EA; --wood:#B98557; --wood-dk:#7A5236; --stone:#C3CBD4; --stone-dk:#9CA7B4;
+  --out:#33445C; --r-red:#CF6256; --r-blue:#5584B5; --r-teal:#4C9B84; --r-gold:#E2A93B; --r-slate:#74869C; --r-purple:#7B63C4;
+  --r-lav:#BCB0EA; --r-lav-sh:#A598DA; --r-plum:#5B4B8F; --r-ghost:#948DB8; --r-ghost-sh:#7F78A6; --leaf:#7FB08E; --leaf-dk:#5E9672;
+  --f-display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1622; --surface:#16212F; --ink:#E5ECF4; --muted:#98A9BE; --line:#2A3A50;
+  --accent:#F2B245; --accent-ink:#2A1A00;
+  --ok:#5CC48A; --ok-soft:#173326; --bad:#F07A72; --bad-soft:#3A1E1D;
+  --rebel:#EE8CAE; --rebel-soft:#3A1C28;
+  --sky:#132033; --rock:#3B4F68; --rock-2:#2C3D54; --rock-dark:#55708F; --snow:#D5E1EE; --cloud:#3A4B63;
+  --meadow:#1F3430; --meadow-2:#183029; --sand:#5A5239; --sand-edge:#40392A; --river:#2F5670;
+  --wall:#4A5A6F; --wall-sh:#3A485B; --glow:#F6C260; --glass:#4B6C86; --wood:#8A6A4E; --wood-dk:#5B4230; --stone:#5F6E80; --stone-dk:#4A586A;
+  --out:#0A111B; --r-red:#C9675C; --r-blue:#5D8FC4; --r-teal:#4FA88E; --r-gold:#E8B24A; --r-slate:#7F93AB; --r-purple:#9A84E0;
+  --r-lav:#6C5FA8; --r-lav-sh:#5A4F92; --r-plum:#4A3D78; --r-ghost:#5C5780; --r-ghost-sh:#4C4870; --leaf:#3F7A5E; --leaf-dk:#2F6048; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1622; --surface:#16212F; --ink:#E5ECF4; --muted:#98A9BE; --line:#2A3A50;
+  --accent:#F2B245; --accent-ink:#2A1A00;
+  --ok:#5CC48A; --ok-soft:#173326; --bad:#F07A72; --bad-soft:#3A1E1D;
+  --rebel:#EE8CAE; --rebel-soft:#3A1C28;
+  --sky:#132033; --rock:#3B4F68; --rock-2:#2C3D54; --rock-dark:#55708F; --snow:#D5E1EE; --cloud:#3A4B63;
+  --meadow:#1F3430; --meadow-2:#183029; --sand:#5A5239; --sand-edge:#40392A; --river:#2F5670;
+  --wall:#4A5A6F; --wall-sh:#3A485B; --glow:#F6C260; --glass:#4B6C86; --wood:#8A6A4E; --wood-dk:#5B4230; --stone:#5F6E80; --stone-dk:#4A586A;
+  --out:#0A111B; --r-red:#C9675C; --r-blue:#5D8FC4; --r-teal:#4FA88E; --r-gold:#E8B24A; --r-slate:#7F93AB; --r-purple:#9A84E0;
+  --r-lav:#6C5FA8; --r-lav-sh:#5A4F92; --r-plum:#4A3D78; --r-ghost:#5C5780; --r-ghost-sh:#4C4870; --leaf:#3F7A5E; --leaf-dk:#2F6048; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.no-ru .ru{display:none!important}
+
+header.top{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:6px 0 8px;text-wrap:balance;letter-spacing:-.01em}
+.lede{max-width:60ch;color:var(--muted);margin:0}
+.side{display:grid;gap:14px;min-width:240px;flex:0 1 320px}
+.num{font-family:var(--f-display);font-size:20px;font-weight:500}
+.num small{font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .4s ease}
+.bar.rb i{background:var(--rebel)}
+.switch{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;user-select:none}
+.switch input{width:20px;height:20px;accent-color:var(--accent)}
+
+/* Map: full-width illustrated village, flat pastel shapes with a thin outline, same palette as the mountain page */
+.mapcard{background:var(--sky);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.mapscroll{position:relative}
+.mapscroll svg{display:block;width:100%;height:auto;will-change:transform}
+#mapbg{position:absolute;left:0;top:0} #map{position:relative}
+#map.rest *{animation-play-state:paused!important}
+/* Phone layout: the road runs bottom → top and the whole map fits the screen; signboards get bigger text */
+#map.ph .house .pn{font-size:19px}
+#map.ph .house .ps{font-size:15px}
+#map.ph .house .bn{font-size:15px}
+.why{font-size:14.5px;background:var(--bg);border-left:0;border-radius:10px;padding:10px 14px;margin:0 0 12px;color:var(--ink)}
+.why b{font-family:var(--f-display);font-weight:500}
+.maplegend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);padding:8px 14px 10px;background:var(--surface);border-top:1px solid var(--line)}
+.maplegend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+
+/* Map drawing: hand-drawn houses on soft Englishmanjaro landscape */
+:root{--cloud-sh:#D3E0EC;--cloud-ln:#A9BCCF;--m-back:#C3D0DD;--m-lit:#A6B7CA;--m-ink:#5C7087;--water:#9CC7DD;--water-ln:#6E9DB6;--tuft:#86AC7E;--art-f:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cloud-sh:#2E3D53;--cloud-ln:#5B708C;--m-back:#26364B;--m-lit:#46607E;--m-ink:#0D1724;--water:#3A6F8F;--water-ln:#22485F;--tuft:#4B7A5F;--art-f:brightness(.86) saturate(.95)}}
+:root[data-theme="dark"]{--cloud-sh:#2E3D53;--cloud-ln:#5B708C;--m-back:#26364B;--m-lit:#46607E;--m-ink:#0D1724;--water:#3A6F8F;--water-ln:#22485F;--tuft:#4B7A5F;--art-f:brightness(.86) saturate(.95)}
+.c-snow{fill:var(--snow)} .c-meadow{fill:var(--meadow)} .c-meadow2{fill:var(--meadow-2)}
+.m-main{fill:var(--rock)} .m-back{fill:var(--m-back)} .m-lit{fill:var(--m-lit);opacity:.55} .m-sh{fill:var(--rock-dark);opacity:.32}
+.m-out{fill:none;stroke:var(--m-ink);stroke-width:1.4;stroke-linejoin:round;opacity:.55}
+.m-ln{fill:none;stroke:var(--m-ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+.hill-ln{fill:none;stroke:var(--leaf-dk);stroke-width:1.4;opacity:.4}
+.cl{fill:var(--cloud);stroke:var(--cloud-ln);stroke-width:1.3;stroke-linejoin:round} .cl-sh{fill:var(--cloud-sh)}
+.cl-ln{fill:none;stroke:var(--cloud-ln);stroke-width:1.3;stroke-linecap:round}
+.river{fill:var(--water);stroke:var(--water-ln);stroke-width:1.8;stroke-linejoin:round}
+.river-hi{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:22 7 6 125;opacity:.6} .river-hi.f2{stroke-dasharray:14 106;stroke-dashoffset:45;opacity:.4}
+.glade{fill:var(--leaf-dk);opacity:.16}
+.tuft{fill:none;stroke:var(--tuft);stroke-width:1.4;stroke-linecap:round}
+.road-edge{fill:var(--sand-edge);stroke:var(--sand-edge);stroke-width:5;stroke-linejoin:round}
+.road-fill{fill:var(--sand)}
+.road-dash{fill:none;stroke:var(--sand-edge);stroke-width:2;stroke-dasharray:3 12;stroke-linecap:round;opacity:.8}
+.spur-edge{fill:none;stroke:var(--sand-edge);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.spur-fill{fill:none;stroke:var(--sand);stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round}
+.trail{fill:none;stroke:var(--out);stroke-width:2.6;stroke-dasharray:1 8;stroke-linecap:round;opacity:.7}
+.flagpole{stroke:var(--ink);stroke-width:2;stroke-linecap:round} .flag{fill:var(--r-gold);stroke:var(--out);stroke-width:1.2;stroke-linejoin:round}
+.signtxt{font-family:var(--f-display);font-weight:700;font-size:19px;fill:var(--ink)}
+#decor,.house .art{filter:var(--art-f)}
+/* Little animations: every place on the map is alive. Pivots are in the drawing's own 100×100 units */
+.house .blades,.puff,.fire,.spark,.halo,.grr,.talk,.say-b,.bird,.wave-b{transform-box:fill-box;transform-origin:center}
+.puff{transform:translate(var(--x),var(--y))}
+.sign{transform-origin:89.5px 60px} .gatebar{transform-origin:19.5px 76px} .ring{transform-origin:50px 24px} .flag-w{transform-origin:50px 5px}
+.dog{transform-origin:50px 88px} .hydra{transform-origin:49px 94px} .fire{transform-origin:50% 100%} .say-b{transform-origin:70% 100%}
+.halo{opacity:.28}
+@media (prefers-reduced-motion:no-preference){
+  .house .blades{animation:spin 24s linear infinite}
+  .house .boo{animation:bob 4.5s ease-in-out infinite}
+  .cloud{animation:drift 46s ease-in-out infinite alternate}
+  .river-hi{animation:flow 11s linear infinite} .river-hi.f2{animation:flow2 10s linear infinite}
+  .puff{animation:puff 5.2s linear infinite;animation-delay:calc(var(--i)*-1.3s)}
+  .fire{animation:fire 1.3s ease-in-out infinite}
+  .sign{animation:swing 3.6s ease-in-out infinite;--a:9deg}
+  .gatebar{animation:gate 9s ease-in-out infinite}
+  .spark{animation:twinkle 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.55s)} .halo{animation:halo 3.4s ease-in-out infinite}
+  .talk{animation:hop 2.6s ease-in-out infinite} .say-b{animation:say 5.2s ease-in-out infinite}
+  .grr{animation:grr 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.22s)} .dog{animation:swing 4.4s ease-in-out infinite;--a:4deg}
+  .ripple{animation:ripple 3.4s ease-in-out infinite alternate} .ripple.r2{animation-direction:alternate-reverse}
+  .echo{animation:echo 3.6s ease-out infinite;animation-delay:calc(var(--i)*.4s)}
+  .bird{animation:peck 5s ease-in-out infinite}
+  .hydra{animation:sway 5.4s ease-in-out infinite;animation-delay:calc(var(--i)*-1.9s)}
+  .ring{animation:swing 2.4s ease-in-out infinite;--a:20deg} .wave-b{animation:ringout 1.2s ease-out infinite;animation-delay:calc(var(--i)*.22s)}
+  .flag-w{animation:wind 2.8s ease-in-out infinite}
+  .tune{animation:tune 4.8s ease-out infinite;animation-delay:calc(var(--i)*-1.6s)} .horn{animation:horn 2.4s ease-in-out infinite}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes flow{to{stroke-dashoffset:-160}} @keyframes flow2{from{stroke-dashoffset:45}to{stroke-dashoffset:-75}}
+@keyframes puff{0%{transform:translate(0,2px) scale(.35);opacity:0}15%{opacity:.95}70%{opacity:.7}100%{transform:translate(12px,-34px) scale(1.35);opacity:0}}
+@keyframes fire{0%,100%{transform:scale(1,1)}30%{transform:scale(.92,1.22)}65%{transform:scale(1.06,.88)}}
+@keyframes swing{0%,100%{transform:rotate(calc(var(--a)*-1))}50%{transform:rotate(var(--a))}}
+@keyframes gate{0%,48%,92%,100%{transform:rotate(0)}58%,80%{transform:rotate(52deg)}}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.45) rotate(45deg);opacity:.45}}
+@keyframes halo{0%,100%{transform:scale(.85);opacity:.15}50%{transform:scale(1.2);opacity:.45}}
+@keyframes hop{0%,40%,100%{transform:translateY(0)}10%,30%{transform:translateY(-3px)}20%{transform:translateY(0)}}
+@keyframes say{0%,8%{transform:scale(0)}16%,78%{transform:scale(1)}88%,100%{transform:scale(0)}}
+@keyframes grr{0%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1.08)}}
+@keyframes ripple{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+@keyframes echo{0%{opacity:0;transform:translateX(-5px)}14%{opacity:1;transform:none}60%{opacity:.8}100%{opacity:0}}
+@keyframes peck{0%,52%,72%,100%{transform:translateY(0)}57%,67%{transform:translateY(-4px)}62%{transform:translateY(0)}}
+@keyframes sway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+@keyframes ringout{0%{opacity:0;transform:scaleX(.9)}35%{opacity:1}100%{opacity:0;transform:scaleX(1.08)}}
+@keyframes tune{0%{opacity:0;transform:translate(0,4px) scale(.6)}15%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translate(14px,-30px) scale(1.15)}}
+@keyframes horn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes wind{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(.86) skewY(7deg)}}
+
+.house{cursor:pointer}
+.house:focus{outline:none}
+.house .shd{fill:var(--out);opacity:.18}
+.house .art{transition:transform .2s ease}
+.house:hover .art,.house:focus-visible .art{transform:translateY(-4px)}
+.house .pill rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.house:hover .pill rect,.house:focus-visible .pill rect{stroke:var(--accent);stroke-width:2.5}
+.house .pn{font-family:var(--f-body);font-weight:700;font-size:16.5px;fill:var(--ink);text-anchor:middle}
+.house .ps{font-family:var(--f-body);font-weight:500;font-size:14px;fill:var(--muted);text-anchor:middle}
+.house .badge circle{fill:var(--accent);stroke:var(--out);stroke-width:1.6}
+.house .bn{font-family:var(--f-display);font-weight:700;font-size:13px;fill:var(--accent-ink);text-anchor:middle;dominant-baseline:central}
+.house .tick{display:none;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.house.done .badge circle{fill:var(--ok)} .house.done .bn{display:none} .house.done .tick{display:block}
+.house.done .pill rect{stroke:var(--ok);stroke-width:2}
+.house.lair .badge circle,.house.tower .badge circle{fill:var(--rebel)}
+.house.lair .bn,.house.tower .bn{fill:#fff}
+.house.tower .pill rect{stroke:var(--rebel)}
+
+.panel{margin-top:24px}
+.stlist{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.rows{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));max-height:none}
+
+.panel{background:var(--surface);border-radius:var(--radius);padding:18px 18px 20px;border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font-family:var(--f-display);font-size:14px;font-weight:500;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tab .c{font-family:var(--f-mono);font-size:11px;opacity:.7;margin-left:6px}
+.stlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:2px 10px;align-items:center}
+.st:hover{border-color:var(--accent)}
+.st .no{font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--muted);grid-row:span 2}
+.st .t{font-weight:600;font-size:14.5px;line-height:1.3}
+.st .d{grid-column:2/-1;font-size:12.5px;color:var(--muted);line-height:1.35}
+.st .mk{font-size:11px;font-family:var(--f-mono);padding:2px 7px;border-radius:99px;background:var(--line);color:var(--muted);white-space:nowrap}
+.st.done{border-color:var(--ok);background:var(--ok-soft)}
+.st.done .mk{background:var(--ok);color:var(--surface)}
+.st.lair .no{color:var(--rebel)}
+
+.hallhead p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.find{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px;margin-bottom:10px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:560px;overflow:auto}
+.row{border:1.5px dashed var(--rebel);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:var(--surface)}
+.row.known{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.row .w{font-weight:600;font-size:16px}
+.row .tr{font-size:13px;color:var(--muted);font-family:var(--f-mono)}
+.row .tag{font-size:11.5px;color:var(--muted)}
+.row .ctl{display:flex;gap:6px;align-items:center;grid-row:span 3}
+.ib{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:14px}
+.ib:hover{border-color:var(--accent)}
+.ib svg{width:18px;height:18px}
+.knownbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.row.known .knownbtn{background:var(--ok);color:var(--surface);border-color:var(--ok)}
+.empty{color:var(--muted);font-size:14px;padding:8px 2px}
+
+.note{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;font-size:13.5px;color:var(--muted)}
+.note p{margin:0;max-width:65ch}
+.note b{color:var(--ink)}
+.credit{margin:14px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.reset{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
+.reset.confirm{border-color:var(--bad);color:var(--bad)}
+
+/* Sheet */
+.overlay{position:fixed;inset:0;background:rgba(10,18,30,.55);z-index:50;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--surface);color:var(--ink);border-radius:var(--radius);width:100%;max-width:760px;max-height:100%;overflow:auto;padding:24px 24px 20px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sheet .close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;line-height:1}
+.sheet .crumb{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-right:44px}
+.sheet h3{font-family:var(--f-display);font-weight:500;font-size:24px;margin:6px 0 10px;padding-right:40px;text-wrap:balance}
+.sheet h4{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.intro{margin:0 0 6px;font-size:15.5px}
+.pnote{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--muted);margin:10px 0 0}
+.pat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.pat.rb{border-color:var(--rebel);background:var(--rebel-soft)}
+.pat .hd{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:8px}
+.pat .sp{font-family:var(--f-display);font-weight:700;font-size:22px}
+.pat .ip{font-family:var(--f-mono);font-size:15px;color:var(--accent)}
+.pat.rb .ip{color:var(--rebel)}
+.pat .rr{font-size:13.5px;color:var(--muted)}
+.pat .tip{font-size:13px;margin:0 0 8px;color:var(--muted)}
+.pat .tip b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px 6px 12px;cursor:pointer;display:grid;grid-template-columns:auto auto;gap:0 8px;align-items:center;text-align:left}
+.chip:hover{border-color:var(--accent)}
+.chip .w{font-weight:600;font-size:15.5px}
+.chip .tr{grid-column:1;font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.chip .sp-i{grid-row:span 2;grid-column:2;width:16px;height:16px;color:var(--muted)}
+.chip.on{border-color:var(--accent);background:var(--bg)}
+.chip.reb{border-style:dashed;border-color:var(--rebel);background:var(--surface)}
+.chip.reb .w{color:var(--rebel)}
+.chip .why{display:none}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.let{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 6px;cursor:pointer;text-align:center}
+.let:hover{border-color:var(--accent)}
+.let .L{font-family:var(--f-display);font-weight:700;font-size:22px;display:block}
+.let .L small{font-size:15px;font-weight:500;color:var(--muted)}
+.let .nm{font-size:12.5px;color:var(--muted)}
+.let.v{background:var(--bg);border-color:var(--accent)}
+.legend{font-size:12.5px;color:var(--muted);margin-top:14px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.q .p{font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.q .p b{font-size:20px;font-family:var(--f-display);font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:15px}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.opt.is-correct{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.q.right{border-color:var(--ok);background:var(--ok-soft)}
+.q.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q .res{font-size:13.5px;margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.mo{width:100%;max-width:470px;display:block;margin:0 auto;font-family:var(--f-body)}
+.mo-skin{fill:var(--mo-skin)} .mo-cav{fill:var(--mo-cav)} .mo-tongue{fill:var(--mo-tongue);stroke:var(--mo-ink);stroke-width:1.3}
+.mo-ln{stroke:var(--mo-ink);stroke-width:1.2} .mo-tooth{fill:#FFFDF6;stroke:var(--mo-ink);stroke-width:1.1}
+.mo-face{fill:none;stroke:var(--mo-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round} .mo-ln0{fill:none;stroke:var(--mo-ink);stroke-width:1.1;opacity:.5}
+.mo-air{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:5 6;stroke-linecap:round;opacity:.9} .mo-arrow{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mo-voice{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0} .mo-voice.on{opacity:1}
+.mo-h{font-size:13.5px;font-weight:700;fill:var(--ink)} .mo-t{font-size:11.5px;fill:var(--ink)}
+.mo.paused .mo-air,.mo.paused .mo-voice{animation-play-state:paused}
+.mo-lead{fill:none;stroke:var(--ink);stroke-width:1;opacity:.55} .mo-dot{fill:var(--ink)} .mo-trill{fill:none;stroke:var(--rebel);stroke-width:1.6;stroke-linecap:round}
+:root{--mo-skin:#F1D9C4;--mo-cav:#7A3E4A;--mo-tongue:#E58F8F;--mo-ink:#3A2E25}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mo-skin:#C8A893;--mo-cav:#4A2730;--mo-tongue:#C97878;--mo-ink:#1E1712}}
+:root[data-theme="dark"]{--mo-skin:#C8A893;--mo-cav:#4A2730;--mo-tongue:#C97878;--mo-ink:#1E1712}
+@media (prefers-reduced-motion:no-preference){.mo-air{animation:moair 1.1s linear infinite} .mo-voice.on{animation:movoice .18s steps(2) infinite}}
+@keyframes moair{to{stroke-dashoffset:-11}} @keyframes movoice{50%{transform:translateY(-1.5px)}}
+.house.workshop .badge circle{fill:var(--ws)} .house.workshop .bn{fill:#fff;font-size:15px} .house.workshop .pill rect{stroke:var(--ws)}
+.st.ws{border-color:var(--ws)} .st.ws .no{color:var(--ws)}
+:root{--ws:#3F8580} @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ws:#5BA9A2}} :root[data-theme="dark"]{--ws:#5BA9A2}
+.tune{transform-box:fill-box;transform-origin:center;opacity:0} .horn{transform-box:fill-box;transform-origin:100% 0}
+.wslink{border:1.5px solid var(--ws);color:var(--ws);background:var(--surface);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px}
+.wslink:hover{background:var(--ws);color:#fff}
+.ws-pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.ws-pick button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 12px;cursor:pointer;display:grid;text-align:left;min-width:86px}
+.ws-pick button b{font-family:var(--f-mono);font-size:18px;font-weight:500;color:var(--ws)} .ws-pick button span{font-size:12.5px;color:var(--muted)}
+.ws-pick button[aria-pressed="true"]{border-color:var(--ws);box-shadow:inset 0 0 0 1px var(--ws);background:var(--bg)}
+.ws-fig{background:var(--bg);border-radius:14px;padding:10px 8px 6px;margin-top:8px}
+.ws-cap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);padding:6px 8px 2px}
+.ws-cap i{display:inline-block;width:18px;height:0;border-top:2.2px dashed var(--accent);vertical-align:middle;margin-right:6px}
+.ws-pause{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.ws-steps{margin:0;padding-left:22px;font-size:15px;line-height:1.5} .ws-steps li{margin-bottom:6px}
+.ws-box{border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px;background:var(--bg)} .ws-box.bad{background:var(--rebel-soft)}
+.ws-box b{color:var(--ink)}
+.pairs{display:grid;gap:8px} .pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .pair .vs{color:var(--muted);font-size:13px}
+.btn.ghost{background:var(--bg);border:1.5px solid var(--line)}
+.btn.done{background:var(--ok);color:var(--surface)}
+.score{font-family:var(--f-mono);font-size:14px}
+.noaudio{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:560px){.panel,.sheet{padding:18px 16px}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Правила чтения английского · до уровня A1</div>
+      <h1>Деревня звуков</h1>
+      <p class="lede">Идите по дороге от остановки к остановке: на каждой одна тема чтения, и у каждого места есть причина, почему тема живёт именно там. Нажмите на слово, чтобы услышать его. Бунтари, то есть слова-исключения, живут на каждой остановке, а все вместе собраны в башне бунтарей. Если звук никак не получается, загляните в мастерскую звуков у въезда в деревню: там показано, как поставить язык.</p>
+    </div>
+    <div class="side">
+      <div aria-live="polite">
+        <div class="eyebrow">Остановки пройдены</div>
+        <div class="num" id="stNum">0 <small>из 12</small></div>
+        <div class="bar"><i id="stBar" style="width:0%"></i></div>
+      </div>
+      <div aria-live="polite">
+        <div class="eyebrow">Бунтари выучены</div>
+        <div class="num" id="rbNum">0 <small>из 0</small></div>
+        <div class="bar rb"><i id="rbBar" style="width:0%"></i></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="ruToggle" checked> Русская транскрипция</label>
+    </div>
+  </header>
+
+  <section class="mapcard" aria-label="Карта деревни">
+    <div class="mapscroll">
+      <svg id="mapbg" aria-hidden="true"><g id="scene"></g></svg>
+      <svg id="map" viewBox="0 0 1000 800" role="group" aria-label="Деревня у подножия горы: двенадцать остановок вдоль одной дороги, мастерская звуков и башня бунтарей">
+        <g id="live"></g>
+        <g id="houses"></g>
+      </svg>
+    </div>
+    <div class="maplegend">
+      <span>Идите по дороге от почты к горе: там начинается Englishmanjaro.</span>
+      <span><i style="background:var(--ok)"></i>остановка пройдена</span>
+      <span><i style="background:var(--rebel)"></i>башня и логово: бунтари</span>
+      <span><i style="background:var(--ws)"></i>мастерская: трудные звуки</span>
+    </div>
+  </section>
+
+  <section class="panel" id="panel" aria-live="polite">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabSt" aria-selected="true" type="button">Остановки</button>
+      <button class="tab" role="tab" id="tabRb" aria-selected="false" type="button">Зал бунтарей<span class="c" id="rbCount"></span></button>
+    </div>
+    <div id="paneSt"></div>
+    <div id="paneRb" hidden></div>
+  </section>
+
+  <footer class="note">
+    <p><b>Про транскрипцию.</b> Русские буквы дают только приближение. Звёздочка (*) значит, что в русском такого звука нет: ориентируйтесь на звук, а не на буквы. Международная транскрипция показана в квадратных скобках, произношение британское.</p>
+    <p><b>Про озвучку.</b> Слова озвучивает ваш браузер, качество зависит от устройства. Чтобы сверить слово, нажмите значок словаря рядом с ним в зале бунтарей.</p>
+    <p><b>Ваш прогресс</b> хранится только в этом браузере. <button class="reset" id="reset" type="button">Сбросить отметки</button></p>
+  </footer>
+  <p class="credit">© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</p>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<script>
+const W = s => s.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const [w,ru,ipa]=x.split('|');return {w,ru,ipa};});
+const P = (s,ipa,ru,w,tip,ws)=>({s,ipa,ru,w:W(w),tip:tip||'',ws});
+const SUB = (...a)=>({...P(...a),sub:true}); // small regular sub-rule, shown under its own heading
+
+const ST = [
+ {id:'s0',short:'Алфавит',name:'Буквы и звуки',d:'26 букв и около 44 звуков',alphabet:true,
+  intro:'В английском 26 букв, но около 44 звуков. Поэтому одна буква может читаться по-разному, а один звук записываться разными буквами. Начнём с названий букв: гласные выделены.',
+  pats:[],rebels:'',
+  quiz:[['Y',['уай','вай','ай'],0],['W',['дабл-ю','вэ','у'],0],['G',['джи','ги','гэй'],0],['J',['джей','жи','йот'],0]]},
+ {id:'s1',short:'Краткие',name:'Краткие гласные',d:'cat, pen, sit, hot, cup',
+  intro:'Если после гласной стоит согласная (закрытый слог), гласная обычно короткая. Ниже есть несколько маленьких подправил, где гласная звучит иначе.',
+  pats:[
+   P('a','æ','э (широкое)','cat|кэт|kæt; bag|бэг|bæɡ; hat|хэт|hæt','Рот открыт шире, чем для русского «э».'),
+   P('e','e','э','pen|пэн|pen; bed|бэд|bed; ten|тэн|ten'),
+   P('i','ɪ','и (короткое)','sit|сит|sɪt; big|биг|bɪɡ; pig|пиг|pɪɡ'),
+   P('o','ɒ','о (короткое)','hot|хот|hɒt; dog|дог|dɒɡ; box|бокс|bɒks'),
+   P('u','ʌ','а','cup|кап|kʌp; bus|бас|bʌs; sun|сан|sʌn'),
+   SUB('a + s, f, th, n','ɑː','а (долгое)','father|фазэ*|ˈfɑːðə; fast|фаст|fɑːst; last|ласт|lɑːst; class|класс|klɑːs; ask|аск|ɑːsk; after|афтэ|ˈɑːftə; can\'t|кант|kɑːnt; dance|данс|dɑːns','В британском произношении a перед s, f, th и перед n с согласной часто долгая. В американском здесь обычный короткий [æ]: фэст, клэс.'),
+   SUB('i + nd, ld','aɪ','ай','find|файнд|faɪnd; kind|кайнд|kaɪnd; mind|майнд|maɪnd; child|чайлд|tʃaɪld; wild|уайлд*|waɪld','Перед nd и ld буква i «называет своё имя», хотя слог закрыт. Но children и wind (ветер) читаются коротко.'),
+   SUB('o + ld','əʊ','оу','old|оулд|əʊld; cold|коулд|kəʊld; told|тоулд|təʊld; gold|гоулд|ɡəʊld','Перед ld буква o читается долго, как в home.'),
+   SUB('w + a','ɒ','о (короткое)','want|уонт*|wɒnt; watch|уоч*|wɒtʃ; wash|уош*|wɒʃ; was|уоз*|wɒz; what|уот*|wɒt','После w буква a обычно звучит как короткое [ɒ], а не [æ]. Сравните cat и what.')],
+  rebels:'put|пут|pʊt; son|сан|sʌn; many|мэни|ˈmeni; women|уимин*|ˈwɪmɪn; mother|мазэ*|ˈmʌðə; brother|бразэ*|ˈbrʌðə; other|азэ*|ˈʌðə; money|мани|ˈmʌni; Monday|мандэй|ˈmʌndeɪ; month|манс*|mʌnθ; nothing|насинг*|ˈnʌθɪŋ; front|франт|frʌnt; most|моуст|məʊst; both|боус*|bəʊθ; any|эни|ˈeni; busy|бизи|ˈbɪzi; pretty|прити|ˈprɪti; push|пуш|pʊʃ; pull|пул|pʊl; full|фул|fʊl',
+  quiz:[['bed',['бэд','бид','бейд'],0],['cup',['кап','куп','кэп'],0],['put',['пат','пут','пэт'],1],['women',['уомэн','уимин','воумэн'],1]]},
+ {id:'s2',short:'Сочетания',name:'Согласные сочетания',d:'sh, ch, th, ck, ng, wh',
+  intro:'Две буквы вместе часто дают один новый звук.',
+  pats:[
+   P('sh','ʃ','ш','ship|шип|ʃɪp; fish|фиш|fɪʃ; shop|шоп|ʃɒp'),
+   P('ch','tʃ','ч','chair|чэа|tʃeə; cheese|чиз|tʃiːz; lunch|ланч|lʌntʃ'),
+   P('th','θ','нет в русском*','think|синк*|θɪŋk; three|срии*|θriː; bath|баас*|bɑːθ','Кончик языка между зубами, звук глухой. Это не «с» и не «ф».','th'),
+   P('th','ð','нет в русском*','this|зис*|ðɪs; that|зэт*|ðæt; mother|мазэ*|ˈmʌðə','То же положение языка, но голос включён. Это не «з» и не «в».','dh'),
+   P('ck','k','к','back|бэк|bæk; duck|дак|dʌk; black|блэк|blæk'),
+   P('ng','ŋ','н в нос*','sing|синг*|sɪŋ; long|лонг*|lɒŋ; ring|ринг*|rɪŋ','Звук «г» почти не слышен: воздух идёт через нос.','ng'),
+   P('wh','w','у-в*','what|уот*|wɒt; when|уэн*|wen; white|уайт*|waɪt','Губы округляем, как для «у», и сразу переходим к гласной.')],
+  rebels:'school|скул|skuːl; Christmas|крисмэс|ˈkrɪsməs; stomach|стамэк|ˈstʌmək; machine|мэшин|məˈʃiːn; chef|шэф|ʃef; who|ху|huː; whole|хоул|həʊl; finger|фингэ|ˈfɪŋɡə',
+  quiz:[['school',['скул','шул','чул'],0],['think',['тинк','синк*','фынк'],1],['chef',['чэф','шэф','кэф'],1],['who',['уху','ху','вхо'],1]]},
+ {id:'s3',short:'Магическая e',name:'Магическая e',d:'cake, bike, home, cube',
+  intro:'Немая e в конце слова делает предыдущую гласную долгой: гласная «называет своё имя». Сравните: cap → cape, kit → kite.',
+  pats:[
+   P('a_e','eɪ','эй','cake|кейк|keɪk; name|нейм|neɪm; late|лейт|leɪt'),
+   P('e_e','iː','и (долгое)','these|зиз*|ðiːz; complete|кэмплит|kəmˈpliːt; extreme|икстрим|ɪkˈstriːm'),
+   P('i_e','aɪ','ай','bike|байк|baɪk; time|тайм|taɪm; nice|найс|naɪs'),
+   P('o_e','əʊ','оу','home|хоум|həʊm; nose|ноуз|nəʊz; stone|стоун|stəʊn'),
+   P('u_e','juː','ю','cube|кьюб|kjuːb; cute|кьют|kjuːt; huge|хьюдж|hjuːdʒ')],
+  note:'После r и l вместо «ю» часто просто «у»: rule, flute.',
+  rebels:'have|хэв|hæv; give|гив|ɡɪv; love|лав|lʌv; come|кам|kʌm; gone|гон|ɡɒn; one|уан*|wʌn; are|а|ɑː; there|зэа*|ðeə; some|сам|sʌm; done|дан|dʌn; move|мув|muːv; lose|луз|luːz; live|лив|lɪv; were|уё*|wɜː; where|уэа*|weə; whose|хуз|huːz; once|уанс*|wʌns',
+  quiz:[['bike',['бик','байк','бэйк'],1],['have',['хэйв','хэв','хив'],1],['home',['хом','хоум','хэйм'],1],['one',['оун','уан','он'],1]]},
+ {id:'s4',short:'Пары гласных',name:'Пары гласных',d:'rain, tree, eat, boat, night',
+  intro:'Две гласные рядом часто читаются как один долгий звук. Это работает часто, но не всегда, и поэтому здесь много бунтарей.',
+  pats:[
+   P('ai / ay','eɪ','эй','rain|рейн|reɪn; train|трейн|treɪn; day|дей|deɪ; play|плей|pleɪ'),
+   P('ee','iː','и (долгое)','see|си|siː; tree|три|triː; green|грин|ɡriːn'),
+   P('ea','iː','и (долгое)','eat|ит|iːt; sea|си|siː; read|рид|riːd'),
+   P('oa','əʊ','оу','boat|боут|bəʊt; road|роуд|rəʊd; coat|коут|kəʊt'),
+   P('igh','aɪ','ай','night|найт|naɪt; light|лайт|laɪt; high|хай|haɪ')],
+  rebels:'bread|брэд|bred; head|хэд|hed; breakfast|брэкфэст|ˈbrekfəst; weather|уэзэ*|ˈweðə; great|грейт|ɡreɪt; break|брейк|breɪk; steak|стейк|steɪk; said|сэд|sed; says|сэз|sez; again|эгэн|əˈɡen; ready|рэди|ˈredi; dead|дэд|ded; heavy|хэви|ˈhevi; health|хэлс*|helθ; already|олрэди|ɔːlˈredi; instead|инстэд|ɪnˈsted; people|пипл|ˈpiːpl; eye|ай|aɪ; buy|бай|baɪ; build|билд|bɪld; fruit|фрут|fruːt; juice|джус|dʒuːs; shoe|шу|ʃuː',
+  quiz:[['bread',['брид','брэд','брейд'],1],['great',['грит','грэт','грейт'],2],['said',['сэйд','сэд','сид'],1],['night',['найт','нигт','нэйт'],0]]},
+ {id:'s5',short:'Гласные + r',name:'Гласные перед r',d:'car, fork, her, bird, turn',
+  intro:'Гласная перед r меняет звук. В британском произношении r после гласной не читается, а гласная становится долгой.',
+  pats:[
+   P('ar','ɑː','а (долгое)','car|ка|kɑː; star|ста|stɑː; park|пак|pɑːk'),
+   P('or','ɔː','о (долгое)','fork|фок|fɔːk; corn|корн|kɔːn; short|шот|ʃɔːt'),
+   P('ear','ɪə','иэ','ear|иэ|ɪə; hear|хиэ|hɪə; near|ниэ|nɪə; year|йиэ|jɪə','Обычно ear читается [ɪə]. Но у ear много бунтарей: bear, heart, learn.'),
+   P('er / ir / ur','ɜː','ё без «й»*','her|хё*|hɜː; bird|бёд*|bɜːd; turn|тён*|tɜːn','Звук между «э» и «ё», губы не округляем.','er')],
+  wsr:true,
+  rebels:'word|уёд*|wɜːd; work|уёк*|wɜːk; world|уёлд*|wɜːld; war|уо*|wɔː; warm|уом*|wɔːm; doctor|доктэ|ˈdɒktə; bear|бэа|beə; pear|пэа|peə; wear|уэа*|weə; heart|хат|hɑːt; learn|лён*|lɜːn; early|ёли*|ˈɜːli; earth|ёс*|ɜːθ; heard|хёд*|hɜːd; four|фо|fɔː; your|йо|jɔː; course|кос|kɔːs; journey|джёни*|ˈdʒɜːni',
+  quiz:[['bird',['бэрд','бёд*','бард'],1],['fork',['форк','фок','фэк'],1],['word',['ворд','уёд*','уорд'],1],['heart',['хиэт','хат','хёт*'],1]]},
+ {id:'s6',short:'Другие пары',name:'Другие сочетания гласных',d:'oo, ou, ow, oi, au',
+  intro:'Эти сочетания читаются одним звуком или скользящим звуком из двух. Одно и то же написание может читаться по-разному: сравните moon и book.',
+  pats:[
+   P('oo (долгое)','uː','у (долгое)','moon|мун|muːn; food|фуд|fuːd; room|рум|ruːm'),
+   P('oo (короткое)','ʊ','у (короткое)','book|бук|bʊk; look|лук|lʊk; foot|фут|fʊt'),
+   P('ou / ow','aʊ','ау','out|аут|aʊt; house|хаус|haʊs; cow|кау|kaʊ; down|даун|daʊn'),
+   P('ow','əʊ','оу','snow|сноу|snəʊ; show|шоу|ʃəʊ; slow|слоу|sləʊ; grow|гроу|ɡrəʊ; window|уиндоу*|ˈwɪndəʊ; yellow|йелоу|ˈjeləʊ; tomorrow|тэмороу|təˈmɒrəʊ','ow читается двумя способами: [aʊ], как в cow, или [əʊ], как в snow. По написанию не угадать, такие слова надо запоминать. В конце длинных слов (window, yellow) почти всегда [əʊ].'),
+   P('oi / oy','ɔɪ','ой','coin|койн|kɔɪn; boy|бой|bɔɪ; toy|той|tɔɪ'),
+   P('au / aw','ɔː','о (долгое)','autumn|отэм|ˈɔːtəm; saw|со|sɔː; draw|дро|drɔː')],
+  rebels:'blood|блад|blʌd; door|до|dɔː; country|кантри|ˈkʌntri; young|янг|jʌŋ; you|ю|juː; touch|тач|tʌtʃ; double|дабл|ˈdʌbl; trouble|трабл|ˈtrʌbl; cousin|казн|ˈkʌzn; could|куд|kʊd; would|уд*|wʊd; should|шуд|ʃʊd; soup|суп|suːp; group|груп|ɡruːp; laugh|лаф|lɑːf; aunt|ант|ɑːnt; because|бикоз|bɪˈkɒz',
+  quiz:[['moon',['мун','мон','маун'],0],['blood',['блуд','блад','блод'],1],['house',['хаус','хоус','хус'],0],['toy',['той','тоу','тай'],0]]},
+ {id:'s7',short:'c, g и немые',name:'Мягкие c, g и немые буквы',d:'city, giant, knee, write, walk',
+  intro:'Буквы c и g перед e, i, y обычно «смягчаются». А ещё в английском много немых букв: они остались от старого произношения.',
+  pats:[
+   P('ce / ci / cy','s','с','city|сити|ˈsɪti; nice|найс|naɪs; bicycle|байсикл|ˈbaɪsɪkl'),
+   P('ge / gi / gy','dʒ','дж','giant|джайэнт|ˈdʒaɪənt; page|пейдж|peɪdʒ; gym|джим|dʒɪm'),
+   P('kn-','n','н (k молчит)','knee|ни|niː; know|ноу|nəʊ; knife|найф|naɪf'),
+   P('wr-','r','р (w молчит)','write|райт|raɪt; wrong|ронг|rɒŋ; wrist|рист|rɪst'),
+   P('-mb','m','м (b молчит)','lamb|лэм|læm; climb|клайм|klaɪm; thumb|сам*|θʌm'),
+   P('-alk','ɔːk','ок (l молчит)','walk|уок*|wɔːk; talk|ток|tɔːk; chalk|чок|tʃɔːk')],
+  rebels:'get|гэт|ɡet; give|гив|ɡɪv; girl|гёл*|ɡɜːl; gift|гифт|ɡɪft; together|тугэзэ*|təˈɡeðə; friend|фрэнд|frend; island|айлэнд|ˈaɪlənd; listen|лисн|ˈlɪsn; Wednesday|уэнзди|ˈwenzdeɪ; begin|бигин|bɪˈɡɪn; forget|фэгэт|fəˈɡet; hour|ауэ|ˈaʊə; honest|онист|ˈɒnɪst; answer|ансэ|ˈɑːnsə; two|ту|tuː; half|хаф|hɑːf; often|офн|ˈɒfn; business|бизнис|ˈbɪznəs',
+  quiz:[['knee',['кни','ни','кней'],1],['gym',['гим','джим','жим'],1],['get',['джэт','гэт','жэт'],1],['write',['врайт','райт','врит'],1]]},
+ {id:'s8',short:'-s и -ed',name:'Окончания ‑s и ‑ed',d:'cats / dogs / buses, worked / played / wanted',
+  intro:'Окончания -s и -ed произносятся по-разному в зависимости от последнего звука основы. Это пригодится для множественного числа, глаголов и Past Simple.',
+  pats:[
+   P('-s','s','после глухих','cats|кэтс|kæts; books|букс|bʊks; hats|хэтс|hæts'),
+   P('-s','z','после звонких и гласных','dogs|догз|dɒɡz; days|дейз|deɪz; pens|пэнз|penz'),
+   P('-es','ɪz','после s, z, sh, ch, x, ge','buses|басиз|ˈbʌsɪz; watches|уочиз*|ˈwɒtʃɪz; boxes|боксиз|ˈbɒksɪz'),
+   P('-ed','t','после глухих','worked|уёкт*|wɜːkt; helped|хэлпт|helpt; washed|уошт*|wɒʃt'),
+   P('-ed','d','после звонких и гласных','played|плейд|pleɪd; opened|оупэнд|ˈəʊpənd; called|колд|kɔːld'),
+   P('-ed','ɪd','после t и d','wanted|уонтид*|ˈwɒntɪd; needed|нидид|ˈniːdɪd; started|статид|ˈstɑːtɪd')],
+  rebels:'naked|нейкид|ˈneɪkɪd; wicked|уикид*|ˈwɪkɪd; beloved|билавид|bɪˈlʌvɪd; does|даз|dʌz',
+  quiz:[['worked',['уёкт*','уёкид','уёкд'],0],['played',['плейт','плейд','плейид'],1],['wanted',['уонтд','уонтид*','уонтт'],1],['buses',['басс','басиз','басз'],1]]},
+ {id:'s9',short:'Суффиксы',name:'Окончания ‑tion, ‑sion, ‑ture',d:'station, vision, picture, famous',
+  intro:'Эти окончания встречаются в длинных словах и читаются почти всегда одинаково.',
+  pats:[
+   P('-tion','ʃn','шн','station|стэйшн|ˈsteɪʃn; information|информэйшн|ˌɪnfəˈmeɪʃn; action|экшн|ˈækʃn'),
+   P('-sion (после согласной и ss)','ʃn','шн','mission|мишн|ˈmɪʃn; tension|тэншн|ˈtenʃn; passion|пэшн|ˈpæʃn'),
+   P('-sion (после гласной)','ʒn','жн','vision|вижн|ˈvɪʒn; decision|дисижн|dɪˈsɪʒn; television|тэливижн|ˈtelɪvɪʒn'),
+   P('-ture','tʃə','чэ','picture|пикчэ|ˈpɪktʃə; future|фьючэ|ˈfjuːtʃə; nature|нейчэ|ˈneɪtʃə'),
+   P('-cian','ʃn','шн','musician|мьюзишн|mjuˈzɪʃn; magician|мэджишн|məˈdʒɪʃn; electrician|илэктришн|ɪˌlekˈtrɪʃn'),
+   P('-ous','əs','эс','famous|фэймэс|ˈfeɪməs; serious|сириэс|ˈsɪəriəs; nervous|нёвэс*|ˈnɜːvəs')],
+  rebels:'question|куэсчэн*|ˈkwestʃən; suggestion|сэджэсчэн|səˈdʒestʃən; sugar|шугэ|ˈʃʊɡə; sure|шо|ʃɔː; pleasure|плэжэ|ˈpleʒə; measure|мэжэ|ˈmeʒə; Russian|рашн|ˈrʌʃn; special|спэшл|ˈspeʃl; ocean|оушн|ˈəʊʃn',
+  quiz:[['station',['стэйшн','стэйтион','стэйсн'],0],['vision',['вижн','вишн','визн'],0],['sugar',['сьюге','шугэ','сугэ'],1],['picture',['пикчэ','пиктур','пикчур'],0]]},
+ {id:'s10',short:'Логово ough',name:'Логово ough',d:'though, through, thought, tough, cough',lair:true,
+  intro:'Здесь живут только бунтари: сочетание ough читается минимум шестью способами. Запоминайте слова группами по звуку.',
+  pats:[
+   P('ough','əʊ','оу','though|зоу*|ðəʊ; dough|доу|dəʊ; although|олзоу*|ɔːlˈðəʊ'),
+   P('ough','uː','у (долгое)','through|сру*|θruː'),
+   P('ough','ɔː','о (долгое)','thought|сот*|θɔːt; bought|бот|bɔːt; brought|брот|brɔːt'),
+   P('ough','ʌf','аф','tough|таф|tʌf; rough|раф|rʌf; enough|инаф|ɪˈnʌf'),
+   P('ough','ɒf','оф','cough|коф|kɒf'),
+   P('ough','aʊ','ау','bough|бау|baʊ; plough|плау|plaʊ')],
+  rebels:'', allRebels:true,
+  quiz:[['through',['сру*','сроу','срау'],0],['tough',['тоуф','таф','туф'],1],['though',['зоу*','зу','зау'],0],['cough',['кау','коф','каф'],1]]},
+ {id:'s11',short:'Ударение',name:'Ударение и слабый звук',d:'about, teacher, begin, table',
+  intro:'Ударный слог читается чётко, а безударные часто «ослабляются» до короткого звука [ə]. Поэтому слова звучат не так, как пишутся.',
+  pats:[
+   P('слабый звук','ə','короткое «э/а»*','about|эбаут*|əˈbaʊt; teacher|тичэ|ˈtiːtʃə; banana|бэнана|bəˈnɑːnə; today|тудэй|təˈdeɪ','Очень короткий и неясный звук, он встречается в безударных слогах.'),
+   P('ударение на 1-м слоге','ˈ','обычно существительные и прилагательные','table|тэйбл|ˈteɪbl; happy|хэпи|ˈhæpi; water|уотэ|ˈwɔːtə'),
+   P('ударение на 2-м слоге','ˈ','обычно глаголы','begin|бигин|bɪˈɡɪn; decide|дисайд|dɪˈsaɪd; remember|римэмбэ|rɪˈmembə')],
+  rebels:'chocolate|чоклэт|ˈtʃɒklət; comfortable|камфтэбл|ˈkʌmftəbl; vegetable|вэджтэбл|ˈvedʒtəbl; interesting|интрэстинг|ˈɪntrəstɪŋ; different|дифрэнт|ˈdɪfrənt; every|эври|ˈevri; family|фэмли|ˈfæmli; evening|ивнинг|ˈiːvnɪŋ; favourite|фэйврит|ˈfeɪvrɪt; restaurant|рэстрант|ˈrestrɒnt; temperature|тэмпрэчэ|ˈtemprətʃə; camera|кэмрэ|ˈkæmrə; hotel|хоутэл|həʊˈtel; police|пэлис|pəˈliːs; English|инглиш|ˈɪŋɡlɪʃ',
+  quiz:[['about',['АБаут','эБАУТ'],1],['begin',['БИгин','биГИН'],1],['table',['ТЭЙбл','тэЙБЛ'],0],['chocolate',['чоколэйт','чоклэт','чокалат'],1]]}
+];
+const LET=[['A','ay','эй'],['B','bee','би'],['C','sea','си'],['D','dee','ди'],['E','ee','и'],['F','eff','эф'],['G','jee','джи'],['H','aitch','эйч'],['I','eye','ай'],['J','jay','джей'],['K','kay','кей'],['L','el','эл'],['M','em','эм'],['N','en','эн'],['O','oh','оу'],['P','pee','пи'],['Q','cue','кью'],['R','ar','а'],['S','ess','эс'],['T','tee','ти'],['U','you','ю'],['V','vee','ви'],['W','double you','дабл-ю'],['X','ex','экс'],['Y','why','уай'],['Z','zed','зэд']];
+const VOW='AEIOU';
+
+// index of every word and of rebels
+const WORD={}; const REB={};
+ST.forEach((s,i)=>{
+  s.no=i;
+  s.rebs = s.allRebels ? s.pats.flatMap(p=>p.w) : W(s.rebels);
+  s.pats.forEach(p=>p.w.forEach(w=>{WORD[w.w.toLowerCase()]=w;}));
+  s.rebs.forEach(w=>{ WORD[w.w.toLowerCase()]=w; const k=w.w.toLowerCase(); (REB[k]=REB[k]||{w,st:[]}).st.push(s); });
+});
+const REBS=Object.values(REB).sort((a,b)=>a.w.w.localeCompare(b.w.w));
+
+/* state */
+const K1='sound-village-done-v1',K2='sound-village-known-v1',K3='sound-village-ru-v1';
+const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'));}catch(e){return new Set();}};
+const store=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]));}catch(e){}};
+let done=load(K1), known=load(K2), showRu=true;
+try{ showRu = localStorage.getItem(K3)!=='0'; }catch(e){}
+
+/* audio */
+const HAS_TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+let voices=[];
+if(HAS_TTS){ const lv=()=>{try{voices=speechSynthesis.getVoices();}catch(e){}}; lv(); try{speechSynthesis.addEventListener('voiceschanged',lv);}catch(e){} }
+function say(text){
+  if(!HAS_TTS) return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    const v=voices.find(v=>/^en[-_]GB/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+    if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';
+    u.rate=.8; speechSynthesis.speak(u);
+  }catch(e){}
+}
+const ICON_SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 4v12"/></svg>';
+const dictUrl=w=>'https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(w.toLowerCase());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* map */
+const NS='http://www.w3.org/2000/svg';
+/* House drawings: 100×100 box, ground line at y = 96, centred on x = 50. Ink outlines, muted hand-drawn colours.
+   post, forge, mill, ghost and tower come from the teacher's village-v2 map; the rest are drawn to match. */
+const INK='stroke="#3A2E25" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"';
+const SH='fill="#3A2E25" opacity=".14" stroke="none"';
+const ATX='stroke="none" font-family="Alegreya,Georgia,serif" font-weight="700" text-anchor="middle"';
+const SPARK=(x,y,r)=>`<path class="spark" style="--i:${x%7}" d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="#F2C36B" stroke-width=".7"/>`;
+/* one dragon head in profile, looking right; (0,0) is where the neck joins */
+const HEAD=(x,y,flip,rot)=>`<g transform="translate(${x} ${y}) scale(${flip?-1.12:1.12} 1.12) rotate(${rot||0})" stroke-width="1.1">
+    <path d="M-5 -6 Q-9 -14 -16 -14 Q-12 -9 -9 -3Z M0 -8 Q-2 -16 -8 -19 Q-7 -12 -5 -7Z" fill="#E9D9B4"/>
+    <path d="M1 5 L16 5.5 Q15 10 8 10 Q1 10 -3 6Z" fill="#4F7F5C"/>
+    <path d="M4 5 L5.5 8 L7 5 M9 5 L10.4 7.6 L11.8 5" fill="#FBF8F0" stroke-width=".6"/>
+    <path d="M-8 5 Q-12 -5 -3 -9 Q5 -11 9 -6 L17 -4.5 Q22 -3 21 1.5 Q20 5 15 5 L2 5.5 Q-4 8 -8 5Z" fill="#6FA374"/>
+    <path d="M-8 5 Q-4 8 2 5.5 L15 5 Q20 5 21 1.5 Q12 3.5 2 2 Q-4 1 -9 0Z" ${SH}/>
+    <ellipse cx="4" cy="-4" rx="2.7" ry="2.5" fill="#F7E08A" stroke-width=".9"/><circle cx="4.9" cy="-3.8" r="1.1" fill="#2A221C" stroke="none"/>
+    <path d="M0.5 -7.5 L7.5 -6" fill="none" stroke-width="1.3"/><circle cx="17.4" cy="-1.6" r=".8" fill="#2A221C" stroke="none"/></g>`;
+const NECK=d=>`<path d="${d}" fill="none" stroke-width="13"/><path d="${d}" fill="none" stroke="#6FA374" stroke-width="10.4"/><path d="${d}" fill="none" stroke="#DCE3AE" stroke-width="4.6" stroke-dasharray="2.6 1.5" stroke-linecap="butt"/>`;
+/* smoke: bubbles rise from a chimney one after another */
+const SMOKE=(x,y)=>`<g transform="translate(${x} ${y})" stroke-width=".8">${[[0,-4,3],[2,-11,4],[5,-19,5],[9,-28,5.6]].map((c,i)=>`<circle class="puff" style="--i:${i};--x:${c[0]}px;--y:${c[1]}px" r="${c[2]}" fill="#EDEAE2"/>`).join('')}</g>`;
+const ART={
+  post: `<g ${INK}>${SMOKE(71,12)}
+    <rect x="66" y="16" width="10" height="26" fill="#9C917E"/><rect x="64.5" y="13" width="13" height="4" fill="#BDB3A0"/>
+    <rect x="18" y="52" width="64" height="44" fill="#ECE1C8"/><rect x="66" y="52" width="16" height="44" ${SH}/>
+    <path d="M18 73 H82 M30 52 V73 M70 52 V73 M18 52 L30 73 M82 52 L70 73 M18 52 V88 M82 52 V88" fill="none" stroke="#6E4C30" stroke-width="2.4"/>
+    <rect x="16" y="88" width="68" height="8" fill="#BDB3A0"/><path d="M28 88 V96 M44 88 V96 M60 88 V96 M74 88 V96" fill="none" stroke-width=".8"/>
+    <rect x="35" y="56" width="10" height="12" fill="#3D4750"/><rect x="55" y="56" width="10" height="12" fill="#3D4750"/>
+    <path d="M40 56 V68 M35 62 H45 M60 56 V68 M55 62 H65" fill="none" stroke="#ECE1C8" stroke-width="1"/>
+    <rect x="22" y="76" width="13" height="10" fill="#F2C36B"/><rect x="65" y="76" width="13" height="10" fill="#3D4750"/>
+    <path d="M28.5 76 V86 M22 81 H35 M71.5 76 V86 M65 81 H78" fill="none" stroke="#6E4C30" stroke-width="1"/>
+    <path d="M42 88 V71 Q50 64 58 71 V88Z" fill="#7B5536"/><path d="M50 67 V88" fill="none" stroke-width=".8"/><circle cx="54.5" cy="79" r="1" fill="#F2C36B" stroke="none"/>
+    <path d="M8 55 L50 13 L92 55Z" fill="#B05E3F"/><path d="M50 13 L92 55 H50Z" ${SH}/>
+    <path d="M19 44 H81 M29 34 H71 M39 24 H61" fill="none" stroke="#7E3F2A" stroke-width=".9"/>
+    <circle cx="50" cy="39" r="5" fill="#F2C36B"/><path d="M45 39 H55 M50 34 V44" fill="none" stroke-width=".9"/>
+    <path d="M82 60 H96 M86 60 V64 M93 60 V64" fill="none" stroke-width="1.2"/>
+    <g class="sign"><rect x="83" y="64" width="14" height="10" rx="1" fill="#D9B45E"/><path d="M85.5 66.5 H94.5 V72 H85.5Z M85.5 66.5 L90 70 L94.5 66.5" fill="#F7F0DE" stroke-width=".7"/></g>
+    <path d="M9 85 V96" fill="none" stroke-width="2"/><rect x="4" y="76" width="10" height="9" rx="1.5" fill="#8C4630"/><path d="M6 79 H12" fill="none" stroke-width=".8"/>
+  </g>`,
+  forge: `<g ${INK}>
+    ${SMOKE(79,9)}
+    <rect x="12" y="48" width="76" height="48" fill="#BDB3A0"/><rect x="70" y="48" width="18" height="48" ${SH}/>
+    <path d="M12 60 H88 M12 72 H88 M12 84 H88 M26 48 V60 M46 48 V60 M64 48 V60 M18 60 V72 M58 60 V72 M78 60 V72 M66 72 V84 M80 72 V84 M62 84 V96 M76 84 V96" fill="none" stroke-width=".8" opacity=".7"/>
+    <path d="M6 50 L28 28 H72 L94 50Z" fill="#6A7380"/><path d="M72 28 L94 50 H70Z" ${SH}/>
+    <path d="M13 43 H87 M20 36 H80" fill="none" stroke="#4A5159" stroke-width=".9"/>
+    <rect x="72" y="12" width="14" height="40" fill="#A39883"/>
+    <path d="M72 20 H86 M72 28 H86 M72 36 H86 M72 44 H86 M79 12 V20 M76 20 V28 M82 28 V36 M77 36 V44 M83 44 V52" fill="none" stroke-width=".8"/>
+    <rect x="70.5" y="10" width="17" height="4" fill="#8C8270"/>
+    <path d="M24 96 V70 Q39 56 54 70 V96Z" fill="#2A221C"/>
+    <path d="M29 96 V76 Q39 67 49 76 V96Z" fill="#D9732F" stroke="none"/>
+    <path class="fire" d="M33 96 Q35 85 38 89 Q40 80 43 89 Q45 84 46 96Z" fill="#F2C36B" stroke="none"/>
+    <path d="M35 60 V56 A4 4 0 0 1 43 56 V60" fill="none" stroke="#4A5159" stroke-width="2.2"/>
+    <rect x="60" y="62" width="10" height="10" fill="#F2C36B"/><path d="M65 62 V72 M60 67 H70" fill="none" stroke-width=".9"/>
+    <path d="M76 84 H97 Q95 88 91 88 V92 H94 V96 H80 V92 H83 V88 Q79 88 76 84Z" fill="#4A5159"/>
+  </g>`,
+  mill: `<g ${INK}>
+    <path d="M30 96 L36 44 H64 L70 96Z" fill="#E6DAC0"/><path d="M56 44 H64 L70 96 H58Z" ${SH}/>
+    <path d="M31.5 86 H68.5 M33 78 H67 M34 62 H66 M35 54 H65" fill="none" stroke-width=".7" opacity=".6"/>
+    <path d="M44 96 V84 Q50 78 56 84 V96Z" fill="#7B5536"/>
+    <rect x="46" y="56" width="8" height="10" fill="#F2C36B"/><path d="M50 56 V66" fill="none" stroke-width=".8"/>
+    <path d="M28 73 H72" fill="none" stroke-width="1.8"/><path d="M31 73 V69 H69 V73 M38 69 V73 M46 69 V73 M54 69 V73 M62 69 V73" fill="none" stroke-width=".9"/>
+    <path d="M33 45 Q34 27 50 22 Q66 27 67 45Z" fill="#7A5A3A"/><path d="M50 22 Q66 27 67 45 H54Z" ${SH}/>
+    <path d="M42 25 L40 45 M58 25 L60 45" fill="none" stroke-width=".8"/>
+    <path d="M31 45 H69" fill="none" stroke-width="2"/>
+    <g class="blades">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a} 50 34)"><path d="M50 34 V1" fill="none" stroke-width="1.8"/><rect x="51" y="3" width="9" height="26" fill="#F3ECDD"/><path d="M51 9.5 H60 M51 16 H60 M51 22.5 H60 M55.5 3 V29" fill="none" stroke-width=".6"/></g>`).join('')}<circle cx="50" cy="34" r="3.5" fill="#6E4C30"/></g>
+  </g>`,
+  ghost: `<g ${INK}>
+    <path d="M10 96 V66 L3 55 M10 72 L19 60 M10 66 L7 54" fill="none" stroke="#4A3B2E" stroke-width="2"/>
+    <path d="M28 40 L27 22 H35 L36 34" fill="#6B6578"/>
+    <path d="M20 96 L22 50 L80 46 L82 96Z" fill="#A39CAD"/><path d="M64 47 L80 46 L82 96 H66Z" ${SH}/>
+    <path d="M22 60 L80 57 M21.5 70 L81 67.5 M21 80 L81.5 78 M20.5 89 L82 88" fill="none" stroke-width=".7" opacity=".5"/>
+    <path d="M12 54 L48 14 Q60 32 90 48 L84 52 Q50 49 12 54Z" fill="#4E4A5A"/><path d="M48 14 Q60 32 90 48 L84 52 Q66 50 52 50Z" ${SH}/>
+    <path d="M24 46 Q40 44 52 45 M32 36 Q42 34 50 35" fill="none" stroke="#3A3646" stroke-width=".9"/>
+    <path d="M60 32 L64 30 L65.5 34.5 L61.5 36Z" fill="#A39CAD" stroke-width=".8"/>
+    <circle cx="47" cy="34" r="4" fill="#2F2B38"/>
+    <rect x="28" y="60" width="13" height="14" fill="#2F2B38"/><path d="M26 63 L43 70 M27 71 L43 64" fill="none" stroke="#7B5536" stroke-width="2.4"/>
+    <rect x="60" y="58" width="12" height="14" fill="#E9D98A"/><path d="M66 58 V72 M60 65 H72" fill="none" stroke-width=".9"/>
+    <path d="M44 96 V79 Q50 73 56 79 V96Z" fill="#2F2B38"/><path d="M44 96 V79 L49.5 76 V96Z" fill="#5B4A3A"/>
+    <path d="M84 96 V84 M90 96 V81 L91 79 M96 96 V87 M82 89 H98" fill="none" stroke="#6E4C30" stroke-width="1.6"/>
+    <g class="boo" opacity=".9"><path d="M74 28 Q74 14 83 14 Q92 14 92 28 V38 Q89.5 34.5 87.5 38 Q85.5 34.5 83 38 Q80.5 34.5 78.5 38 Q76.5 34.5 74 38Z" fill="#F7F4EC" stroke="#8A8498" stroke-width="1"/><circle cx="80" cy="24" r="1.5" fill="#3A2E25" stroke="none"/><circle cx="86" cy="24" r="1.5" fill="#3A2E25" stroke="none"/></g>
+  </g>`,
+  tower: `<g ${INK}>
+    <path d="M68 96 V82 H72 V78 H77 V82 H82 V78 H87 V82 H92 V96Z" fill="#B0A691"/>
+    <path d="M32 96 L34 30 H66 L68 96Z" fill="#BDB3A0"/><path d="M56 30 H66 L68 96 H57Z" ${SH}/>
+    <path d="M33.7 40 H66.3 M33.4 50 H66.6 M33.1 60 H66.9 M32.8 70 H67.2 M32.5 80 H67.5 M32.2 88 H67.8 M42 30 V40 M54 40 V50 M40 50 V60 M58 60 V70 M44 70 V80 M60 80 V88" fill="none" stroke-width=".7" opacity=".6"/>
+    <rect x="29" y="24" width="42" height="7" fill="#A89E8B"/>
+    <path d="M29 24 V14 H36 V19 H43 V14 H50 V19 H57 V14 H64 V19 H71 V24Z" fill="#BDB3A0"/>
+    <path d="M50 14 V0" fill="none" stroke-width="1.5"/><g class="flag-w"><path d="M50 1 H67 L62 5 L67 9 H50Z" fill="#6B4E8C"/>
+    <text x="56" y="8" font-size="7" font-weight="700" fill="#F7F0DE" stroke="none" text-anchor="middle" font-family="Alegreya,Georgia,serif">!</text></g>
+    <rect x="48" y="36" width="4" height="10" rx="2" fill="#2A221C"/>
+    <path d="M45 62 V55 Q49 50 53 55 V62Z" fill="#F2C36B"/>
+    <path d="M42 96 V81 Q50 72 58 81 V96Z" fill="#6E4C30"/><path d="M42 86 H58 M42 91 H58" fill="none" stroke-width=".9"/>
+    <g fill="#6F8B5A" stroke-width=".7"><circle cx="34" cy="64" r="2.6"/><circle cx="33.5" cy="70" r="2.6"/><circle cx="35.5" cy="75" r="2.4"/><circle cx="33" cy="80" r="2.6"/><circle cx="35" cy="86" r="2.4"/><circle cx="33" cy="92" r="2.6"/></g>
+  </g>`,
+  hut:`<g ${INK}>${SMOKE(65.5,11)}
+    <rect x="61" y="15" width="9" height="22" fill="#9C917E"/><rect x="59.5" y="12" width="12" height="4" fill="#BDB3A0"/>
+    <rect x="31" y="52" width="48" height="44" fill="#A88661"/><rect x="67" y="52" width="12" height="44" ${SH}/>
+    <path d="M37 54 V88 M43 54 V88 M49 54 V88 M55 54 V62 M61 54 V62 M67 54 V62 M73 54 V88" fill="none" stroke-width=".6" opacity=".5"/>
+    <rect x="29" y="88" width="52" height="8" fill="#BDB3A0"/><path d="M39 88 V96 M50 88 V96 M71 88 V96" fill="none" stroke-width=".8"/>
+    <path d="M22 55 L40 25 H70 L88 55Z" fill="#7C8A63"/><path d="M70 25 L88 55 H66Z" ${SH}/>
+    <path d="M26 48 H84 M31 40 H79 M36 32 H74 M40 25 L32 55 M50 25 L46 55 M60 25 L62 55" fill="none" stroke="#566244" stroke-width=".8"/>
+    <rect x="36" y="62" width="14" height="13" fill="#F2C36B"/><path d="M43 62 V75 M36 68.5 H50" fill="none" stroke="#6E4C30" stroke-width="1.1"/><rect x="34" y="75" width="18" height="2.6" fill="#6E4C30"/>
+    <path d="M57 96 V70 Q64.5 62 72 70 V96Z" fill="#6E4C30"/><path d="M62 67 V96 M67 67 V96 M57 78 H72 M57 88 H72" fill="none" stroke-width=".7"/><circle cx="69.4" cy="83" r="1.1" fill="#F2C36B" stroke="none"/>
+    <path d="M79 63 H86 V66" fill="none" stroke-width="1.2"/><path d="M83 66 H89 L88 73 H84Z" fill="#F2C36B"/>
+    <rect x="16" y="66" width="7" height="30" fill="#8E6440"/><path d="M14 66 L19.5 61 L25 66Z" fill="#6E4C30"/>
+    <path d="M-11 79 V96 M-14 96 H-8" fill="none" stroke-width="2.2"/><g class="gatebar"><rect x="-14" y="73" width="38" height="5.6" rx="1" fill="#F3ECDD"/><path d="M-9 73 H-3 L-5 78.6 H-11Z M3 73 H9 L7 78.6 H1Z M15 73 H21 L19 78.6 H13Z" fill="#B05E3F" stroke-width=".7"/>
+    <rect x="-14" y="73" width="38" height="5.6" rx="1" fill="none"/></g>
+  </g>`,
+  magic:`<g ${INK}>
+    <rect x="66" y="58" width="18" height="38" fill="#B5A6C6"/><rect x="76" y="58" width="8" height="38" ${SH}/>
+    <path d="M62 60 Q70 54 73 36 Q79 54 88 60Z" fill="#5D4B86"/><path d="M73 36 Q79 54 88 60 H76Z" ${SH}/>
+    <rect x="72" y="66" width="7" height="10" rx="3.5" fill="#F2C36B"/><path d="M75.5 66 V76" fill="none" stroke-width=".8"/>
+    <path d="M30 96 L33 48 H65 L68 96Z" fill="#D3C6DF"/><path d="M55 48 H65 L68 96 H57Z" ${SH}/>
+    <path d="M32.4 57 H41 M57 57 H65.6 M31.8 68 H40 M60 68 H66.3 M31.2 79 H42 M58 79 H67 M36 57 V68 M62 57 V68 M35 68 V79 M63 79 V88" fill="none" stroke-width=".7" opacity=".55"/>
+    <path d="M28.5 88 H69.5 V96 H28.5Z" fill="#BDB3A0"/><path d="M38 88 V96 M62 88 V96" fill="none" stroke-width=".8"/>
+    <path d="M24 51 Q38 40 42 22 Q45 6 60 -2 Q55 8 58 20 Q62 40 76 51 Q50 58 24 51Z" fill="#5D4B86"/>
+    <path d="M60 -2 Q55 8 58 20 Q62 40 76 51 Q66 54 55 54.5 Q56 26 50 8 Q54 2 60 -2Z" ${SH}/>
+    <path d="M27 48.5 Q50 55 73 48.5 L69 43 Q50 49 32 43Z" fill="#C49A45"/>
+    <path d="M48 24 l1.6 3.6 3.9 .4 -2.9 2.6 .8 3.9 -3.4 -2 -3.4 2 .8 -3.9 -2.9 -2.6 3.9 -.4Z" fill="#F2C36B" stroke-width=".8"/>
+    <circle class="halo" cx="49" cy="67" r="15" fill="#F2C36B" stroke="none"/><circle cx="49" cy="67" r="10" fill="#F2C36B"/><circle cx="49" cy="67" r="7.6" fill="#FBE3A4" stroke-width=".8"/><text x="49" y="72" font-size="17" fill="#5D4B86" ${ATX}>e</text>
+    <path d="M43 96 V86 Q49 79 55 86 V96Z" fill="#6E4C30"/><circle cx="52.6" cy="90" r=".9" fill="#F2C36B" stroke="none"/>
+    ${SPARK(18,36,6)}${SPARK(88,24,5)}${SPARK(14,66,3.8)}${SPARK(94,48,3.4)}
+  </g>`,
+  gazebo:`<g ${INK}>
+    <path d="M8 89 H92 L97 96 H3Z" fill="#BDB3A0"/><path d="M22 89 L20 96 M42 89 L41 96 M60 89 L61 96 M78 89 L80 96" fill="none" stroke-width=".8"/>
+    <path d="M31 52 V89 M69 52 V89" fill="none" stroke="#3A2E25" stroke-width="5"/><path d="M31 52 V89 M69 52 V89" fill="none" stroke="#8E6440" stroke-width="2.8"/>
+    <rect x="34" y="78" width="32" height="3.4" fill="#B48A58"/><path d="M37 81.4 V89 M63 81.4 V89" fill="none" stroke-width="1.8"/>
+    <text class="talk" x="43.5" y="77.4" font-size="20" fill="#B05E3F" ${ATX}>a</text><text x="57" y="77.4" font-size="20" fill="#5F7A8C" ${ATX}>i</text>
+    <path d="M12 73 H30 M70 73 H88" fill="none" stroke-width="2"/><path d="M16 73 V89 M20.5 73 V89 M25 73 V89 M75 73 V89 M79.5 73 V89 M84 73 V89" fill="none" stroke="#8E6440" stroke-width="1.5"/>
+    <path d="M12 50 V89 M88 50 V89" fill="none" stroke-width="6.4"/><path d="M12 50 V89 M88 50 V89" fill="none" stroke="#A47A50" stroke-width="4"/>
+    <path d="M1 51 Q30 43 50 12 Q70 43 99 51 Q75 58 50 58 Q25 58 1 51Z" fill="#5E8C7C"/><path d="M50 12 Q70 43 99 51 Q75 58 52 58Z" ${SH}/>
+    <path d="M50 12 Q42 40 24 56 M50 12 V58 M50 12 Q58 40 76 56 M22 42 Q50 49 78 42 M34 31 Q50 36 66 31" fill="none" stroke="#3D6457" stroke-width=".9"/>
+    <path d="M50 12 V5" fill="none" stroke-width="1.6"/><circle cx="50" cy="4" r="2.8" fill="#D9B45E"/>
+    <g class="say-b"><path d="M6 12 Q6 3 18 3 Q30 3 30 12 Q30 21 19 21 L20 30 L12 20 Q6 18 6 12Z" fill="#FBF8F0"/><text x="18" y="16.4" font-size="12.5" fill="#B05E3F" ${ATX} style="font-family:'Noto Sans',sans-serif">eɪ</text></g>
+  </g>`,
+  kennel:`<g ${INK}>
+    <rect x="22" y="54" width="56" height="42" fill="#B48A58"/><path d="M22 58 L50 29 L78 58Z" fill="#C49A68"/>
+    <path d="M22 66 H78 M22 76 H78 M22 86 H78 M32 54 V66 M68 66 V76 M28 76 V86 M72 86 V96" fill="none" stroke-width=".7" opacity=".6"/><path d="M66 46 L78 58 V96 H68Z" ${SH}/>
+    <path d="M10 57 L50 17 L90 57 L83.5 63 L50 30 L16.5 63Z" fill="#B05E3F"/><path d="M50 17 L90 57 L83.5 63 L50 30Z" ${SH}/>
+    <path d="M20 47 L26.5 53 M30 37 L36.5 43 M40 27 L45 34 M60 27 L55 34 M70 37 L63.5 43 M80 47 L73.5 53" fill="none" stroke="#7E3F2A" stroke-width=".9"/>
+    <path d="M33 96 V74 Q50 52 67 74 V96Z" fill="#2A221C"/>
+    <rect x="42" y="40" width="16" height="14" rx="1.5" fill="#F7F0DE"/><text x="50" y="51.4" font-size="14" fill="#B05E3F" ${ATX}>R</text>
+    <path d="M38 96 Q38 84 50 84 Q62 84 62 96Z" fill="#C98F52"/>
+    <g class="dog"><path d="M39.5 78 Q39 66 50 66 Q61 66 60.5 78 Q60 88 50 89 Q40 88 39.5 78Z" fill="#DDA562"/>
+    <path d="M42 69 Q33 68 34 80 Q37 86 41.4 79Z M58 69 Q67 68 66 80 Q63 86 58.6 79Z" fill="#8C5A33"/>
+    <ellipse cx="50" cy="82" rx="6" ry="4.8" fill="#F3E3C8" stroke-width=".8"/><ellipse cx="50" cy="79.2" rx="2.3" ry="1.7" fill="#2A221C" stroke="none"/><path d="M50 81 V83 Q48 85.4 46.2 83.6 M50 83 Q52 85.4 53.8 83.6" fill="none" stroke-width=".9"/>
+    <circle cx="45.4" cy="74.6" r="1.5" fill="#2A221C" stroke="none"/><circle cx="54.6" cy="74.6" r="1.5" fill="#2A221C" stroke="none"/></g>
+    <ellipse cx="43.5" cy="94.6" rx="4.4" ry="2.6" fill="#DDA562"/><ellipse cx="56.5" cy="94.6" rx="4.4" ry="2.6" fill="#DDA562"/>
+    <path d="M83 88 H103 L100 96 H86Z" fill="#5F7A8C"/><ellipse cx="93" cy="88" rx="10" ry="2.6" fill="#8C5A33"/>
+    <path d="M-1 90 Q-4 86 0 85.4 Q3.6 85 4 88.6 L11 88.6 Q12 85 15 85.6 Q19 87 15.6 90 Q19 93.4 15 94.6 Q12 95 11 91.6 L4 91.6 Q3.6 95 0 94.6 Q-4 94 -1 90Z" fill="#F7F0DE" stroke-width="1"/>
+    <text class="grr" style="--i:0" x="84" y="80" font-size="11" font-style="italic" fill="#B05E3F" ${ATX}>r</text><text class="grr" style="--i:1" x="91" y="74" font-size="14" font-style="italic" fill="#B05E3F" ${ATX}>r</text><text class="grr" style="--i:2" x="100" y="67" font-size="17" font-style="italic" fill="#B05E3F" ${ATX}>r</text>
+  </g>`,
+  bridge:`<g ${INK}>
+    <path d="M-10 87 H110 Q118 92 108 97 H-8 Q-18 92 -10 87Z" fill="#9FC0C4"/>
+    <path d="M-8 95 V66 Q50 40 108 66 V95 H92 V86 Q91 70 75 70 Q59 70 58 86 V95 H42 V86 Q41 70 25 70 Q9 70 8 86 V95Z" fill="#BDB3A0"/>
+    <path d="M42 95 V86 Q41 70 25 70 L27 66 Q45 67 47 86 V95Z M92 95 V86 Q91 70 75 70 L77 66 Q95 67 97 86 V95Z" ${SH}/>
+    <path d="M8 86 H3 M42 86 H47 M10.5 78 L6 75 M39.5 78 L44 75 M16 72 L13 67.4 M34 72 L37 67.4 M25 70 V64.6 M58 86 H53 M92 86 H97 M60.5 78 L56 75 M89.5 78 L94 75 M66 72 L63 67.4 M84 72 L87 67.4 M75 70 V64.6" fill="none" stroke-width=".9"/>
+    <path d="M-8 76 H2 M98 76 H108 M50 66 V72 M47 74 H53 M-2 66 V76 M102 66 V76" fill="none" stroke-width=".7" opacity=".6"/>
+    <path d="M-12 67 Q50 39 112 67 V60 Q50 32 -12 60Z" fill="#A89E8B"/><path d="M0 55.6 V62 M14 50.6 V57 M30 47 V53.4 M50 46 V53 M70 47 V53.4 M86 50.6 V57 M100 55.6 V62" fill="none" stroke-width=".8"/>
+    <path d="M-6 59 V40 M106 59 V40" fill="none" stroke-width="2"/><path d="M-9.6 33 H-2.4 L-3.4 40 H-8.6Z M102.4 33 H109.6 L108.6 40 H103.4Z" fill="#F2C36B"/><path d="M-11 33 L-6 28 L-1 33Z M101 33 L106 28 L111 33Z" fill="#4A5159"/>
+    <path class="ripple" d="M10 88.6 q4 -2.4 8 0 t8 0 t8 0 M61 88.6 q4 -2.4 8 0 t8 0 t8 0" fill="none" stroke="#F4FAF9" stroke-width="1.3"/><path class="ripple r2" d="M14 93 q4 -2.4 8 0 t8 0 M65 93 q4 -2.4 8 0 t8 0" fill="none" stroke="#6FA0AE" stroke-width="1.2"/>
+    <g class="echo" style="--i:0"><text x="26" y="33" font-size="21" fill="#B05E3F" ${ATX}>-ed</text></g><g class="echo" style="--i:1"><text x="52" y="29" font-size="16" fill="#B05E3F" opacity=".6" ${ATX}>-ed</text></g><g class="echo" style="--i:2"><text x="71" y="26.5" font-size="12" fill="#B05E3F" opacity=".35" ${ATX}>-ed</text></g>
+  </g>`,
+  ruins:`<g ${INK}>
+    <path d="M2 90 H98 V96 H-2 V90Z" fill="#BDB3A0"/><path d="M8 84 H92 V90 H8Z" fill="#D2C9B5"/><path d="M20 90 V96 M44 90 V96 M70 90 V96 M30 84 V90 M58 84 V90 M80 84 V90" fill="none" stroke-width=".7"/>
+    <path d="M15 34 H27 L28 80 H14Z" fill="#EDE4CF"/><path d="M36 34 H48 L49 80 H35Z" fill="#EDE4CF"/><path d="M24 34 H27 L28 80 H24.6Z M45 34 H48 L49 80 H45.6Z" ${SH}/>
+    <path d="M18 35 V80 M21 35 V80 M24 35 V80 M39 35 V80 M42 35 V80 M45 35 V80" fill="none" stroke-width=".7" opacity=".6"/>
+    <path d="M11 28 H31 L29 34 H13Z M32 28 H52 L50 34 H34Z M11 80 H31 V84 H11Z M32 80 H52 V84 H32Z" fill="#D2C9B5"/>
+    <path d="M7 18 H58 L54 22 L59 25 L56 28 H7Z" fill="#EDE4CF"/><text x="31" y="26.4" font-size="9.5" fill="#6E5A42" letter-spacing="1" ${ATX}>-TION</text>
+    <path d="M7 18 L30 5 L44 12.6 L41 15 L46 18Z" fill="#E0D6BF"/><path d="M15 16 L30 8.4 L38 13" fill="none" stroke-width=".8"/>
+    <path d="M62 80 V56 L65.5 52 L69 57 L72 53 L76 58 V80Z" fill="#EDE4CF"/><path d="M72.6 55 L76 58 V80 H73Z" ${SH}/><path d="M65.5 56 V80 M69 58 V80 M72.5 57 V80" fill="none" stroke-width=".7" opacity=".6"/><path d="M59 80 H79 V84 H59Z" fill="#D2C9B5"/>
+    <g transform="rotate(-7 88 79)"><rect x="80" y="74" width="20" height="10" fill="#EDE4CF"/><path d="M80 77.4 H100 M80 80.6 H100" fill="none" stroke-width=".7" opacity=".6"/><ellipse cx="80" cy="79" rx="2.6" ry="5" fill="#D2C9B5"/></g>
+    <g class="bird" stroke-width="1"><path d="M66 50 L59 53 L65 46 Q66 41 71 41 Q75 41 75.6 44 L79 45 L75.6 46.4 Q75 51 70 51.4 Z" fill="#5F7A8C"/><path d="M66.4 48.6 Q69 44.6 72 47.6 Q70 50.4 66.4 48.6Z" fill="#8FA9B8"/><circle cx="73" cy="43.8" r=".8" fill="#2A221C" stroke="none"/><path d="M69.6 51.4 V54" fill="none"/></g>
+    <g fill="#6F8B5A" stroke-width=".7"><circle cx="50" cy="38" r="2.6"/><circle cx="48" cy="43" r="2.8"/><circle cx="50.6" cy="48" r="2.6"/><circle cx="48" cy="53" r="2.4"/><circle cx="61.6" cy="66" r="2.6"/><circle cx="64" cy="71" r="2.6"/><circle cx="61.6" cy="76" r="2.8"/><circle cx="12" cy="76" r="2.4"/><circle cx="15" cy="71" r="2.4"/></g>
+  </g>`,
+  cave:`<g ${INK}>
+    <path d="M-12 96 Q-12 74 0 66 L6 48 L22 38 L34 26 L54 28 L70 36 L86 50 L96 68 Q110 78 110 96Z" fill="#A39A8A"/>
+    <path d="M54 28 L70 36 L86 50 L96 68 Q110 78 110 96 H80 L84 72 L68 54Z" ${SH}/>
+    <path d="M6 48 L16 58 L10 72 M22 38 L32 48 M70 36 L66 46 M86 50 L80 60 L90 70 M0 66 L10 72 L4 84 M96 68 L90 82" fill="none" stroke-width=".9" opacity=".7"/>
+    <path d="M16 96 V80 Q18 52 49 50 Q80 52 82 80 V96Z" fill="#2A221C"/>
+    <path d="M27 60 L31 70 L35 55 M62 54 L66 66 L71 59" fill="#A39A8A" stroke-width="1"/>
+    <ellipse cx="49" cy="95" rx="27" ry="7" fill="#4F7F5C"/>
+    <g class="hydra" style="--i:0">${NECK('M38 94 C32 78 40 66 24 58 C12 52 10 42 14 34')}${HEAD(14,32,true,-4)}</g>
+    <g class="hydra" style="--i:1">${NECK('M60 94 C68 80 58 68 76 60 C88 54 90 46 86 38')}${HEAD(86,36,false,-4)}</g>
+    <g class="hydra" style="--i:2">${NECK('M49 94 C43 76 57 62 50 46 C46 36 47 26 50 18')}${HEAD(50,14,false,-8)}</g>
+    <path d="M-10 96 q3 -8 9 -5 q7 -3 8 5Z M92 96 q2 -7 8 -5 q7 -2 8 5Z" fill="#8C8270"/>
+    <path d="M-5 84 V96" fill="none" stroke-width="3"/><path d="M-22 70 L14 68 V83 L-22 85 L-25 77Z" fill="#8E6440"/><text x="-4" y="81" font-size="13.5" fill="#F7F0DE" transform="rotate(-2 -4 81)" ${ATX}>ough</text>
+  </g>`,
+  workshop:`<g ${INK}>
+    <rect x="22" y="52" width="54" height="44" fill="#C49A6C"/><rect x="62" y="52" width="14" height="44" ${SH}/>
+    <path d="M22 63 H76 M22 74 H76 M22 85 H76" fill="none" stroke-width=".7" opacity=".55"/>
+    <path d="M14 56 L49 24 L84 56Z" fill="#4F7F7A"/><path d="M49 24 L84 56 H60Z" ${SH}/>
+    <path d="M22 49 H76 M30 42 H68 M38 34.5 H60" fill="none" stroke="#3B605C" stroke-width=".9"/>
+    <circle cx="49" cy="43" r="5.5" fill="#F2C36B"/><path d="M49 37.5 V48.5 M43.5 43 H54.5" fill="none" stroke-width=".9"/>
+    <rect x="27" y="62" width="12" height="12" fill="#F2C36B"/><path d="M33 62 V74 M27 68 H39" fill="none" stroke-width=".9"/>
+    <path d="M45 96 V78 Q52.5 70 60 78 V96Z" fill="#6E4C30"/><path d="M52.5 74 V96" fill="none" stroke-width=".7"/><circle cx="57" cy="86" r="1.1" fill="#F2C36B" stroke="none"/>
+    <rect x="63" y="60" width="12" height="9" rx="1" fill="#F3ECDD"/><path d="M66 67 V62.5 M66 62.5 Q69 61 72 62.5 V66" fill="none" stroke-width=".9"/><circle cx="65.4" cy="67" r="1.3" fill="#3A2E25" stroke="none"/><circle cx="71.4" cy="66.3" r="1.3" fill="#3A2E25" stroke="none"/>
+    <path d="M70 47 V40 H75 V43" fill="none" stroke-width="2"/>
+    <g class="horn"><path d="M73 42 Q80 38 85 30 L88 18 Q99 22 97 33 L87 35 Q81 41 76 45Z" fill="#E2B34A"/><path d="M88 18 Q99 22 97 33 Q91 31 88 18Z" fill="#7A5A28"/><path d="M78 41 Q83 36 86 31" fill="none" stroke="#FFF3C9" stroke-width="1" opacity=".8"/></g>
+    ${['♪','θ','ŋ'].map((t,i)=>`<text class="tune" style="--i:${i}" x="${96+i*2}" y="${16-i*3}" font-size="${i?11:13}" fill="#5B4B8F" ${ATX}>${t}</text>`).join('')}
+  </g>`,
+  bell:`<g ${INK}>
+    <path d="M30 96 L32 46 H68 L70 96Z" fill="#E6DAC0"/><path d="M58 46 H68 L70 96 H59Z" ${SH}/>
+    <path d="M31 72 H69.4 M30.6 84 H69.8 M38 60 V72 M46 72 V84 M62 72 V84 M36 84 V90 M64 60 V72" fill="none" stroke-width=".7" opacity=".55"/>
+    <rect x="28" y="89" width="44" height="7" fill="#BDB3A0"/><path d="M38 89 V96 M62 89 V96" fill="none" stroke-width=".8"/>
+    <path d="M33 46 V20 H67 V46Z" fill="#ECE1C8"/><path d="M59 20 H67 V46 H59Z" ${SH}/>
+    <path d="M38 46 V32 Q50 18 62 32 V46Z" fill="#3D3430"/>
+    <path d="M50 23 V28" fill="none" stroke="#8E6440" stroke-width="2"/><g class="ring"><path d="M42.5 42 Q45 40 45 34 Q45.4 28 50 28 Q54.6 28 55 34 Q55 40 57.5 42Z" fill="#E2B34A"/><circle cx="50" cy="43.4" r="2" fill="#B98A2C"/></g>
+    <path d="M28 46 H72 V50 H28Z" fill="#A89E8B"/>
+    <path d="M26 22 L50 -4 L74 22Z" fill="#5F7A8C"/><path d="M50 -4 L74 22 H50Z" ${SH}/><path d="M32 15.5 H68 M38.5 8.6 H61.5 M44 2.6 H56" fill="none" stroke="#475D6B" stroke-width=".9"/>
+    <path d="M50 -4 V-11" fill="none" stroke-width="1.4"/><circle cx="50" cy="-12" r="2" fill="#E2B34A"/>
+    <circle cx="50" cy="62" r="8" fill="#F7F0DE"/><path d="M50 62 V56.6 M50 62 L54 64 M50 55.4 V54.6 M57 62 H56 M43 62 H44" fill="none" stroke-width="1.2"/>
+    <path d="M44 96 V82 Q50 75 56 82 V96Z" fill="#7B5536"/><path d="M50 79 V96" fill="none" stroke-width=".7"/>
+    <path class="wave-b" style="--i:0" d="M24 26 Q18 34 24 42 M76 26 Q82 34 76 42" fill="none" stroke="#B9763A" stroke-width="2"/><path class="wave-b" style="--i:1" d="M17 22 Q8 34 17 46 M83 22 Q92 34 83 46" fill="none" stroke="#B9763A" stroke-width="2"/>
+  </g>`
+};
+
+/* Houses: name, art and why the topic lives exactly there */
+const HOUSE=[
+ {k:'post',   n:'Почта',  sub:'Алфавит',            why:'По-английски letter — это и «буква», и «письмо». Поэтому все 26 букв живут на почте.'},
+ {k:'hut',    n:'Сторожка',           why:'Согласная после гласной — как сторож у двери: закрывает слог, и гласной некуда «растянуться». Поэтому звук короткий: cat, pen, sit.'},
+ {k:'forge',  n:'Кузница',            why:'Здесь две буквы сплавляют в одну: s и h вместе дают новый звук [ʃ], не похожий ни на одну из них.'},
+ {k:'magic',  n:'Дом волшебника',     why:'Немая e в конце слова сама не звучит, но колдует: делает гласную перед собой долгой. cap → cape.'},
+ {k:'gazebo', n:'Беседка',            why:'Беседка — место для беседы. Английские дети учат правило «когда две гласные гуляют вместе, говорит первая»: rain, boat, see.'},
+ {k:'kennel', n:'Конура',             why:'Ещё в Древнем Риме r называли «собачьей буквой»: она рычит. Перед r гласная меняет звук: car, her, fork.'},
+ {k:'mill',   n:'Мельница', sub:'oo, ou, ow, oi, au',           why:'Крылья мельницы поворачиваются, и звук в этих сочетаниях тоже «прокручивается» из одного в другой: ау, ой. А oo умеет звучать двумя способами.'},
+ {k:'ghost',  n:'Дом с привидениями', sub:'Немые буквы, c и g', why:'Немые буквы — как привидения: на письме они есть, а услышать их нельзя: knee, write, lamb. Здесь же живут c и g, которые меняют голос перед e, i, y.'},
+ {k:'bridge', n:'Мост-эхо',           why:'Окончание, как эхо, повторяет последний звук слова: после глухого звучит глухо (worked [t]), после звонкого — звонко (played [d]).'},
+ {k:'ruins',  n:'Римские руины', sub:'-tion, -sion, -ture',      why:'-tion, -sion и -ture пришли из латыни, языка Древнего Рима. Поэтому их так много в длинных «книжных» словах: station, information.'},
+ {k:'cave',   n:'Логово Гидры',       sub:'ough: шесть чтений',       why:'У ough, как у Гидры, много голов: шесть разных чтений. Здесь живут одни бунтари.'},
+ {k:'bell',   n:'Колокольня',         why:'Ударение — как удар колокола: один слог звучит громко и ясно, а остальные тихо, как эхо: about, teacher.'}
+];
+
+const TOWER={k:'tower',n:'Башня бунтарей',s:'все исключения'};
+const WORKSHOP={k:'workshop',n:'Мастерская звуков',s:'как поставить звук'};
+
+/* Layouts: one gently winding road that ends at the foot of the mountain.
+   Desktop: left → right; phone: bottom → top, so the whole map fits the screen width. */
+const PHONE=matchMedia('(max-width:700px)');
+const hillBack=x=>260+8*Math.sin(x/170+1), hillFront=x=>304+7*Math.sin(x/205+2.2);
+function layout(){
+  const items=[...HOUSE.map((h,i)=>({...h,s:h.sub||ST[i].name,i})),{...TOWER,i:-1},{...WORKSHOP,i:-2}];
+  if(!PHONE.matches){
+    const W=1640,H=925, ry=x=>612+20*Math.sin((x-40)/150), pts=[];
+    for(let x=-130;x<=1130;x+=45) pts.push([x,ry(x)]);
+    pts.push([1185,626],[1232,594],[1254,538],[1250,468],[1234,404],[1222,345],[1222,300],[1224,hillBack(1224)-2]);
+    const dx=132; pts.forEach(p=>p[0]+=dx); pts.unshift([-40,ry(-40)+4]); // room for the forest on both sides
+    items.forEach((h,k)=>{ if(k===13) k=-1; h.x=105+dx+100*k; h.side=k%2?'below':'above'; h.y=h.side==='above'?ry(h.x-dx)-80:ry(h.x-dx)+188; });
+    const t=items[12]; t.x=1504; t.y=548; t.side='road';
+    items.forEach(h=>{ const y=h.y-3, r=ry(h.x-dx);
+      h.spur = h.side==='above' ? [[h.x,h.y],[h.x,r]]
+        : h.side==='below' ? [[h.x-70,ry(h.x-70-dx)],[h.x-84,r+70],[h.x-84,r+130],[h.x-66,y-8],[h.x-30,y],[h.x,y]]
+        : [[1386,530],[1420,y+2],[1462,y],[h.x,y]]; });
+    return {phone:false,W,H,items,pts,sc:1.35,mt:{x:1342,y:74,k:1.14},
+      river:[[1140,hillBack(1140)],[1085,300],[980,326],[870,322],[750,338],[620,352],[480,338],[340,350],[200,346],[70,350],[-40,356]],rw:[4,30],
+      clouds:[[160,92,1.15],[460,58,.8],[740,112,1],[970,52,.7],[1550,104,.75]]};
+  }
+  const W=520,H=1950, y0=H-280, pts=[];
+  const rx=y=>260+15*Math.cos(2*Math.PI*(y-(y0+39))/200);
+  for(let y=H+40;y>=470;y-=25) pts.push([rx(y),y]);
+  pts.push([268,425],[294,372],[318,322],[322,284],[320,hillBack(320)-2]);
+  items.forEach((h,k)=>{ if(k===13) k=-1; h.y=y0-100*k; h.side=k%2?'right':'left'; h.x=h.side==='left'?130:390; const y=h.y-3; h.spur=[[rx(y-10),y-10],[(rx(y)+h.x)/2,y],[h.x,y]]; });
+  return {phone:true,W,H,items,pts,sc:1.12,mt:{x:322,y:78,k:.9},
+    river:[[398,hillBack(398)],[392,296],[430,328],[474,352],[512,372],[560,378]],rw:[4,26],
+    clouds:[[80,118,.7],[455,60,.6],[198,108,.4]]};
+}
+
+/* geometry helpers: a soft curve through points, and a ribbon of changing width along it */
+function curve(p,n=12){ const o=[];
+  for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;
+    for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;
+      o.push([0,1].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t2+(3*b[q]-a[q]-3*c[q]+d[q])*t3)));}}
+  o.push(p[p.length-1]); return o; }
+const line=p=>'M'+p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L');
+function ribbon(p,w){ const L=[],R=[];
+  p.forEach((a,i)=>{const b=p[Math.max(0,i-1)],c=p[Math.min(p.length-1,i+1)],dx=c[0]-b[0],dy=c[1]-b[1],l=Math.hypot(dx,dy)||1,h=w(i/(p.length-1),a)/2;
+    L.push([a[0]-dy/l*h,a[1]+dx/l*h]); R.unshift([a[0]+dy/l*h,a[1]-dx/l*h]);});
+  return line(L.concat(R))+'Z'; }
+function rand(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};}
+
+/* one mountain: silhouette, shaded side and a snow cap that share the same outline */
+let mtn=0;
+function MOUNT(x,y,k,cls,detail){
+  const id='mt'+(++mtn), P=a=>a.map(([u,v])=>(x+u*k).toFixed(1)+','+(y+v*k).toFixed(1)).join(' ');
+  const left=[[-300,232],[-232,190],[-176,158],[-128,112],[-82,78],[-46,42]], right=[[40,36],[74,66],[118,104],[170,150],[222,188],[286,232]];
+  const ridge=[[0,0],[8,34],[-4,70],[12,112],[2,160],[16,232]];
+  const snow=[[-300,-20],[-300,86],[-84,79.5],[-66,66],[-52,82],[-36,62],[-22,90],[-6,66],[10,94],[26,64],[42,84],[56,58],[70,62.6],[300,64],[300,-20]];
+  return `<defs><clipPath id="${id}"><polygon points="${P([...left,[0,0],...right])}"/></clipPath></defs>
+    <g clip-path="url(#${id})"><polygon class="${cls}" points="${P([...left,[0,0],...right])}"/>
+      ${detail?`<polygon class="m-lit" points="${P([[-82,78],[-60,120],[-96,170],[-60,232],[-300,232],[-232,190],[-176,158],[-128,112]])}"/>`:''}
+      <polygon class="c-snow" points="${P(snow)}"/>
+      <polygon class="m-sh" points="${P([...ridge,[300,232],[300,0]])}"/></g>
+    ${detail?`<path class="m-ln" d="M${P([[-46,96],[-64,128],[-52,150]]).replace(/ /g,'L')}M${P([[44,110],[60,146],[46,178]]).replace(/ /g,'L')}M${P([[-120,150],[-138,178]]).replace(/ /g,'L')}M${P([[112,140],[130,172]]).replace(/ /g,'L')}M${P([[-20,130],[-34,166],[-22,196]]).replace(/ /g,'L')}"/>`:''}
+    <polyline class="m-out" points="${P([...left,[0,0],...right])}"/>`;
+}
+/* the far mountains: two calm silhouettes without snow, every peak different, all well below Englishmanjaro */
+const FAR={
+  wide:[[[-20,206],[70,226],[150,190],[235,222],[345,178],[395,200],[430,192],[520,230],[640,212],[742,172],[800,200],[850,190],[960,228],[1050,186],[1130,222],[1330,226],[1395,184],[1450,208],[1500,194],[1560,214]],
+        [[-20,226],[52,204],[96,222],[205,158],[262,196],[292,190],[378,244],[455,214],[505,232],[604,176],[640,200],[676,194],[775,246],[872,208],[925,236],[985,220],[1060,244],[1400,246],[1476,206],[1560,240]]],
+  tall:[[[-20,196],[30,212],[96,176],[160,214],[440,214],[488,182],[540,204]],
+        [[-20,222],[44,188],[70,206],[92,202],[140,240],[470,240],[516,208],[540,216]]]};
+function RANGE(phone,W){
+  return FAR[phone?'tall':'wide'].map(a=>a.map(([x,y])=>[x*(phone?1:W/1540),y])).map((a,i)=>`<path class="m-back" opacity="${i?1:.5}" d="${line(a)}V290H-20Z"/>${i?`<path class="m-out" opacity=".4" d="${line(a)}"/>`:''}`).join('');
+}
+/* a puffy cloud: rounded top, flat base, soft shade and a few curls */
+const CLOUD=(x,y,s,i)=>`<g transform="translate(${x} ${y}) scale(${i%2?-s:s} ${s})"><g class="cloud" style="animation-delay:${-i*7}s">
+  <path class="cl" d="M-70 20 C-92 20 -94 -6 -72 -8 C-76 -30 -46 -40 -34 -24 C-28 -52 14 -56 24 -28 C40 -42 66 -28 60 -8 C84 -12 92 20 68 20Z"/>
+  <path class="cl-sh" d="M-70 20 C-84 20 -90 10 -86 2 C-74 12 -58 10 -46 4 C-34 14 -12 14 0 4 C14 14 36 12 46 4 C56 10 72 8 80 2 C84 12 80 20 68 20Z"/>
+  <path class="cl-ln" d="M-34 -24 C-40 -14 -34 -6 -24 -6 M24 -28 C12 -26 8 -14 16 -8 M60 -8 C52 -8 46 -4 46 4"/></g></g>`;
+const SYMBOLS=`<symbol id="tD" overflow="visible"><rect x="-2" y="-11" width="4" height="11" fill="#6E4C30" stroke="#3A2E25"/>
+    <path d="M-13 -14 Q-17 -24 -9 -28 Q-8 -37 1 -36 Q9 -39 12 -30 Q19 -25 14 -15 Q10 -9 0 -11 Q-9 -8 -13 -14Z" fill="#7E9F6A" stroke="#3A2E25" stroke-width="1.1"/>
+    <path d="M14 -15 Q10 -9 0 -11 Q-6 -9 -10 -12 Q2 -14 12 -24 Q17 -20 14 -15Z" fill="#3A2E25" opacity=".18"/><path d="M-8 -22 Q-6 -27 -1 -27 M2 -31 Q6 -32 8 -28" fill="none" stroke="#3A2E25" stroke-width=".8" opacity=".5" stroke-linecap="round"/></symbol>
+  <symbol id="tC" overflow="visible"><rect x="-1.5" y="-6" width="3" height="6" fill="#6E4C30" stroke="#3A2E25"/>
+    <path d="M0 -40 L8 -26 H4 L11 -14 H6 L13 -5 H-13 L-6 -14 H-11 L-4 -26 H-8Z" fill="#5F8460" stroke="#3A2E25" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M0 -40 L8 -26 H4 L11 -14 H6 L13 -5 H0Z" fill="#3A2E25" opacity=".18"/></symbol>
+  <symbol id="tB" overflow="visible"><path d="M-13 0 Q-18 -7 -11 -11 Q-9 -19 0 -17 Q8 -20 11 -11 Q18 -7 13 0Z" fill="#86A66C" stroke="#3A2E25" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M13 0 Q18 -7 12 -11 Q8 -3 -2 -4 Q-9 -3 -13 0Z" fill="#3A2E25" opacity=".17"/><path d="M-6 -11 Q-3 -14 0 -12 M4 -9 Q7 -11 9 -8" fill="none" stroke="#3A2E25" stroke-width=".8" opacity=".5" stroke-linecap="round"/></symbol>
+  <symbol id="gT" overflow="visible"><path class="tuft" d="M-5 0 L-2.4 -6 M0 0 V-7.5 M5 0 L2.4 -6"/></symbol>`;
+
+let LAY=null;
+function drawScene(){
+  const Lo=LAY=layout(), {W,H,pts,phone,mt}=Lo, svg=document.getElementById('map');
+  [svg,document.getElementById('mapbg')].forEach(e=>e.setAttribute('viewBox',`0 0 ${W} ${H}`)); svg.classList.toggle('ph',phone); mtn=0;
+  Lo.road=curve(pts); Lo.water=curve(Lo.river); Lo.items.forEach(h=>{h.path=curve(h.spur);});
+  const xs=[]; for(let x=0;x<=W;x+=20) xs.push(x); if(xs[xs.length-1]<W) xs.push(W);
+  const hill=f=>line(xs.map(x=>[x,f(x)]))+`V${H}H0Z`;
+  const end=pts[pts.length-1], peak=[mt.x,mt.y], full=phone?25:28;
+  const rw=(t,a)=>{const top=hillBack(end[0]), near=phone?430:470; return a[1]>=near?full:7+(full-7)*Math.max(0,(a[1]-top)/(near-top));};
+  const ww=t=>Lo.rw[0]+(Lo.rw[1]-Lo.rw[0])*Math.min(1,t*1.25);
+  const spurs=Lo.items.map(h=>line(h.path)).join(''), road=ribbon(Lo.road,rw);
+  const climb=curve([end,[end[0]+10*mt.k,end[1]-42*mt.k],[mt.x-14*mt.k,mt.y+104*mt.k],[mt.x+12*mt.k,mt.y+62*mt.k],[mt.x-5*mt.k,mt.y+28*mt.k],[mt.x,mt.y+4]]);
+  const flow=o=>line(Lo.water.filter((p,i)=>i>10).map(p=>[p[0],p[1]+o+3*Math.sin(p[0]/11+o)]));
+  document.getElementById('scene').innerHTML=`<defs>${SYMBOLS}<clipPath id="ground"><path d="${hill(hillBack)}"/></clipPath></defs>
+    ${RANGE(phone,W)}
+    ${MOUNT(mt.x,mt.y,mt.k,'m-main',true)}
+    <path class="trail" d="${line(climb)}"/>
+    <path class="flagpole" d="M${peak[0]} ${peak[1]+1}V${peak[1]-44}"/><path class="flag" d="M${peak[0]} ${peak[1]-44}Q${peak[0]+15} ${peak[1]-50} ${peak[0]+32} ${peak[1]-40}Q${peak[0]+18} ${peak[1]-34} ${peak[0]} ${peak[1]-25}Z"/>
+    <text class="signtxt" x="${peak[0]-12}" y="${peak[1]-27}" text-anchor="end">Englishmanjaro</text>
+    <path class="c-meadow2" d="${hill(hillBack)}"/>
+    <path class="c-meadow" d="${hill(hillFront)}"/>
+    <g id="glades"></g><g clip-path="url(#ground)"><path class="river" d="${ribbon(Lo.water,ww)}"/>
+    <path class="spur-edge" d="${spurs}"/><path class="road-edge" d="${road}"/>
+    <path class="spur-fill" d="${spurs}"/><path class="road-fill" d="${road}"/>
+    <path class="road-dash" d="${line(Lo.road.filter(a=>a[1]>(phone?400:440)))}"/></g><path class="hill-ln" d="${line(xs.map(x=>[x,hillBack(x)]))}"/><g id="decor"></g>`;
+  document.getElementById('live').innerHTML=Lo.clouds.map((c,i)=>CLOUD(c[0],c[1],c[2],i)).join('')+`<path class="river-hi" d="${flow(-6)}"/><path class="river-hi f2" d="${flow(5)}"/>`;
+}
+/* Trees: a thick forest on the left and right; everywhere else they grow in clumps. Nothing touches houses, signboards, the road or the river */
+function drawDecor(){
+  const box=document.getElementById('decor'); if(!box||!LAY) return;
+  const {W,H,phone,items,road,water}=LAY, rects=[];
+  document.querySelectorAll('#houses .house').forEach((g,i)=>{const h=items[i];
+    ['.art','.pill','.badge'].forEach(q=>{const e=g.querySelector(q),b=e.getBBox(),m=q==='.art'?null:e.transform.baseVal.consolidate().matrix;
+      rects.push([h.x+b.x+(m?m.e:0),h.y+b.y+(m?m.f:0),b.width,b.height]);});});
+  const walk=[...road.map(p=>[p,phone?15:18]),...items.flatMap(h=>h.path.map(p=>[p,8])),...water.map(p=>[p,18])];
+  const free=(x,y,w,h,pad)=>x-w>6&&x+w<W-6&&y<H-8&&y-h>hillFront(x)+4
+    &&rects.every(r=>x+w+pad<r[0]||x-w-pad>r[0]+r[2]||y+pad<r[1]||y-h-pad>r[1]+r[3])
+    &&walk.every(([p,d])=>{const dx=Math.max(Math.abs(p[0]-x)-w,0),dy=p[1]>y?p[1]-y:p[1]<y-h?y-h-p[1]:0;return Math.hypot(dx,dy)>d+2;});
+  const rnd=rand(phone?23:57), put=[], low=[], out=[], SZ={tC:[14,41],tD:[17,40],tB:[16,19],gT:[7,9]};
+  const add=(id,x,y,s)=>out.push([y,`<use href="#${id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"/>`]);
+  const fits=(id,x,y,s,pad)=>free(x,y,SZ[id][0]*s,SZ[id][1]*s,pad);
+  const K=phone?.95:1.22;
+  // the side forests: how wide they are at this height
+  const edge=(y,right)=>{ const t=(y-hillFront(0))/(H-hillFront(0)), wob=9*Math.sin(y/37+(right?2:0))+6*Math.sin(y/17);
+    return phone?44+wob*.6:right?92+70*Math.max(0,t-.45)/.55+wob:74+34*Math.max(0,t-.5)/.5+wob; };
+  for(let t=0;t<(phone?5000:6000);t++){ const right=rnd()<.5, y=hillFront(0)+24+rnd()*(H-hillFront(0)-32), e=edge(y,right), d=rnd()*e, x=right?W-d:d, q=1-d/e;
+    const r=rnd(), id=q<.2?(r<.6?'tB':'tD'):r<.55?'tC':r<.93?'tD':'tB', s=K*(.84+.3*rnd());
+    if(put.every(p=>Math.hypot(p[0]-x,(p[1]-y)*1.5)>19*K)&&fits(id,x,y,s,3)){put.push([x,y]);add(id,x,y,s);} }
+  // clumps: ready-made groups, the big ones first, each as far as possible from the others
+  const G=[[['tC',-14,-12,1.25],['tC',10,-16,1.45],['tD',30,-6,1.1],['tD',-32,-3,1.05],['tC',2,0,1],['tB',20,5,1],['tB',-16,6,.9]],
+    [['tD',-14,-9,1.3],['tD',13,-12,1.2],['tC',33,-4,1.05],['tB',-30,1,1],['tB',3,4,1.05],['gT',24,7,1]],
+    [['tC',0,-10,1.35],['tC',-18,-3,1.05],['tC',17,-1,1.1],['tB',2,4,.95]],
+    [['tD',0,-6,1.25],['tC',20,-2,1],['tB',-18,1,.95],['gT',8,5,1]],
+    [['tC',-8,-3,1.15],['tC',9,0,.9],['gT',-20,2,1]],
+    [['tB',-9,0,1.1],['tB',9,3,.9],['gT',25,3,1]],
+    [['tD',-5,-2,1.05],['tB',12,3,.8]], [['tC',-6,-2,1.1],['tB',8,3,.75]]];
+  const plan=phone?[0,1,2,3,2,3,1,4,3,5,2,4,3,5,4,5,6,7,6,7,6,7]:[0,1,0,2,1,3,2,0,3,1,2,4,3,2,5,4,3,5,4,5,3,5,7,6,4,7,6,7,6,7,6], seat=[];
+  plan.forEach((g,n)=>{ let best=null,bd=0; const set=G[g], m=n%2?-1:1;
+    for(let t=0;t<900;t++){ const x=rnd()*W,y=hillFront(x)+30+rnd()*(H-hillFront(x)-38);
+      if(x<edge(y,false)+26||W-x<edge(y,true)+26) continue;
+      const d=Math.min(999,...seat.map(p=>Math.hypot(p[0]-x,(p[1]-y)*1.25))); if(d<=bd) continue;
+      if(!set.every(([id,dx,dy,s])=>fits(id,x+dx*m*K,y+dy*K,s*K,4))) continue; bd=d; best=[x,y]; }
+    if(!best||bd<(phone?[75,58]:[88,70])[+(g>3)]) return; seat.push(best);
+    const [x,y]=best, w=Math.max(...set.map(a=>Math.abs(a[1])))+18;
+    low.push(`<ellipse class="glade" cx="${x.toFixed(1)}" cy="${(y+1).toFixed(1)}" rx="${(w*K).toFixed(1)}" ry="${(11*K).toFixed(1)}"/>`);
+    set.forEach(([id,dx,dy,s])=>add(id,x+dx*m*K,y+dy*K,s*K)); });
+  // tiny far groves at the foot of the mountains, beyond the river
+  (phone?[[52,300,0],[150,296,1],[250,300,2],[470,298,1]]:[[64,304,0],[104,313,2],[296,301,1],[478,309,2],[512,300,0],[690,294,1],[868,297,2],[1128,312,2],[1330,302,1],[1376,296,2],[1478,299,0]]).forEach(([x,y,g])=>{ if(!phone) x*=W/1540;
+    [[['tC',-9,0,1],['tC',2,-3,1.2],['tD',14,1,1]],[['tD',-8,0,1.1],['tC',7,-1,1.05],['tB',18,2,.8]],[['tC',-5,0,1.1],['tC',6,1,.85]]][g].forEach(([id,dx,dy,s])=>add(id,x+dx*.7,y+dy*.7,s*(phone?.5:.6)));});
+  document.getElementById('glades').innerHTML=low.join('');
+  box.innerHTML=out.sort((a,b)=>a[0]-b[0]).map(o=>o[1]).join('');
+}
+function houseEl(h){
+  const isTower=h.i<0, isWs=h.i===-2, s=isTower?null:ST[h.i], {phone,sc}=LAY;
+  const el=document.createElementNS(NS,'g');
+  const isDone=!isTower&&done.has(s.id);
+  el.setAttribute('class','house'+(isWs?' workshop':isTower?' tower':'')+(!isTower&&s.lair?' lair':'')+(isDone?' done':''));
+  el.setAttribute('transform',`translate(${h.x},${h.y.toFixed(1)})`);
+  el.setAttribute('tabindex','0'); el.setAttribute('role','button');
+  el.setAttribute('aria-label',isWs?'Мастерская звуков: как поставить трудные звуки':isTower?'Башня бунтарей: все исключения':`Остановка ${h.i+1}, ${h.n}: ${s.name}${isDone?', пройдена':''}`);
+  const ph=phone?54:47;
+  el.innerHTML=`<rect x="${-52*sc}" y="${-92*sc}" width="${104*sc}" height="${92*sc+12}" fill="none" pointer-events="all"/><ellipse class="shd" cx="0" cy="0" rx="${56*sc}" ry="${5*sc}"/>
+    <g class="art"><g transform="scale(${sc}) translate(-50 -96)">${ART[h.k]}</g></g>
+    <g class="pill" transform="translate(0,10)"><rect x="-90" y="0" width="180" height="${ph}" rx="10"/><text class="pn" y="${phone?23:20}">${esc(h.n)}</text><text class="ps" y="${phone?43:37.5}">${esc(h.s)}</text></g>
+    <g class="badge" transform="translate(-90,10)"><circle r="${phone?15:13}"/><text class="bn">${isWs?'♪':isTower?'!':h.i+1}</text><path class="tick" d="M-6,0L-2,4L6,-5"/></g>`;
+  const go=isWs?(()=>openWs(null,el)):isTower?(()=>{tab('rb');document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'});}):(()=>openSt(s.id,el));
+  el.addEventListener('click',go);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  return el;
+}
+// size each signboard to its text; the number sits on its corner
+function fitPills(){
+  document.querySelectorAll('#houses .house').forEach(g=>{
+    const w=Math.max(...[...g.querySelectorAll('.pn,.ps')].map(t=>{try{return t.getComputedTextLength();}catch(e){return 0;}}));
+    if(w>0){const r=g.querySelector('.pill rect'),pw=w+32;r.setAttribute('x',-pw/2);r.setAttribute('width',pw);
+      g.querySelector('.badge').setAttribute('transform',`translate(${(-pw/2).toFixed(1)},9)`);}
+  });
+}
+function renderHouses(){
+  const g=document.getElementById('houses'); g.innerHTML='';
+  LAY.items.forEach(h=>g.appendChild(houseEl(h)));
+  fitPills();
+}
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{fitPills();drawDecor();});
+// animations rest while the map is off screen or a card is open
+let mapSeen=true;
+const rest=()=>document.getElementById('map').classList.toggle('rest',!mapSeen||!document.getElementById('overlay').hidden);
+if('IntersectionObserver' in window) new IntersectionObserver(e=>{mapSeen=e[e.length-1].isIntersecting;rest();}).observe(document.getElementById('map'));
+new MutationObserver(rest).observe(document.getElementById('overlay'),{attributes:true,attributeFilter:['hidden']});
+PHONE.addEventListener?.('change',()=>{drawScene();renderHouses();drawDecor();});
+
+/* panel */
+function renderPaneSt(){
+  document.getElementById('paneSt').innerHTML='<ul class="stlist">'+ST.map(s=>`<li><button type="button" class="st${done.has(s.id)?' done':''}${s.lair?' lair':''}" data-id="${s.id}">
+    <span class="no">${s.no+1}</span><span class="t">${esc(s.name)}</span><span class="mk">${done.has(s.id)?'✓ пройдена':(s.rebs.length?s.rebs.length+' бунт.':'')}</span>
+    <span class="d">${esc(HOUSE[s.no].n)} · ${esc(s.d)}</span></button></li>`).join('')
+    +`<li><button type="button" class="st ws" id="wsItem"><span class="no">♪</span><span class="t">Трудные звуки</span><span class="mk">${WS.length} звуков</span>
+    <span class="d">Мастерская звуков · ${WS.map(w=>'['+w.ipa+']').join(' ')}: как поставить язык</span></button></li></ul>`;
+  document.querySelectorAll('#paneSt .st[data-id]').forEach(b=>b.onclick=()=>openSt(b.dataset.id,b));
+  document.getElementById('wsItem').onclick=e=>openWs(null,e.currentTarget);
+}
+let filt='';
+function renderPaneRb(){
+  const p=document.getElementById('paneRb');
+  if(!p.dataset.ready){
+    p.innerHTML=`<div class="hallhead"><p>Все слова-исключения со всех остановок. Нажмите на слово, чтобы послушать, и отметьте «Знаю», когда запомните.</p>
+      <input class="find" id="find" type="search" placeholder="Найти слово или звук, например ea" aria-label="Поиск по бунтарям"></div><ul class="rows" id="rows"></ul>`;
+    p.dataset.ready='1';
+    document.getElementById('find').addEventListener('input',e=>{filt=e.target.value.trim().toLowerCase();renderRows();});
+  }
+  renderRows();
+}
+function renderRows(){
+  const ul=document.getElementById('rows'); if(!ul) return;
+  const list=REBS.filter(r=>!filt||r.w.w.toLowerCase().includes(filt)||(r.w.ipa||'').toLowerCase().includes(filt)||r.st.some(s=>s.name.toLowerCase().includes(filt)));
+  if(!list.length){ul.innerHTML='<li class="empty">Ничего не найдено.</li>';return;}
+  ul.innerHTML=list.map(r=>{const k=r.w.w.toLowerCase();return `<li class="row${known.has(k)?' known':''}">
+    <span class="w">${esc(r.w.w)}</span>
+    <span class="ctl">${HAS_TTS?`<button type="button" class="ib" data-say="${esc(r.w.w)}" aria-label="Послушать слово ${esc(r.w.w)}">${ICON_SPK}</button>`:''}
+      <a class="ib" href="${dictUrl(r.w.w)}" target="_blank" rel="noopener" aria-label="Открыть ${esc(r.w.w)} в словаре" title="Cambridge Dictionary">${ICON_BOOK}</a>
+      <button type="button" class="knownbtn" data-k="${esc(k)}" aria-pressed="${known.has(k)}">${known.has(k)?'✓ Знаю':'Знаю'}</button></span>
+    <span class="tr">[${esc(r.w.ipa)}] <span class="ru">· ${esc(r.w.ru)}</span></span>
+    <span class="tag">${r.st.map(s=>esc(s.name)).join(' · ')}</span></li>`;}).join('');
+  ul.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  ul.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;known.has(k)?known.delete(k):known.add(k);store(K2,known);renderRows();renderStats();});
+}
+function renderStats(){
+  const n=ST.filter(s=>done.has(s.id)).length;
+  document.getElementById('stNum').innerHTML=`${n} <small>из ${ST.length}</small>`;
+  document.getElementById('stBar').style.width=(n/ST.length*100)+'%';
+  const kn=REBS.filter(r=>known.has(r.w.w.toLowerCase())).length;
+  document.getElementById('rbNum').innerHTML=`${kn} <small>из ${REBS.length}</small>`;
+  document.getElementById('rbBar').style.width=(kn/REBS.length*100)+'%';
+  document.getElementById('rbCount').textContent=REBS.length;
+}
+function renderAll(){renderHouses();renderPaneSt();renderStats();if(!document.getElementById('paneRb').hidden)renderRows();}
+
+/* tabs */
+function tab(which){
+  const a=which==='st';
+  document.getElementById('tabSt').setAttribute('aria-selected',a);
+  document.getElementById('tabRb').setAttribute('aria-selected',!a);
+  document.getElementById('paneSt').hidden=!a; document.getElementById('paneRb').hidden=a;
+  if(!a) renderPaneRb();
+}
+document.getElementById('tabSt').onclick=()=>tab('st');
+document.getElementById('tabRb').onclick=()=>tab('rb');
+
+/* sheet */
+const overlay=document.getElementById('overlay'), sheet=document.getElementById('sheet'); let lastFocus=null;
+const chip=(w,reb)=>`<button type="button" class="chip${reb?' reb':''}" data-say="${esc(w.w)}" ${HAS_TTS?'':'disabled'} aria-label="${esc(w.w)}${HAS_TTS?', послушать':''}">
+  <span class="w">${esc(w.w)}</span>${HAS_TTS?`<span class="sp-i">${ICON_SPK}</span>`:''}<span class="tr">[${esc(w.ipa)}]<span class="ru"> ${esc(w.ru)}</span></span></button>`;
+function openSt(id,from){
+  const s=ST.find(x=>x.id===id); lastFocus=from||document.activeElement;
+  let body=`<p class="why"><b>Почему ${esc(HOUSE[s.no].n[0].toLowerCase()+HOUSE[s.no].n.slice(1))}?</b> ${esc(HOUSE[s.no].why)}</p><p class="intro">${esc(s.intro)}</p>`;
+  if(s.note) body+=`<p class="pnote">${esc(s.note)}</p>`;
+  if(s.wsr) body+=`<p class="pnote">А как произносить сам звук r в начале слова, в red и right? Он совсем не похож на русское «р».<br><button type="button" class="wslink" data-ws="r">Мастерская звуков →</button></p>`;
+  if(s.alphabet){
+    body+=`<h4>Названия букв</h4><div class="alpha">${LET.map(l=>`<button type="button" class="let${VOW.includes(l[0])?' v':''}" data-say="${esc(l[1])}" ${HAS_TTS?'':'disabled'}>
+      <span class="L">${l[0]}<small>${l[0].toLowerCase()}</small></span><span class="nm ru">${l[2]}</span></button>`).join('')}</div>`;
+  }
+  s.pats.forEach((p,pi)=>{
+    if(p.sub&&!(s.pats[pi-1]||{}).sub) body+=`<h4>Маленькие подправила</h4><p class="pnote" style="margin-bottom:12px">${esc(s.subIntro||'Эти группы слов читаются не по основному правилу, но слов в каждой группе много, и они ведут себя одинаково. Это не бунтари, а правила поменьше.')}</p>`;
+    body+=`<div class="pat${s.allRebels?' rb':''}"><div class="hd"><span class="sp">${esc(p.s)}</span><span class="ip">[${esc(p.ipa)}]</span><span class="rr ru">${esc(p.ru)}</span></div>
+      ${p.tip?`<p class="tip"><b>Подсказка.</b> ${esc(p.tip)}</p>`:''}<div class="chips">${p.w.map(w=>chip(w,s.allRebels)).join('')}</div>${p.ws?`<button type="button" class="wslink" data-ws="${p.ws}">Как поставить звук: мастерская звуков →</button>`:''}</div>`;
+  });
+  if(!s.allRebels && s.rebs.length){
+    body+=`<h4>Бунтари этой остановки</h4><div class="pat rb"><p class="tip">Эти слова не подчиняются правилу. Их нужно запомнить отдельно, они же собраны в зале бунтарей.</p><div class="chips">${s.rebs.map(w=>chip(w,true)).join('')}</div></div>`;
+  }
+  if(!HAS_TTS) body+=`<p class="noaudio">Озвучка в этом браузере недоступна. Слово можно проверить в онлайн-словаре.</p>`;
+  body+=`<h4>Проверь себя</h4><div id="quiz">${s.quiz.map((q,i)=>`<div class="q" data-i="${i}"><div class="p"><span>Как читается:</span> <b>${esc(q[0])}</b>${HAS_TTS?`<button type="button" class="ib" data-say="${esc(s.alphabet?(LET.find(l=>l[0]===q[0])||[0,q[0]])[1]:q[0])}" aria-label="Послушать">${ICON_SPK}</button>`:''}</div>
+    <div class="opts">${q[1].map((o,j)=>`<button type="button" class="opt" data-j="${j}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="res" hidden></div></div>`).join('')}</div>`;
+  body+=`<p class="legend">* — приблизительная транскрипция: в русском такого звука нет.</p>`;
+  sheet.innerHTML=`<button class="close" type="button" aria-label="Закрыть">×</button>
+    <div class="crumb">Остановка ${s.no+1} · ${esc(HOUSE[s.no].n)}</div><h3 id="sheetTitle">${esc(s.name)}</h3>${body}
+    <div class="actions"><button class="btn primary" type="button" id="check">Проверить</button><span class="score" id="score" aria-live="polite"></span><span style="flex:1"></span>
+    <button class="btn ${done.has(id)?'done':'ghost'}" type="button" id="toggleDone">${done.has(id)?'✓ Пройдена':'Отметить как пройденную'}</button></div>`;
+  sheet.querySelector('.close').onclick=closeSt;
+  sheet.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{say(b.dataset.say);}));
+  sheet.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+  sheet.querySelectorAll('.wslink').forEach(b=>b.onclick=()=>openWs(b.dataset.ws,lastFocus));
+  sheet.querySelector('#check').onclick=()=>check(s);
+  sheet.querySelector('#toggleDone').onclick=()=>setDone(id,!done.has(id));
+  overlay.hidden=false; document.body.style.overflow='hidden'; sheet.scrollTop=0; sheet.querySelector('.close').focus();
+}
+function setDone(id,v){
+  v?done.add(id):done.delete(id); store(K1,done); renderAll();
+  const b=sheet.querySelector('#toggleDone'); if(b){b.className='btn '+(v?'done':'ghost');b.textContent=v?'✓ Пройдена':'Отметить как пройденную';}
+}
+function check(s){
+  let right=0;
+  s.quiz.forEach((q,i)=>{
+    const box=sheet.querySelector(`.q[data-i="${i}"]`); const sel=box.querySelector('.opt[aria-pressed="true"]'); const ok=!!sel&&+sel.dataset.j===q[2];
+    if(ok) right++;
+    box.querySelectorAll('.opt').forEach(o=>o.classList.toggle('is-correct',+o.dataset.j===q[2]));
+    box.classList.toggle('right',ok); box.classList.toggle('wrong',!ok);
+    const w=WORD[q[0].toLowerCase()]; const res=box.querySelector('.res'); res.hidden=false;
+    res.innerHTML=(ok?'<b>Верно.</b> ':`<b>Правильно: ${esc(q[1][q[2]])}.</b> `)+(w?`[${esc(w.ipa)}]`:'');
+  });
+  const total=s.quiz.length; let msg=`${right} из ${total}`;
+  if(right/total>=0.75){ if(!done.has(s.id)){setDone(s.id,true);msg+=' · остановка отмечена как пройденная';} }
+  else msg+=' · послушайте слова ещё раз и попробуйте снова';
+  sheet.querySelector('#score').textContent=msg;
+}
+/* Mouth in profile (facing left): the first position is the similar Russian sound, the second the English one */
+const MO={
+  base:{tip:[106,129],blade:[118,121],front:[140,114],dors:[165,111],back:[189,117],root:[202,136],rootL:[204,168],base:[186,182],floor:[145,174],under:[116,154],uTip:[108,140]},
+  s:{tip:[104,131],blade:[114,115],front:[138,110],dors:[165,110]},
+  th:{tip:[89,125],blade:[103,120],front:[132,114],dors:[162,111],uTip:[96,132],under:[112,150]},
+  rr:{tip:[112,110],blade:[124,112],front:[142,113],dors:[165,112],back:[189,118],uTip:[109,124]},
+  r:{tip:[127,111],blade:[140,120],front:[156,117],dors:[171,114],back:[190,119],uTip:[117,127],under:[114,150]},
+  n:{tip:[110,110],blade:[122,112],front:[142,114],dors:[165,112],back:[189,118],uTip:[108,124]},
+  ng:{tip:[105,131],blade:[116,125],front:[138,121],dors:[166,108],back:[187,108],root:[201,132],uTip:[106,142]},
+  e:{tip:[106,130],blade:[117,119],front:[137,110],dors:[158,111],back:[186,119]},
+  er:{tip:[106,131],blade:[119,125],front:[141,120],dors:[164,113],back:[188,116]}};
+const MO_ORDER=['tip','blade','front','dors','back','root','rootL','base','floor','under','uTip'];
+const f1=n=>(+n).toFixed(1);
+function tongueD(k){
+  const p={...MO.base,...MO[k]}, a=MO_ORDER.map(n=>p[n]), n=a.length; let d=`M${a[0].map(f1)}`;
+  for(let i=0;i<n;i++){const p0=a[(i-1+n)%n],p1=a[i],p2=a[(i+1)%n],p3=a[(i+2)%n];
+    d+=`C${f1(p1[0]+(p2[0]-p0[0])/6)},${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)},${f1(p2[1]-(p3[1]-p1[1])/6)} ${p2.map(f1)}`;}
+  return d+'Z';
+}
+const LIPS={n:['M100,100 C94,100 88,104 87,110 C86,115 86,119 90,120 L100,120Z','M100,131 L91,131 C87,132 86,137 88,142 C90,147 96,149 100,149Z'],
+            o:['M100,100 C92,100 83,104 81,110 C80,115 81,119 86,121 L100,121Z','M100,130 L87,130 C82,131 81,136 83,141 C85,146 94,149 100,149Z']};
+const VELUM={up:'M180,94 C194,93 208,91 217,95 C218,101 212,106 204,106 C196,106 188,102 180,100Z',
+             down:'M180,94 C190,98 198,108 200,122 C200,128 194,130 192,124 C190,114 186,104 180,100Z'};
+const AIR={mouth:'M206,212 C210,180 210,142 197,120 C187,104 170,100 150,100 C128,100 112,112 97,121 L72,124',
+           nose:'M206,212 C210,180 212,142 210,112 C209,94 205,82 190,78 C160,74 120,77 97,87 L76,96'};
+function mouthSVG(w,anim){
+  const T=[tongueD(w.A),tongueD(w.B)], L=[LIPS[w.lipsA||'n'],LIPS[w.lipsB||'n']];
+  const KT='keyTimes="0;.18;.36;.84;1" calcMode="spline" keySplines="0 0 1 1;.45 0 .55 1;0 0 1 1;.45 0 .55 1" dur="7s" repeatCount="indefinite"';
+  const mv=(a,b)=>anim&&a!==b?`<animate attributeName="d" values="${a};${a};${b};${b};${a}" ${KT}/>`:'';
+  const ph=(on)=>anim?`<animate attributeName="opacity" values="${on?'1;1;0;0;1':'0;0;1;1;0;0'}" keyTimes="${on?'0;.2;.3;.9;1':'0;.28;.38;.84;.92;1'}" dur="7s" repeatCount="indefinite"/>`:'';
+  const note=(c,on)=>`<g class="mo-note" opacity="${anim?(on?1:0):(on?0:1)}">${ph(on)}<text class="mo-h" x="-44" y="18">${c.h}</text>
+    ${c.t.map((t,i)=>`<text class="mo-t" x="-44" y="${178+i*15}">${t}</text>`).join('')}
+    <path class="mo-lead" d="M${-40+6.2*Math.max(...c.t.map(t=>t.length))},${174} Q${(c.at[0]+20)/2},${(c.at[1]+190)/2} ${c.at}"/><circle class="mo-dot" cx="${c.at[0]}" cy="${c.at[1]}" r="2.6"/>${c.extra||''}</g>`;
+  return `<svg class="mo" viewBox="-50 0 300 222" role="img" aria-label="${w.aria}">
+    <path class="mo-skin" d="M260,0 H172 C142,2 114,12 103,32 L80,76 C76,82 78,88 86,89 L95,90 C93,94 92,97 94,100 L100,100 V149 C96,151 94,156 96,162 C98,174 108,184 128,186 C146,188 156,193 160,206 L164,222 H260Z"/>
+    <path class="mo-cav" d="M88,121 C96,121 100,110 108,108 C124,98 154,92 184,95 C190,95 196,94 200,92 C200,88 196,85 188,85 C160,85 130,87 104,93 C98,95 94,93 89,91 C96,80 120,72 150,70 C180,68 204,70 214,80 C222,110 224,160 221,222 L196,222 C198,204 200,192 196,185 C180,179 150,177 130,171 C112,165 100,150 92,132 C90,128 89,125 88,121Z"/>
+    <path class="mo-skin mo-ln" d="${VELUM[w.velum||'up']}"/>
+    <path class="mo-voice${w.voiced?' on':''}" d="M199,204 l4,-3 l4,3 l4,-3 l4,3"/>
+    <path class="mo-air" d="${AIR[w.air||'mouth']}"/><path class="mo-arrow" d="${w.air==='nose'?'M80,90 L73,96.5 L82,99':'M77,119.5 L71,124 L77,128.5'}"/>
+    <path class="mo-tongue" d="${anim?T[0]:T[1]}">${mv(T[0],T[1])}</path>
+    <path class="mo-tooth" d="M96,104 L104,104 L103,119 C102,123 97,123 96,119Z"/><path class="mo-tooth" d="M97,142 L105,142 L104,131 C103,127 98,127 97,131Z"/>
+    <path class="mo-skin mo-ln" d="${anim?L[0][0]:L[1][0]}">${mv(L[0][0],L[1][0])}</path><path class="mo-skin mo-ln" d="${anim?L[0][1]:L[1][1]}">${mv(L[0][1],L[1][1])}</path>
+    <path class="mo-face" d="M172,0 C142,2 114,12 103,32 L80,76 C76,82 78,88 86,89 L95,90 C93,94 92,97 94,100 M96,149 C94,156 96,162 98,170 C102,180 112,185 128,186 C146,188 156,193 160,206 L164,222"/>
+    <path class="mo-ln0" d="M108,108 C124,98 154,92 180,95"/>
+    ${note(w.ru,true)}${note(w.en,false)}
+  </svg>`;
+}
+
+/* The sound workshop: five sounds Russian speakers find hardest. Each starts from a similar Russian sound */
+const PW=s=>s.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const [w,ipa]=x.split('|');return {w,ipa,ru:''};});
+const WS=[
+ {id:'th',ipa:'θ',ex:'think',name:'Глухой th',A:'s',B:'th',voiced:false,
+  ru:{h:'Русское «с»',t:['Кончик языка','за нижними зубами'],at:[104,131]},en:{h:'Английский [θ]',t:['Кончик языка','между зубами'],at:[89,125]},
+  steps:['Скажите русское «с-с-с». Кончик языка сейчас спрятан за нижними зубами.','Не прекращая выдыхать, выдвиньте кончик языка вперёд, между зубами. Он чуть выглядывает, на 1–2 мм.','Слегка прижмите язык верхними зубами и дуйте дальше: получится тихое шипение. Голос не включается.','Теперь со словом: th…ink → think. Сначала медленно, потом быстрее.'],
+  check:'Посмотрите в зеркало: на звуке кончик языка должен быть виден. Если его не видно, получится «с».',
+  bad:'«Синк», «финк» или «тинк»: язык спрятался за зубы, и звук превратился в русский.',
+  words:'think|θɪŋk; three|θriː; thank you|ˈθæŋk juː; bath|bɑːθ; mouth|maʊθ; birthday|ˈbɜːθdeɪ',
+  pairs:'think|θɪŋk~sink|sɪŋk; three|θriː~free|friː; thick|θɪk~sick|sɪk; mouth|maʊθ~mouse|maʊs'},
+ {id:'dh',ipa:'ð',ex:'this',name:'Звонкий th',A:'s',B:'th',voiced:true,
+  ru:{h:'Русское «з»',t:['Кончик языка','за нижними зубами'],at:[104,131]},en:{h:'Английский [ð]',t:['Кончик между зубами,','голос включён'],at:[89,125]},
+  steps:['Поставьте язык, как для глухого th: кончик между зубами.','Включите голос, как будто говорите «з-з-з». Кончик языка начнёт щекотно вибрировать.','Звук короткий и мягкий, язык сразу уходит к следующему звуку: th…is → this.'],
+  check:'Положите ладонь на горло: на [ð] чувствуется дрожание, на [θ] нет. Это единственная разница между двумя th.',
+  bad:'«Зис» или «дис». Чаще всего это случается в маленьких словах the, this, that, they, there, а именно в них этот звук встречается постоянно.',
+  words:'this|ðɪs; that|ðæt; the|ðə; they|ðeɪ; mother|ˈmʌðə; with|wɪð',
+  pairs:'they|ðeɪ~day|deɪ; then|ðen~den|den; though|ðəʊ~dough|dəʊ; breathe|briːð~breeze|briːz'},
+ {id:'r',ipa:'r',ex:'red',name:'Английский r',A:'rr',B:'r',lipsB:'o',voiced:true,
+  ru:{h:'Русское «р»',t:['Кончик стучит','о бугорок за зубами'],at:[112,110],extra:'<path class="mo-trill" d="M112,100 l3,-3 l3,3 l3,-3"/>'},en:{h:'Английский [r]',t:['Кончик отведён назад','и ничего не касается'],at:[127,111]},
+  steps:['Скажите русское «ж-ж-ж» и тяните звук.','Медленно отводите кончик языка назад и чуть вверх, пока он ничего не касается. «Ж» станет мягким, гудящим звуком: это и есть английский r.','Губы слегка округлите, как будто собираетесь сказать «у».','Язык не дрожит и не стучит, никакого «р-р-р». Сразу переходите к гласной: r…ed → red.'],
+  check:'Скажите по очереди «р-р-р» и [r]. На русском звуке кончик языка бьётся о бугорок за верхними зубами, на английском он висит в воздухе.',
+  bad:'Русское раскатистое «р». И ещё: в британском произношении r после гласной не читается: car, her, park. Это правило Конуры.',
+  words:'red|red; right|raɪt; run|rʌn; very|ˈveri; sorry|ˈsɒri; tree|triː; dream|driːm; three|θriː'},
+ {id:'ng',ipa:'ŋ',ex:'sing',name:'ng и -ing',A:'n',B:'ng',velum:'down',air:'nose',voiced:true,
+  ru:{h:'Русское «н»',t:['Кончик языка','у бугорка за зубами'],at:[110,110]},en:{h:'Английский [ŋ]',t:['Спинка языка','у мягкого нёба'],at:[178,106]},
+  steps:['Скажите «к» и запомните, где спинка языка касается нёба: далеко сзади.','Прижмите туда спинку языка, а кончик опустите за нижние зубы.','Не размыкая, включите голос: звук пойдёт через нос. Получится «н», только глубже, «в горле».','В конце не отпускайте язык резко: никакого «г» или «к» после звука. sing, а не «синг».'],
+  check:'Зажмите нос пальцами: звук должен прерваться. Если он продолжается, воздух идёт через рот.',
+  bad:'«Синг» с твёрдым «г» на конце или простое «н», как в sin. Особенно следите за окончанием -ing: reading, going, morning.',
+  words:'sing|sɪŋ; long|lɒŋ; thing|θɪŋ; young|jʌŋ; morning|ˈmɔːnɪŋ; reading|ˈriːdɪŋ',
+  pairs:'sin|sɪn~sing|sɪŋ; thin|θɪn~thing|θɪŋ; ran|ræn~rang|ræŋ; win|wɪn~wing|wɪŋ'},
+ {id:'er',ipa:'ɜː',ex:'bird',name:'ir, er, ur',A:'e',B:'er',voiced:true,
+  ru:{h:'Русское «э»',t:['Язык впереди'],at:[137,110]},en:{h:'Английский [ɜː]',t:['Язык посередине,','спокойный'],at:[160,113]},
+  steps:['Скажите русское «э».','Чуть отодвиньте язык назад, к середине рта, и расслабьте его. Он лежит спокойно и ничего не касается.','Губы не округляйте и не растягивайте: они нейтральные, как у спокойного лица.','Тяните звук, он долгий. Букву r не произносите: bird звучит как [bɜːd].'],
+  check:'Посмотрите в зеркало: губы не должны вытягиваться трубочкой, как на русском «ё».',
+  bad:'«Бёрд» с округлёнными губами, как русское «ё», или «бэрд», «бирд» с русским «р».',
+  words:'bird|bɜːd; her|hɜː; turn|tɜːn; first|fɜːst; work|wɜːk; girl|ɡɜːl',
+  pairs:'bird|bɜːd~bed|bed; work|wɜːk~walk|wɔːk; shirt|ʃɜːt~short|ʃɔːt; burn|bɜːn~born|bɔːn'}];
+WS.forEach(w=>{w.aria=`Схема: положение языка для звука [${w.ipa}] в сравнении с русским звуком`;});
+const MOTION=matchMedia('(prefers-reduced-motion: reduce)');
+function openWs(id,from){
+  const w=WS.find(x=>x.id===id)||WS[0]; lastFocus=from||lastFocus||document.activeElement;
+  const anim=!MOTION.matches, chipW=x=>chip({w:x.w,ipa:x.ipa,ru:''},false);
+  const pairs=w.pairs?`<h4>Не перепутайте</h4><div class="pairs">${w.pairs.split(';').map(p=>{const [a,b]=p.trim().split('~').map(q=>PW(q)[0]);return `<div class="pair">${chipW(a)}<span class="vs">или</span>${chipW(b)}</div>`;}).join('')}</div>`:'';
+  sheet.innerHTML=`<button class="close" type="button" aria-label="Закрыть">×</button>
+    <div class="crumb">Мастерская звуков</div><h3 id="sheetTitle">Трудные звуки</h3>
+    <p class="intro">Этих звуков нет в русском, поэтому их приходится ставить специально. Схема показывает рот в разрезе: сначала похожий русский звук, потом английский. Повторяйте перед зеркалом, медленно, а потом со словами.</p>
+    <div class="ws-pick" role="group" aria-label="Выберите звук">${WS.map(x=>`<button type="button" data-ws="${x.id}" aria-pressed="${x===w}"><b>[${x.ipa}]</b><span>${esc(x.ex)} · ${esc(x.name)}</span></button>`).join('')}</div>
+    <div class="ws-fig">${mouthSVG(w,anim)}<div class="ws-cap"><span><i></i>воздух идёт через ${w.air==='nose'?'нос':'рот'} · ${w.voiced?'голос включён':'голоса нет, только выдох'}</span>${anim?'<button type="button" class="ws-pause" aria-pressed="false">Пауза</button>':''}</div></div>
+    <h4>Как поставить звук [${esc(w.ipa)}]</h4><ol class="ws-steps">${w.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+    <div class="ws-box"><b>Проверьте себя.</b> ${esc(w.check)}</div>
+    <div class="ws-box bad"><b>Частая ошибка.</b> ${esc(w.bad)}</div>
+    <h4>Послушайте и повторите</h4><div class="chips">${PW(w.words).map(chipW).join('')}</div>${pairs}
+    ${HAS_TTS?'':'<p class="noaudio">Озвучка в этом браузере недоступна.</p>'}`;
+  sheet.querySelector('.close').onclick=closeSt;
+  sheet.querySelectorAll('.ws-pick button').forEach(b=>b.onclick=()=>{openWs(b.dataset.ws);sheet.querySelector(`.ws-pick button[data-ws="${b.dataset.ws}"]`).focus();});
+  sheet.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.say)));
+  const pz=sheet.querySelector('.ws-pause'), svg=sheet.querySelector('svg.mo');
+  if(pz) pz.onclick=()=>{const on=pz.getAttribute('aria-pressed')!=='true'; on?svg.pauseAnimations():svg.unpauseAnimations(); pz.setAttribute('aria-pressed',on); pz.textContent=on?'Продолжить':'Пауза'; svg.classList.toggle('paused',on);};
+  overlay.hidden=false; document.body.style.overflow='hidden'; sheet.scrollTop=0; if(!id||from) sheet.querySelector('.close').focus();
+}
+function closeSt(){
+  overlay.hidden=true; document.body.style.overflow=''; if(HAS_TTS){try{speechSynthesis.cancel();}catch(e){}}
+  lastFocus&&lastFocus.focus&&lastFocus.focus();
+}
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeSt();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)closeSt();});
+
+/* settings */
+const ruT=document.getElementById('ruToggle');
+function applyRu(){document.body.classList.toggle('no-ru',!showRu);ruT.checked=showRu;}
+ruT.onchange=()=>{showRu=ruT.checked;try{localStorage.setItem(K3,showRu?'1':'0');}catch(e){}applyRu();};
+const reset=document.getElementById('reset'); let armed=false,armT;
+reset.onclick=()=>{
+  if(!armed){armed=true;reset.classList.add('confirm');reset.textContent='Нажмите ещё раз, чтобы сбросить';armT=setTimeout(()=>{armed=false;reset.classList.remove('confirm');reset.textContent='Сбросить отметки';},4000);return;}
+  clearTimeout(armT);armed=false;done.clear();known.clear();store(K1,done);store(K2,known);renderAll();
+  reset.classList.remove('confirm');reset.textContent='Отметки сброшены';setTimeout(()=>reset.textContent='Сбросить отметки',2000);
+};
+
+drawScene(); applyRu(); renderAll(); drawDecor();
+</script>
+
+</body></html>

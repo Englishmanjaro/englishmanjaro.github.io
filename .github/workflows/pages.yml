@@ -1,4 +1,4 @@
-# Build the student map and publish it to GitHub Pages on every push to main.
+# Build the student map, add the sound village at /sounds/, and publish to GitHub Pages on every push to main.
 # Only the student page is built; the teacher build and teacher codes never leave the teacher's computer.
 name: Publish map
 
@@ -26,6 +26,10 @@ jobs:
           python-version: "3.12"
       - name: Build the student map
         run: python3 build.py --site _site
+      - name: Add the sound village (static page, copied from grammar-map/sounds/index.html)
+        run: |
+          mkdir -p _site/sounds
+          cp static/sounds/index.html _site/sounds/index.html
       - name: Check that no teacher build slipped in
         run: |
           grep -q "const TEACHER = false;" _site/index.html
