@@ -41,6 +41,7 @@ p{margin:0 0 12px}.lede{max-width:60ch;color:var(--muted);margin:0}
 select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chip{border:1.5px dashed var(--bad);border-radius:10px;padding:5px 12px;font-weight:600;background:var(--surface);cursor:pointer}
 .foot{font-size:13px;color:var(--muted);margin-top:24px}.foot p{margin:0 0 6px}.link{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:var(--muted)}
+.reset{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;margin-top:12px;font-size:14px;font-weight:600;cursor:pointer}.reset:hover{border-color:var(--accent)}.reset.confirm{border-color:var(--bad);color:var(--bad)}
 /* sheet */
 .overlay{position:fixed;inset:0;background:rgba(10,18,30,.6);display:flex;align-items:flex-start;justify-content:center;padding:16px;z-index:5}
 .sheet{background:var(--surface);border-radius:14px;width:100%;max-width:720px;max-height:100%;overflow:auto;padding:24px;position:relative}
@@ -93,13 +94,13 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:600;padding:6px 0}
 <div class="wrap">
 <header><div><div class="eyebrow" data-t="sub"></div><h1 data-t="title"></h1>
 <p class="lede" data-t="lede"></p></div>
-<div class="side"><div class="lang" role="group" aria-label="Language / Язык"><button data-l="en" lang="en">English</button><button data-l="ru" lang="ru">Русский</button></div><div class="eyebrow" data-t="done"></div><div class="num" id="nW"></div><div class="bar"><i id="bW"></i></div></div></header>
+<div class="side"><div class="lang" role="group" aria-label="Language / Язык"><button data-l="en" lang="en">English</button><button data-l="ru" lang="ru">Русский</button></div><div class="eyebrow" data-t="done"></div><div class="num" id="nW"></div><div class="bar"><i id="bW"></i></div><button class="reset" id="reset" type="button" data-t="reset"></button></div></header>
 <div class="mapbox"><svg id="map" role="group"></svg><p class="cap" data-t="cap"></p></div>
 <div class="two"><section class="panel"><h2 data-t="mine"></h2><div id="mine"></div></section>
 <section class="panel"><h2 data-t="exp"></h2><p data-t="expP"></p>
 <div class="row"><select id="lvl"><option value="" data-t="all"></option><option value="A">A1–A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C">C1–C2</option></select><button class="btn primary" id="exp" data-t="start"></button></div></section></div>
 <div class="foot"><p data-t="foot"></p>
-<p><span data-t="keep"></span> <button class="link" id="reset" data-t="reset"></button></p>
+<p><span data-t="keep"></span></p>
 <p>© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</p>
 <p>Voice: Cori (Piper TTS), trained on the Hi-Fi TTS dataset by NVIDIA, CC BY 4.0; recordings by Cori Samuel for LibriVox.</p></div>
 </div>
@@ -110,7 +111,7 @@ const UI={en:{sub:'Reading aloud · B1 and above',title:'The Museum of Tricky Wo
  done:'Words read',cap:'Tap a hall. When you have read all its words correctly, the lamp lights up. One more thing: a mouse is hiding in every hall. Can you find all six?',mapA:'The museum cut open: six halls and the main exhibit',
  mine:'My tricky words',mineP:'These are the words you got wrong. Read a word correctly, and it leaves the list.',mineE:'Nothing here yet. Words you get wrong will appear here.',rep:n=>`Practise all (${n})`,
  exp:'Quick check',expP:'Ten random words from different halls. Handy in class: the student reads, the teacher marks.',all:'All levels',lvl:'Word level',start:'Start',
- foot:'British pronunciation. Word levels follow the Oxford 5000 list. The sign ≈ means that the word is not on the list, so its level is approximate.',keep:'Your marks are saved in this browser only.',reset:'Reset my marks',reset2:'Tap again to reset',
+ foot:'British pronunciation. Word levels follow the Oxford 5000 list. The sign ≈ means that the word is not on the list, so its level is approximate.',keep:'Your marks are saved in this browser only.',reset:'Reset all marks',reset2:'Tap again: all marks will be erased',reset3:'Done! The museum is ready',
  of:'of',listen:'Listen to',close:'Close',closeH:'Close the hall',how:'<b>How it works.</b> Read the word aloud first, and only then show the answer. Compare yourself with the recording and mark the result honestly.',
  rd:'Read correctly',lampOn:'. The lamp is on!',go:'Start the tour',cont:'Continue',again:'Do this hall again',cat:'Hall catalogue: all the words with answers',ok:'✓ correct',no:'practise',
  aloud:'Read it aloud',word:'Word',miss:'Mistakes',two:'This word has two readings. Say both.',one:'How does it sound?',trap:'The trap.',bad:'I made a mistake',good:'I got it right',show:'Show the answer',
@@ -121,7 +122,7 @@ ru:{sub:'Чтение английских слов · от B1 и выше',titl
  done:'Слова прочитаны',cap:'Нажмите на зал. Когда все слова зала прочитаны верно, в нём загорается лампа. И ещё: в каждом зале прячется мышка. Найдёте все шесть?',mapA:'Музей в разрезе: шесть залов и главный экспонат',
  mine:'Мои трудные слова',mineP:'Здесь слова, в которых была ошибка. Прочитаете верно, и слово уйдёт из списка.',mineE:'Пока пусто. Слова с ошибками появятся здесь сами.',rep:n=>`Повторить все (${n})`,
  exp:'Экспресс-проверка',expP:'Десять случайных слов из разных залов. Удобно для урока: ученик читает, преподаватель отмечает.',all:'Все уровни',lvl:'Уровень слов',start:'Начать',
- foot:'Произношение британское. Уровни слов указаны по списку Oxford 5000. Знак ≈ значит, что слова в этом списке нет и уровень примерный.',keep:'Отметки хранятся только в этом браузере.',reset:'Сбросить отметки',reset2:'Нажмите ещё раз, чтобы сбросить',
+ foot:'Произношение британское. Уровни слов указаны по списку Oxford 5000. Знак ≈ значит, что слова в этом списке нет и уровень примерный.',keep:'Отметки хранятся только в этом браузере.',reset:'Сбросить отметки',reset2:'Нажмите ещё раз: сотрутся все отметки',reset3:'Готово! Музей снова как новый',
  of:'из',listen:'Послушать',close:'Закрыть',closeH:'Закрыть зал',how:'<b>Как проходить.</b> Прочитайте слово вслух, только потом откройте ответ. Сравните себя с записью и честно отметьте результат.',
  rd:'Прочитано верно',lampOn:'. Лампа в зале горит!',go:'Начать осмотр',cont:'Продолжить',again:'Пройти зал заново',cat:'Каталог зала: все слова с ответами',ok:'✓ верно',no:'повторить',
  aloud:'Прочитайте вслух',word:'Слово',miss:'Ошибок',two:'У этого слова два чтения. Назовите оба.',one:'Как оно звучит?',trap:'Ловушка.',bad:'Была ошибка',good:'Прочитано верно',show:'Показать ответ',
@@ -350,7 +351,9 @@ function openTrial(from){
     clearTimeout(tm);ov.hidden=true;document.body.style.overflow='';$('stage').scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{open=true;save();update();},700);};
 }
 $('exp').onclick=e=>{const l=$('lvl').value,p=WL.filter(x=>!l||x.r.some(q=>q.lv.replace('≈','').startsWith(l)));run(shuf(p).slice(0,10),t('exp'),e.currentTarget);};
-let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent=t('reset');},4000);b.textContent=t('reset2');return;}clearTimeout(arm);arm=0;st={};open=false;save();update();b.textContent=t('reset');};
+let arm=0;$('reset').onclick=()=>{const b=$('reset'),idle=()=>{arm=0;b.classList.remove('confirm');b.textContent=t('reset');};
+  if(!arm){arm=setTimeout(idle,4000);b.classList.add('confirm');b.textContent=t('reset2');return;}
+  clearTimeout(arm);idle();st={};open=false;save();update();b.textContent=t('reset3');setTimeout(()=>{if(!arm)idle();},2000);};
 function setLang(l){lang=l;document.documentElement.lang=l;document.title=t('title');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$('map').setAttribute('aria-label',t('mapA'));$('lvl').setAttribute('aria-label',t('lvl'));draw();}
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('word-museum-lang',b.dataset.l);}catch(e){}setLang(b.dataset.l);});
