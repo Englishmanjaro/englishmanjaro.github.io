@@ -30,6 +30,10 @@ jobs:
         run: |
           mkdir -p _site/sounds
           cp -r static/sounds/. _site/sounds/
+      - name: Add the museum of difficult words (built in grammar-map/museum)
+        run: |
+          mkdir -p _site/museum
+          cp -r static/museum/. _site/museum/
       - name: Check that no teacher build slipped in
         run: |
           grep -q "const TEACHER = false;" _site/index.html
