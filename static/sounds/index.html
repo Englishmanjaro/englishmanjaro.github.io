@@ -203,7 +203,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 .row .w{font-weight:600;font-size:16px}
 .row .tr{font-size:13px;color:var(--muted);font-family:var(--f-mono)}
 .row .tag{font-size:11.5px;color:var(--muted)}
-.row .ctl{display:flex;gap:6px;align-items:center;grid-row:span 3}
+.row .ctl{display:flex;gap:6px;align-items:center;grid-row:span 4}
 .ib{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:14px}
 .ib:hover{border-color:var(--accent)}
 .ib svg{width:18px;height:18px}
@@ -247,6 +247,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 .chip.reb{border-style:dashed;border-color:var(--rebel);background:var(--surface)}
 .chip.reb .w{color:var(--rebel)}
 .chip .why{display:none}
+.mean{font-size:12.5px;line-height:1.3;color:var(--ink)} .chip .mean{grid-column:1;max-width:190px;margin-top:2px} .chip.reb .sp-i{grid-row:span 3}
 .alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .let{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 6px;cursor:pointer;text-align:center}
 .let:hover{border-color:var(--accent)}
@@ -401,6 +402,7 @@ const ST = [
    P('o','ɒ','о (короткое)','hot|хот|hɒt; dog|дог|dɒɡ; box|бокс|bɒks'),
    P('u','ʌ','а','cup|кап|kʌp; bus|бас|bʌs; sun|сан|sʌn'),
    SUB('a + s, f, th, n','ɑː','а (долгое)','father|фазэ*|ˈfɑːðə; fast|фаст|fɑːst; last|ласт|lɑːst; class|класс|klɑːs; ask|аск|ɑːsk; after|афтэ|ˈɑːftə; can\'t|кант|kɑːnt; dance|данс|dɑːns','В британском произношении a перед s, f, th и перед n с согласной часто долгая. В американском здесь обычный короткий [æ]: фэст, клэс.'),
+   SUB('a + l, ll','ɔː','о (долгое)','ball|бол|bɔːl; call|кол|kɔːl; all|ол|ɔːl; tall|тол|tɔːl; small|смол|smɔːl; wall|уол*|wɔːl; also|олсоу|ˈɔːlsəʊ; always|олуэйз*|ˈɔːlweɪz','Перед l буква a часто читается как долгое [ɔː]: ball — «бол», а не «бэл». Сама l здесь слышна. А в walk и talk она немая: это Дом с привидениями.'),
    SUB('i + nd, ld','aɪ','ай','find|файнд|faɪnd; kind|кайнд|kaɪnd; mind|майнд|maɪnd; child|чайлд|tʃaɪld; wild|уайлд*|waɪld','Перед nd и ld буква i «называет своё имя», хотя слог закрыт. Но children и wind (ветер) читаются коротко.'),
    SUB('o + ld','əʊ','оу','old|оулд|əʊld; cold|коулд|kəʊld; told|тоулд|təʊld; gold|гоулд|ɡəʊld','Перед ld буква o читается долго, как в home.'),
    SUB('w + a','ɒ','о (короткое)','want|уонт*|wɒnt; watch|уоч*|wɒtʃ; wash|уош*|wɒʃ; was|уоз*|wɒz; what|уот*|wɒt','После w буква a обычно звучит как короткое [ɒ], а не [æ]. Сравните cat и what.')],
@@ -515,6 +517,9 @@ const ST = [
 ];
 const LET=[['A','ay','эй'],['B','bee','би'],['C','sea','си'],['D','dee','ди'],['E','ee','и'],['F','eff','эф'],['G','jee','джи'],['H','aitch','эйч'],['I','eye','ай'],['J','jay','джей'],['K','kay','кей'],['L','el','эл'],['M','em','эм'],['N','en','эн'],['O','oh','оу'],['P','pee','пи'],['Q','cue','кью'],['R','ar','а'],['S','ess','эс'],['T','tee','ти'],['U','you','ю'],['V','vee','ви'],['W','double you','дабл-ю'],['X','ex','экс'],['Y','why','уай'],['Z','zed','зэд']];
 const VOW='AEIOU';
+
+// short Russian meanings of the rebels: beginners meet many of these words here for the first time
+const MEAN=Object.fromEntries(`put|класть; son|сын; many|много; women|женщины; mother|мама; brother|брат; other|другой; money|деньги; Monday|понедельник; month|месяц; nothing|ничего; front|передняя часть; most|большинство; both|оба; any|любой, какой-нибудь; busy|занятой; pretty|симпатичный; push|толкать; pull|тянуть; full|полный; school|школа; Christmas|Рождество; stomach|живот, желудок; machine|машина, механизм; chef|шеф-повар; who|кто; whole|целый, весь; finger|палец; have|иметь; give|давать; love|любить; come|приходить; gone|ушёл (3-я форма go); one|один; are|форма глагола be: we are; there|там; some|немного, несколько; done|сделано (3-я форма do); move|двигаться; lose|терять, проигрывать; live|жить; were|были; where|где, куда; whose|чей; once|один раз, однажды; bread|хлеб; head|голова; breakfast|завтрак; weather|погода; great|отличный; break|ломать, перерыв; steak|стейк; said|сказал; says|говорит; again|снова; ready|готовый; dead|мёртвый; heavy|тяжёлый; health|здоровье; already|уже; instead|вместо этого; people|люди; eye|глаз; buy|покупать; build|строить; fruit|фрукты; juice|сок; shoe|ботинок, туфля; word|слово; work|работа, работать; world|мир; war|война; warm|тёплый; doctor|врач; bear|медведь; pear|груша; wear|носить (одежду); heart|сердце; learn|учить, узнавать; early|рано; earth|земля; heard|слышал; four|четыре; your|твой, ваш; course|курс; journey|путешествие, поездка; blood|кровь; door|дверь; country|страна; young|молодой; you|ты, вы; touch|трогать; double|двойной; trouble|неприятность; cousin|двоюродный брат или сестра; could|мог; would|бы: I would go; should|следует, стоит; soup|суп; group|группа; laugh|смеяться; aunt|тётя; because|потому что; get|получать; girl|девочка, девушка; gift|подарок; together|вместе; friend|друг; island|остров; listen|слушать; Wednesday|среда; begin|начинать; forget|забывать; hour|час; honest|честный; answer|ответ, отвечать; two|два; half|половина; often|часто; business|бизнес, дело; naked|голый; wicked|злой; beloved|любимый; does|форма глагола do: he does; question|вопрос; suggestion|предложение, совет; sugar|сахар; sure|уверенный; pleasure|удовольствие; measure|измерять; Russian|русский; special|особенный; ocean|океан; though|хотя; dough|тесто; although|хотя; through|через, сквозь; thought|думал, мысль; bought|купил; brought|принёс; tough|жёсткий, трудный; rough|грубый, шершавый; enough|достаточно; cough|кашель, кашлять; bough|ветвь дерева; plough|плуг, пахать; chocolate|шоколад; comfortable|удобный; vegetable|овощ; interesting|интересный; different|другой, разный; every|каждый; family|семья; evening|вечер; favourite|любимый; restaurant|ресторан; temperature|температура; camera|фотоаппарат; hotel|отель; police|полиция; English|английский`.split('; ').map(x=>x.split('|')));
 
 // index of every word and of rebels
 const WORD={}; const REB={};
@@ -1044,7 +1049,7 @@ function renderPaneRb(){
 }
 function renderRows(){
   const ul=document.getElementById('rows'); if(!ul) return;
-  const list=REBS.filter(r=>!filt||r.w.w.toLowerCase().includes(filt)||(r.w.ipa||'').toLowerCase().includes(filt)||r.st.some(s=>s.name.toLowerCase().includes(filt)));
+  const list=REBS.filter(r=>!filt||r.w.w.toLowerCase().includes(filt)||(r.w.ipa||'').toLowerCase().includes(filt)||(MEAN[r.w.w]||'').toLowerCase().includes(filt)||r.st.some(s=>s.name.toLowerCase().includes(filt)));
   if(!list.length){ul.innerHTML='<li class="empty">Ничего не найдено.</li>';return;}
   ul.innerHTML=list.map(r=>{const k=r.w.w.toLowerCase();return `<li class="row${known.has(k)?' known':''}">
     <span class="w">${esc(r.w.w)}</span>
@@ -1052,6 +1057,7 @@ function renderRows(){
       <a class="ib" href="${dictUrl(r.w.w)}" target="_blank" rel="noopener" aria-label="Открыть ${esc(r.w.w)} в словаре" title="Cambridge Dictionary">${ICON_BOOK}</a>
       <button type="button" class="knownbtn" data-k="${esc(k)}" aria-pressed="${known.has(k)}">${known.has(k)?'✓ Знаю':'Знаю'}</button></span>
     <span class="tr">[${esc(r.w.ipa)}] <span class="ru">· ${esc(r.w.ru)}</span></span>
+    ${MEAN[r.w.w]?`<span class="mean">${esc(MEAN[r.w.w])}</span>`:''}
     <span class="tag">${r.st.map(s=>esc(s.name)).join(' · ')}</span></li>`;}).join('');
   ul.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
   ul.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;known.has(k)?known.delete(k):known.add(k);store(K2,known);renderRows();renderStats();});
@@ -1081,7 +1087,7 @@ document.getElementById('tabRb').onclick=()=>tab('rb');
 /* sheet */
 const overlay=document.getElementById('overlay'), sheet=document.getElementById('sheet'); let lastFocus=null;
 const chip=(w,reb)=>`<button type="button" class="chip${reb?' reb':''}" data-say="${esc(w.w)}" ${HAS_TTS?'':'disabled'} aria-label="${esc(w.w)}${HAS_TTS?', послушать':''}">
-  <span class="w">${esc(w.w)}</span>${HAS_TTS?`<span class="sp-i">${ICON_SPK}</span>`:''}<span class="tr">[${esc(w.ipa)}]<span class="ru"> ${esc(w.ru)}</span></span></button>`;
+  <span class="w">${esc(w.w)}</span>${HAS_TTS?`<span class="sp-i">${ICON_SPK}</span>`:''}<span class="tr">[${esc(w.ipa)}]<span class="ru"> ${esc(w.ru)}</span></span>${reb&&MEAN[w.w]?`<span class="mean">${esc(MEAN[w.w])}</span>`:''}</button>`;
 function openSt(id,from){
   const s=ST.find(x=>x.id===id); lastFocus=from||document.activeElement;
   let body=`<p class="why"><b>Почему ${esc(HOUSE[s.no].n[0].toLowerCase()+HOUSE[s.no].n.slice(1))}?</b> ${esc(HOUSE[s.no].why)}</p><p class="intro">${esc(s.intro)}</p>`;
