@@ -62,6 +62,11 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:600;padding:6px 0}
 .trial{font-size:18.5px;line-height:1.8;background:var(--bg);border-radius:14px;padding:18px 22px;margin:14px 0}.trial h5{font-family:var(--f-display);font-size:20px;margin:0 0 10px}.trial p:last-child{margin:0}
 .okbox{background:var(--ok-soft);border:1px solid var(--ok);border-radius:12px;padding:12px 14px}
 @media (max-width:700px){.two{grid-template-columns:1fr;gap:0}.wrap{padding:20px 12px 40px}.sheet{padding:18px 16px}.trial{font-size:17px;padding:14px 16px}.overlay{padding:10px}.card{padding:18px 12px}}
+/* big screens: the sheet sits in the middle and its text grows with the window, the museum stays visible around it */
+@media (min-width:701px){.overlay{align-items:center;padding:4vh 6vw}
+ .sheet{max-width:1080px;font-size:clamp(16px,2.15vh,24px);padding:1.5em 1.8em}.sheet h3{font-size:1.6em}.sheet .eyebrow{font-size:.75em}
+ .sheet .note,.sheet .trap{font-size:1em}.sheet .prog,.sheet .cat .m,.sheet .cat .st{font-size:.88em}.sheet .cat b{font-size:1.05em}.sheet .cat .ipa{font-size:.9em}.sheet .trial{font-size:1.15em}.sheet .trial h5{font-size:1.2em}
+ .sheet .card{min-height:min(46vh,540px);gap:.6em;padding:1.2em}.card .word{font-size:clamp(44px,min(9.5vh,7.5vw),104px)}.card~.row.end{margin-top:calc(-1.55em - 22px);pointer-events:none}.card~.row.end .btn{pointer-events:auto}.card .ask,.card .ru,.card .ex{font-size:1.15em}.card .ipa{font-size:1.5em}.card .lv{font-size:.8em}.card .ib{width:2.6em;height:2.6em;padding:.6em}}
 /* drawing */
 #map text{font-family:var(--f-body);text-anchor:middle}#map .serif,#map .serif text{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 .hall{cursor:pointer}.hall .pl{fill:#FBF6EA;stroke:#8A6A42;stroke-width:1.6}.hall .pt{font-weight:700;fill:#2B2320}.hall .ps{fill:#6A5B4E}
