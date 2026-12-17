@@ -293,6 +293,8 @@ h1,h2{text-wrap:balance}
 .dots b.half{background:linear-gradient(90deg,var(--ok) 50%,#587092 50%)}
 .board .key{margin-top:12px}
 @media(max-width:430px){.train,.boardhead{grid-template-columns:48px 1fr 64px;gap:0 10px}.st{min-width:0}.meter{width:100%}.train .fl{width:36px;height:40px;font-size:21px}.train b{font-size:17px}}
+.keep{color:var(--muted);font-size:14px;margin:0 0 10px}
+.reset{margin-left:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.reset:hover{border-color:var(--accent)}.reset.confirm{border-color:var(--bad);color:var(--bad)}
 
 </style>
 </head>
@@ -648,10 +650,15 @@ home = function (tip) {
     <div class="words-list">${bases('num').map(b => chip(b, 'num')).join('')}</div>
     <h3>Вопросительные слова</h3><div class="words-list">${bases('wh').map(b => chip(b, 'wh')).join('')}</div>
     <p class="tipline" aria-live="polite">${msg || 'Нажмите на число или слово, чтобы убрать его из тренировки или вернуть.'}${Object.keys(me.off).length ? ' <button id="all">Вернуть все</button>' : ''}</p>
-    <p class="key">Три точки под числом или словом — это три его трассы. <b class="g">Зелёная</b>: в этой трассе пройдено, полузелёная: начато. <b class="r">Красная рамка</b>: пока путается и попадается чаще.</p></section>`;
+    <p class="key">Три точки под числом или словом — это три его трассы. <b class="g">Зелёная</b>: в этой трассе пройдено, полузелёная: начато. <b class="r">Красная рамка</b>: пока путается и попадается чаще.</p></section>
+   <p class="keep">Ваш прогресс хранится только в этом браузере. <button class="reset" id="reset" type="button">Начать заново</button></p>`;
   const again = t => { save(); const y = scrollY; home(t); scrollTo(0, y); };
   $('#daily').onclick = () => start(Object.keys(MODES).flatMap(m => tasks(m, 3)), true);
   app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { me.lvl = +b.dataset.l; if (bases('num').filter(q => !me.off[q]).length < MIN) bases('num').forEach(q => delete me.off[q]); again(); });
+  // Two taps, like in the museum and the sound village: the first one only asks
+  let arm = 0; $('#reset').onclick = () => { const b = $('#reset'), idle = () => { arm = 0; b.classList.remove('confirm'); b.textContent = 'Начать заново'; };
+    if (!arm) { arm = setTimeout(idle, 4000); b.classList.add('confirm'); b.textContent = 'Нажмите ещё раз: всё пройденное сотрётся'; return; }
+    clearTimeout(arm); Object.assign(me, { name: '', lvl: 1, days: [], st: {}, off: {} }); delete me.best; save(); home(); scrollTo(0, 0); };
   if ($('#all')) $('#all').onclick = () => { me.off = {}; again(); };
   app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => start(tasks(b.dataset.mode, 8), false));
   app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const k = b.dataset.w; let t;
