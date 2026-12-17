@@ -197,6 +197,8 @@ mark{background:var(--accent-soft);color:inherit;border-bottom:3px solid var(--a
 h3{margin:18px 0 6px;font-size:17px}
 .opts.three{grid-template-columns:1fr}
 .num.long{font-size:clamp(44px,13vw,90px)}
+.credit .around{justify-content:center;margin:0 0 8px;font-size:14px}.credit p{margin:0}
+.around{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;font-size:13.5px;color:var(--muted)}.around a{color:var(--ink);text-underline-offset:3px}.around [aria-current]{color:var(--muted)}
 
 /* Englishmanjaro palette; a navy split-flap board at the foot of the mountain. */
 :root{--rock:#93A6BC;--rock-2:#C3D0DD;--rock-3:#B4C3D3;--snow:#FFF;
@@ -296,7 +298,7 @@ h1,h2{text-wrap:balance}
 </head>
 <body>
 <main class="wrap" id="app"><p class="nojs">Откройте эту страницу в браузере (Safari, Chrome): в режиме просмотра файла она не работает.</p></main>
-<footer class="credit">© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</footer>
+<footer class="credit"><nav class="around" aria-label="Вокруг горы"><span>Вокруг горы:</span><a href="https://englishmanjaro.github.io/">Englishmanjaro</a><a href="https://englishmanjaro.github.io/sounds/">Деревня звуков</a><a href="https://englishmanjaro.github.io/museum/">Музей трудных слов</a><span aria-current="page">Скалодром</span></nav><p>© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</p></footer>
 <script>
 const SKIN_KEY = 'reflex-mountain';
 // ── Content: numbers and question words ──
