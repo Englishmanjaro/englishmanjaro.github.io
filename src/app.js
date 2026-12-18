@@ -30,6 +30,13 @@ function levelState(l) {
   if (s.pass[l.id]) return 'passed';
   return 'open';
 }
+// steps inside a camp: earlier camps and the teacher's map are fully open
+function stepOpen(l, k) {
+  const s = S();
+  if (TEACHER && !ro() || s.allSteps || l.i < s.unlocked || k === 0) return true;
+  return l.steps.slice(0, k).every(st => st.topics.every(t => s.done.includes(t.id)));
+}
+const topicOpen = t => levelState(t.level) !== 'locked' && stepOpen(t.level, t.step);
 function lvlProgress(l) { const n = l.topics.filter(t => isDone(t.id)).length; return { n, total: l.topics.length, p: n / l.topics.length }; }
 
 /* ── Small helpers ── */
@@ -231,9 +238,12 @@ function renderPanel() {
     <p class="cando">${l.cando}</p>
     ${hoursBlock(l)}
     <div class="lvl-meta"><span>Темы: <b>${n} / ${total}</b> пройдено</span><span>С уроком и упражнениями: <b>${withEx}</b></span>${st === 'full' ? '<span class="won-tag">⚑ лагерь покорён</span>' : ''}</div>
-    <ul class="topics">${l.topics.map(t => `<li><button type="button" class="topic${isDone(t.id) ? ' done' : ''}" data-id="${t.id}">
-        <span class="t">${t.t}</span>${isDone(t.id) ? '<span class="mark">✓ пройдено</span>' : (t.q ? '<span class="mark ex">урок</span>' : '<span></span>')}
-        <span class="d">${t.d}</span></button></li>`).join('')}</ul>
+    ${l.steps.map(stp => { const open = stepOpen(l, stp.k), dn = stp.topics.filter(t => isDone(t.id)).length, all = dn === stp.topics.length;
+      return `<div class="step${open ? '' : ' shut'}${all ? ' won' : ''}"><div class="step-h"><span class="step-n">Шаг ${stp.k + 1}</span><b>${stp.name}</b>
+        <span class="step-s">${all ? '✓ пройден' : open ? `${dn} / ${stp.topics.length}` : `откроется после шага ${stp.k}`}</span></div>${open ? '' : '<p class="step-p">Правила этих тем уже можно открыть и прочитать.</p>'}
+      <ul class="topics">${stp.topics.map(t => `<li><button type="button" class="topic${isDone(t.id) ? ' done' : ''}" data-id="${t.id}">
+        <span class="t">${t.t}</span>${isDone(t.id) ? '<span class="mark">✓ пройдено</span>' : open ? (t.q ? '<span class="mark ex">урок</span>' : '<span></span>') : '<span class="lk" aria-label="шаг закрыт">🔒</span>'}
+        <span class="d">${t.d}</span></button></li>`).join('')}</ul></div>`; }).join('')}
     ${passCard}${caveCard}`;
   p.querySelectorAll('.topic').forEach(b => b.onclick = () => openTopic(b.dataset.id));
   const sp = $('#startPass'); if (sp) sp.onclick = () => startPass(l);
@@ -301,9 +311,9 @@ function openTopic(id) {
   } else {
     body += `<div class="soon">${t.d}.<br>Правило и упражнения для этой темы появятся позже. Тему уже можно отметить как пройденную, если вы её изучали.</div>`;
   }
-  const peek = levelState(l) === 'locked';
+  const peek = !topicOpen(t), shutStep = peek && levelState(l) !== 'locked';
   openSheet(`<div class="crumb">Лагерь ${l.code} · ${l.camp}</div>
-    <h3 id="sheetTitle">${t.t}</h3>${peek ? `<p class="peek">Вы заглянули вперёд: лагерь ${l.code} пока закрыт, но это правило можно прочитать уже сейчас. Отметить тему пройденной получится, когда дойдёте до лагеря.</p>` : ''}${body}
+    <h3 id="sheetTitle">${t.t}</h3>${shutStep ? `<p class="peek">Вы заглянули вперёд: эта тема из шага ${t.step + 1}, он откроется, когда будут пройдены темы шага ${t.step}. Правило можно прочитать уже сейчас, а отметить тему пройденной получится, когда шаг откроется.</p>` : peek ? `<p class="peek">Вы заглянули вперёд: лагерь ${l.code} пока закрыт, но это правило можно прочитать уже сейчас. Отметить тему пройденной получится, когда дойдёте до лагеря.</p>` : ''}${body}
     <div class="actions sticky topic-actions">
       ${t.q ? '<button class="btn primary" type="button" id="check">Проверить</button><span class="score" id="score" aria-live="polite"></span>' : ''}
       <span style="flex:1"></span>
@@ -340,7 +350,7 @@ function check(t) {
     why.innerHTML = (ok ? '<b>Верно.</b> ' : `<b>Правильный ответ: ${ans}.</b> `) + q.w;
   });
   const total = t.q.length; let msg = `${right} из ${total}`;
-  if (right / total >= 0.8 && !isDone(t.id) && !ro()) { setDone(t.id, true); msg += ' · тема отмечена как пройденная'; }
+  if (right / total >= 0.8 && !isDone(t.id) && !ro() && topicOpen(t)) { setDone(t.id, true); msg += ' · тема отмечена как пройденная'; }
   else if (right / total < 0.8) msg += ' · повторите правило и попробуйте ещё раз';
   $('#score').textContent = msg;
 }
@@ -568,6 +578,7 @@ function applyCode(raw, expectLevel) {
   const hit = CODE_HASHES[String(fnv(normCode(raw) + '|summit'))];
   if (!hit) return { ok: false, msg: 'Код не подошёл. Проверьте, нет ли опечатки.' };
   const [kind, lv] = hit, l = lvById(lv);
+  if (kind === 'all') { me.unlocked = LEVELS.length - 1; me.allSteps = true; save(); renderAll(); return { ok: true, msg: 'Вся гора открыта: все лагеря и все шаги.', kind, l: LEVELS[0] }; }
   if (kind === 'start') {
     if (me.unlocked < l.i) me.unlocked = l.i;
     save(); current = l.id; renderAll();
