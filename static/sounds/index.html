@@ -843,7 +843,7 @@ const HOUSE=[
  {k:'bridge', n:'Мост-эхо',           why:'Окончание, как эхо, повторяет последний звук слова: после глухого звучит глухо (worked [t]), после звонкого — звонко (played [d]).'},
  {k:'ruins',  n:'Римские руины', sub:'-tion, -sion, -ture',      why:'-tion, -sion и -ture пришли из латыни, языка Древнего Рима. Поэтому их так много в длинных «книжных» словах: station, information.'},
  {k:'cave',   n:'Логово Гидры',       sub:'ough: шесть чтений',       why:'У ough, как у Гидры, много голов: шесть разных чтений. Здесь живут одни бунтари.'},
- {k:'bell',   n:'Колокольня',         why:'Ударение — как удар колокола: один слог звучит громко и ясно, а остальные тихо, как эхо: about, teacher.'}
+ {k:'bell',   n:'Колокольня', sub:'Ударение: about, table',         why:'Ударение — как удар колокола: один слог звучит громко и ясно, а остальные тихо, как эхо: about, teacher.'}
 ];
 
 const TOWER={k:'tower',n:'Башня бунтарей',s:'все исключения'};
@@ -865,6 +865,8 @@ function layout(){
     pts.push([1185,626],[1232,594],[1254,538],[1250,468],[1234,404],[1222,345],[1222,300],[1224,hillBack(1224)-2]);
     const dx=132; pts.forEach(p=>p[0]+=dx); pts.unshift([-40,ry(-40)+4]); // room for the forest on both sides
     const N=HOUSE.length,sp=1235/N; items.forEach((h,k)=>{ if(h.i===-2) k=-1; h.x=88+dx+sp*k; h.side=k%2?'below':'above'; h.y=h.side==='above'?ry(h.x-dx)-80:ry(h.x-dx)+188; });
+    // the last house stands left of the bend where the road turns up to the mountain
+    const last=items[N-1]; last.x-=58; last.pillAt=[66,10];
     const t=items.find(h=>h.i===-1); t.x=1552; t.y=548; t.side='road';
     items.forEach(h=>{ const y=h.y-3, r=ry(h.x-dx);
       h.spur = h.side==='above' ? [[h.x,h.y],[h.x,r]]
