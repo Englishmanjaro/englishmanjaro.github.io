@@ -239,10 +239,10 @@ function renderPanel() {
     ${hoursBlock(l)}
     <div class="lvl-meta"><span>Темы: <b>${n} / ${total}</b> пройдено</span><span>С уроком и упражнениями: <b>${withEx}</b></span>${st === 'full' ? '<span class="won-tag">⚑ лагерь покорён</span>' : ''}</div>
     ${l.steps.map(stp => { const open = stepOpen(l, stp.k), dn = stp.topics.filter(t => isDone(t.id)).length, all = dn === stp.topics.length;
-      return `<div class="step${open ? '' : ' shut'}${all ? ' won' : ''}"><div class="step-h"><span class="step-n">Шаг ${stp.k + 1}</span><b>${stp.name}</b>
-        <span class="step-s">${all ? '✓ пройден' : open ? `${dn} / ${stp.topics.length}` : `откроется после шага ${stp.k}`}</span></div>${open ? '' : '<p class="step-p">Правила этих тем уже можно открыть и прочитать.</p>'}
+      return `<div class="step${open ? '' : ' shut'}${all ? ' won' : ''}"><div class="step-h"><span class="step-n">Уступ ${stp.k + 1}</span><b>${stp.name}</b>
+        <span class="step-s">${all ? '✓ пройден' : open ? `${dn} / ${stp.topics.length}` : `откроется, когда пройдёте уступ ${stp.k}`}</span></div>${open ? '' : '<p class="step-p">Правила этих тем уже можно открыть и прочитать.</p>'}
       <ul class="topics">${stp.topics.map(t => `<li><button type="button" class="topic${isDone(t.id) ? ' done' : ''}" data-id="${t.id}">
-        <span class="t">${t.t}</span>${isDone(t.id) ? '<span class="mark">✓ пройдено</span>' : open ? (t.q ? '<span class="mark ex">урок</span>' : '<span></span>') : '<span class="lk" aria-label="шаг закрыт">🔒</span>'}
+        <span class="t">${t.t}</span>${isDone(t.id) ? '<span class="mark">✓ пройдено</span>' : open ? (t.q ? '<span class="mark ex">урок</span>' : '<span></span>') : '<span class="lk" aria-label="уступ закрыт">🔒</span>'}
         <span class="d">${t.d}</span></button></li>`).join('')}</ul></div>`; }).join('')}
     ${passCard}${caveCard}`;
   p.querySelectorAll('.topic').forEach(b => b.onclick = () => openTopic(b.dataset.id));
@@ -313,7 +313,7 @@ function openTopic(id) {
   }
   const peek = !topicOpen(t), shutStep = peek && levelState(l) !== 'locked';
   openSheet(`<div class="crumb">Лагерь ${l.code} · ${l.camp}</div>
-    <h3 id="sheetTitle">${t.t}</h3>${shutStep ? `<p class="peek">Вы заглянули вперёд: эта тема из шага ${t.step + 1}, он откроется, когда будут пройдены темы шага ${t.step}. Правило можно прочитать уже сейчас, а отметить тему пройденной получится, когда шаг откроется.</p>` : peek ? `<p class="peek">Вы заглянули вперёд: лагерь ${l.code} пока закрыт, но это правило можно прочитать уже сейчас. Отметить тему пройденной получится, когда дойдёте до лагеря.</p>` : ''}${body}
+    <h3 id="sheetTitle">${t.t}</h3>${shutStep ? `<p class="peek">Вы заглянули вперёд: эта тема с уступа ${t.step + 1}. Он откроется, когда будут пройдены темы уступа ${t.step}. Правило можно прочитать уже сейчас, а отметить тему пройденной получится, когда уступ откроется.</p>` : peek ? `<p class="peek">Вы заглянули вперёд: лагерь ${l.code} пока закрыт, но это правило можно прочитать уже сейчас. Отметить тему пройденной получится, когда дойдёте до лагеря.</p>` : ''}${body}
     <div class="actions sticky topic-actions">
       ${t.q ? '<button class="btn primary" type="button" id="check">Проверить</button><span class="score" id="score" aria-live="polite"></span>' : ''}
       <span style="flex:1"></span>
@@ -578,7 +578,7 @@ function applyCode(raw, expectLevel) {
   const hit = CODE_HASHES[String(fnv(normCode(raw) + '|summit'))];
   if (!hit) return { ok: false, msg: 'Код не подошёл. Проверьте, нет ли опечатки.' };
   const [kind, lv] = hit, l = lvById(lv);
-  if (kind === 'all') { me.unlocked = LEVELS.length - 1; me.allSteps = true; save(); renderAll(); return { ok: true, msg: 'Вся гора открыта: все лагеря и все шаги.', kind, l: LEVELS[0] }; }
+  if (kind === 'all') { me.unlocked = LEVELS.length - 1; me.allSteps = true; save(); renderAll(); return { ok: true, msg: 'Вся гора открыта: все лагеря и все уступы.', kind, l: LEVELS[0] }; }
   if (kind === 'start') {
     if (me.unlocked < l.i) me.unlocked = l.i;
     save(); current = l.id; renderAll();
