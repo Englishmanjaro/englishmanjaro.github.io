@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: a village at the foot of the grammar mountain. 13 houses along one winding road (stations), a panel with the station list and a hall of all "rebels" (exceptions); each house opens a card with patterns, rebels and a check. */
+/* Layout: a village at the foot of the grammar mountain. 14 houses along one winding road (stations), a panel with the station list and a hall of all "rebels" (exceptions); each house opens a card with patterns, rebels and a check. */
 :root{
   --bg:#E9EFF5; --surface:#FFFFFF; --ink:#14233A; --muted:#566880; --line:#CAD6E2;
   --accent:#E0951C; --accent-ink:#3A2600;
@@ -106,7 +106,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 /* Little animations: every place on the map is alive. Pivots are in the drawing's own 100×100 units */
 .house .blades,.puff,.fire,.spark,.halo,.grr,.talk,.say-b,.bird,.wave-b{transform-box:fill-box;transform-origin:center}
 .puff{transform:translate(var(--x),var(--y))}
-.sign{transform-origin:89.5px 60px} .gatebar{transform-origin:19.5px 76px} .ring{transform-origin:50px 24px} .flag-w{transform-origin:50px 5px}
+.sign{transform-origin:89.5px 60px} .wick{transform-origin:41px 85px} .gatebar{transform-origin:19.5px 76px} .ring{transform-origin:50px 24px} .flag-w{transform-origin:50px 5px}
 .dog{transform-origin:50px 88px} .hydra{transform-origin:49px 94px} .fire{transform-origin:50% 100%} .say-b{transform-origin:70% 100%}
 .halo{opacity:.28}
 /* Small house animations always play (the user's choice, 2026-12-14): they are tiny and calm.
@@ -121,7 +121,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
   .puff{animation:puff 5.2s linear infinite;animation-delay:calc(var(--i)*-1.3s)}
   .fire{animation:fire 1.3s ease-in-out infinite}
   .sign{animation:swing 3.6s ease-in-out infinite;--a:9deg}
-  .gatebar{animation:gate 9s ease-in-out infinite}
+  .gatebar{animation:gate 9s ease-in-out infinite} .wick{animation:wick 7s ease-in-out infinite}
   .spark{animation:twinkle 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.55s)} .halo{animation:halo 3.4s ease-in-out infinite}
   .talk{animation:hop 2.6s ease-in-out infinite} .say-b{animation:say 5.2s ease-in-out infinite}
   .grr{animation:grr 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.22s)} .dog{animation:swing 4.4s ease-in-out infinite;--a:4deg}
@@ -141,6 +141,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 @keyframes puff{0%{transform:translate(0,2px) scale(.35);opacity:0}15%{opacity:.95}70%{opacity:.7}100%{transform:translate(12px,-34px) scale(1.35);opacity:0}}
 @keyframes fire{0%,100%{transform:scale(1,1)}30%{transform:scale(.92,1.22)}65%{transform:scale(1.06,.88)}}
 @keyframes swing{0%,100%{transform:rotate(calc(var(--a)*-1))}50%{transform:rotate(var(--a))}}
+@keyframes wick{0%,40%,92%,100%{transform:scaleX(1)}52%,80%{transform:scaleX(.18)}}
 @keyframes gate{0%,48%,92%,100%{transform:rotate(0)}58%,80%{transform:rotate(52deg)}}
 @keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.45) rotate(45deg);opacity:.45}}
 @keyframes halo{0%,100%{transform:scale(.85);opacity:.15}50%{transform:scale(1.2);opacity:.45}}
@@ -349,7 +350,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
   <section class="mapcard" aria-label="Карта деревни">
     <div class="mapscroll">
       <svg id="mapbg" aria-hidden="true"><g id="scene"></g></svg>
-      <svg id="map" viewBox="0 0 1000 800" role="group" aria-label="Деревня у подножия горы: двенадцать остановок вдоль одной дороги, мастерская звуков и башня бунтарей">
+      <svg id="map" viewBox="0 0 1000 800" role="group" aria-label="Деревня у подножия горы: тринадцать остановок вдоль одной дороги, мастерская звуков и башня бунтарей">
         <g id="live"></g>
         <g id="houses"></g>
       </svg>
@@ -396,19 +397,15 @@ const ST = [
   pats:[],rebels:'',
   quiz:[['Y',['уай','вай','ай'],0],['W',['дабл-ю','вэ','у'],0],['G',['джи','ги','гэй'],0],['J',['джей','жи','йот'],0]]},
  {id:'s1',short:'Краткие',name:'Краткие гласные',d:'cat, pen, sit, hot, cup',
-  intro:'Если после гласной стоит согласная (закрытый слог), гласная обычно короткая. Ниже есть несколько маленьких подправил, где гласная звучит иначе.',
+  intro:'Если после гласной стоит согласная (закрытый слог), гласная обычно короткая. Где гласная звучит иначе, хотя слог закрыт, вы узнаете в домике «Калитка».',
   pats:[
    P('a','æ','э (широкое)','cat|кэт|kæt; bag|бэг|bæɡ; hat|хэт|hæt','Рот открыт шире, чем для русского «э».'),
    P('e','e','э','pen|пэн|pen; bed|бэд|bed; ten|тэн|ten'),
    P('i','ɪ','и (короткое)','sit|сит|sɪt; big|биг|bɪɡ; pig|пиг|pɪɡ'),
    P('o','ɒ','о (короткое)','hot|хот|hɒt; dog|дог|dɒɡ; box|бокс|bɒks'),
-   P('u','ʌ','а','cup|кап|kʌp; bus|бас|bʌs; sun|сан|sʌn'),
-   SUB('a + s, f, th, n','ɑː','а (долгое)','father|фазэ*|ˈfɑːðə; fast|фаст|fɑːst; last|ласт|lɑːst; class|класс|klɑːs; ask|аск|ɑːsk; after|афтэ|ˈɑːftə; can\'t|кант|kɑːnt; dance|данс|dɑːns','В британском произношении a перед s, f, th и перед n с согласной часто долгая. В американском здесь обычный короткий [æ]: фэст, клэс.'),
-   SUB('a + l, ll','ɔː','о (долгое)','ball|бол|bɔːl; call|кол|kɔːl; all|ол|ɔːl; tall|тол|tɔːl; small|смол|smɔːl; wall|уол*|wɔːl; also|олсоу|ˈɔːlsəʊ; always|олуэйз*|ˈɔːlweɪz','Перед l буква a часто читается как долгое [ɔː]: ball — «бол», а не «бэл». Сама l здесь слышна. А в walk и talk она немая: это Дом с привидениями.'),
-   SUB('i + nd, ld','aɪ','ай','find|файнд|faɪnd; kind|кайнд|kaɪnd; mind|майнд|maɪnd; child|чайлд|tʃaɪld; wild|уайлд*|waɪld','Перед nd и ld буква i «называет своё имя», хотя слог закрыт. Но children и wind (ветер) читаются коротко.'),
-   SUB('o + ld','əʊ','оу','old|оулд|əʊld; cold|коулд|kəʊld; told|тоулд|təʊld; gold|гоулд|ɡəʊld','Перед ld буква o читается долго, как в home.'),
-   SUB('w + a','ɒ','о (короткое)','want|уонт*|wɒnt; watch|уоч*|wɒtʃ; wash|уош*|wɒʃ; was|уоз*|wɒz; what|уот*|wɒt','После w буква a обычно звучит как короткое [ɒ], а не [æ]. Сравните cat и what.')],
-  rebels:'put|пут|pʊt; son|сан|sʌn; many|мэни|ˈmeni; women|уимин*|ˈwɪmɪn; mother|мазэ*|ˈmʌðə; brother|бразэ*|ˈbrʌðə; other|азэ*|ˈʌðə; money|мани|ˈmʌni; Monday|мандэй|ˈmʌndeɪ; month|манс*|mʌnθ; nothing|насинг*|ˈnʌθɪŋ; front|франт|frʌnt; most|моуст|məʊst; both|боус*|bəʊθ; any|эни|ˈeni; busy|бизи|ˈbɪzi; pretty|прити|ˈprɪti; push|пуш|pʊʃ; pull|пул|pʊl; full|фул|fʊl',
+   P('u','ʌ','а','cup|кап|kʌp; bus|бас|bʌs; sun|сан|sʌn')],
+  rebels:'son|сан|sʌn; mother|мазэ*|ˈmʌðə; brother|бразэ*|ˈbrʌðə; other|азэ*|ˈʌðə; money|мани|ˈmʌni; Monday|мандэй|ˈmʌndeɪ; month|манс*|mʌnθ; nothing|насинг*|ˈnʌθɪŋ; front|франт|frʌnt; put|пут|pʊt; push|пуш|pʊʃ; pull|пул|pʊl; full|фул|fʊl; many|мэни|ˈmeni; any|эни|ˈeni; women|уимин*|ˈwɪmɪn; busy|бизи|ˈbɪzi; pretty|прити|ˈprɪti',
+  rebFam:[['o звучит как «а»','Самая большая семья: o читается [ʌ], как u в cup.',9],['u звучит как «у»','Губы вперёд, звук короткий: [ʊ].',4],['Одиночки','У каждого своё чтение, их запоминаем по одному.',5]],
   quiz:[['bed',['бэд','бид','бейд'],0],['cup',['кап','куп','кэп'],0],['put',['пат','пут','пэт'],1],['women',['уомэн','уимин','воумэн'],1]]},
  {id:'s2',short:'Сочетания',name:'Согласные сочетания',d:'sh, ch, th, ck, ng, wh',
   intro:'Две буквы вместе часто дают один новый звук.',
@@ -433,6 +430,16 @@ const ST = [
   note:'После r и l вместо «ю» часто просто «у»: rule, flute.',
   rebels:'have|хэв|hæv; give|гив|ɡɪv; love|лав|lʌv; come|кам|kʌm; gone|гон|ɡɒn; one|уан*|wʌn; are|а|ɑː; there|зэа*|ðeə; some|сам|sʌm; done|дан|dʌn; move|мув|muːv; lose|луз|luːz; live|лив|lɪv; were|уё*|wɜː; where|уэа*|weə; whose|хуз|huːz; once|уанс*|wʌns',
   quiz:[['bike',['бик','байк','бэйк'],1],['have',['хэйв','хэв','хив'],1],['home',['хом','хоум','хэйм'],1],['one',['оун','уан','он'],1]]},
+ {id:'s12',short:'Калитка',name:'Особые закрытые слоги',d:'fast, ball, find, old, want',
+  intro:'Слог закрыт, а гласная звучит не коротко. Так бывает перед некоторыми буквами, и в каждой группе слова ведут себя одинаково. Как в Доме волшебника, гласная может «назвать своё имя», только без e на конце: find, old.',
+  pats:[
+   P('a + s, f, th, n','ɑː','а (долгое)','father|фазэ*|ˈfɑːðə; fast|фаст|fɑːst; last|ласт|lɑːst; class|класс|klɑːs; ask|аск|ɑːsk; after|афтэ|ˈɑːftə; can\'t|кант|kɑːnt; dance|данс|dɑːns','В британском произношении a перед s, f, th и перед n с согласной часто долгая. В американском здесь обычный короткий [æ]: фэст, клэс.'),
+   P('a + l, ll','ɔː','о (долгое)','ball|бол|bɔːl; call|кол|kɔːl; all|ол|ɔːl; tall|тол|tɔːl; small|смол|smɔːl; wall|уол*|wɔːl; also|олсоу|ˈɔːlsəʊ; always|олуэйз*|ˈɔːlweɪz','Перед l буква a часто читается как долгое [ɔː]: ball — «бол», а не «бэл». Сама l здесь слышна. А в walk и talk она немая: это Дом с привидениями.'),
+   P('i + nd, ld','aɪ','ай','find|файнд|faɪnd; kind|кайнд|kaɪnd; mind|майнд|maɪnd; child|чайлд|tʃaɪld; wild|уайлд*|waɪld','Перед nd и ld буква i «называет своё имя», хотя слог закрыт. Но children и wind (ветер) читаются коротко.'),
+   P('o + ld','əʊ','оу','old|оулд|əʊld; cold|коулд|kəʊld; told|тоулд|təʊld; gold|гоулд|ɡəʊld','Перед ld буква o читается долго, как в home.'),
+   P('w + a','ɒ','о (короткое)','want|уонт*|wɒnt; watch|уоч*|wɒtʃ; wash|уош*|wɒʃ; was|уоз*|wɒz; what|уот*|wɒt','После w буква a обычно звучит как короткое [ɒ], а не [æ]. Сравните cat и what.')],
+  rebels:'most|моуст|məʊst; both|боус*|bəʊθ',rebNote:'Здесь o тоже читается [əʊ], как в old, хотя после неё нет ld.',
+  quiz:[['ball',['бэл','бол','бал'],1],['find',['финд','файнд','фэнд'],1],['cold',['колд','коулд','калд'],1],['want',['уэнт*','уонт*','уант*'],1]]},
  {id:'s4',short:'Пары гласных',name:'Пары гласных',d:'rain, tree, eat, boat, night',
   intro:'Две гласные рядом часто читаются как один долгий звук. Это работает часто, но не всегда, и поэтому здесь много бунтарей.',
   pats:[
@@ -527,6 +534,7 @@ const MEAN=Object.fromEntries(`put|класть; son|сын; many|много; wo
 const WORD={}; const REB={};
 ST.forEach((s,i)=>{
   s.no=i;
+  if(s.rebFam&&s.rebFam.reduce((a,f)=>a+f[2],0)!==W(s.rebels).length) console.error('rebFam count',s.id);
   s.rebs = s.allRebels ? s.pats.flatMap(p=>p.w) : W(s.rebels);
   s.pats.forEach(p=>p.w.forEach(w=>{WORD[w.w.toLowerCase()]=w;}));
   s.rebs.forEach(w=>{ WORD[w.w.toLowerCase()]=w; const k=w.w.toLowerCase(); (REB[k]=REB[k]||{w,st:[]}).st.push(s); });
@@ -670,6 +678,21 @@ const ART={
     <path d="M42 96 V81 Q50 72 58 81 V96Z" fill="#6E4C30"/><path d="M42 86 H58 M42 91 H58" fill="none" stroke-width=".9"/>
     <g fill="#6F8B5A" stroke-width=".7"><circle cx="34" cy="64" r="2.6"/><circle cx="33.5" cy="70" r="2.6"/><circle cx="35.5" cy="75" r="2.4"/><circle cx="33" cy="80" r="2.6"/><circle cx="35" cy="86" r="2.4"/><circle cx="33" cy="92" r="2.6"/></g>
   </g>`,
+  wicket:`<g ${INK}>${SMOKE(71,13)}
+    <rect x="67" y="17" width="9" height="22" fill="#9C917E"/><rect x="65.5" y="14" width="12" height="4" fill="#BDB3A0"/>
+    <rect x="22" y="48" width="58" height="36" fill="#EAD7B0"/><rect x="66" y="48" width="14" height="36" ${SH}/>
+    <path d="M14 50 L33 24 H70 L88 50Z" fill="#C99A52"/><path d="M70 24 L88 50 H67Z" ${SH}/>
+    <path d="M19 43 H83 M24 36 H78 M29 29 H74" fill="none" stroke="#9A7238" stroke-width=".8"/><path d="M14 50 Q22 53 30 50 Q38 53 46 50 Q54 53 62 50 Q70 53 78 50 Q84 53 88 50" fill="none" stroke="#9A7238" stroke-width="1"/>
+    <rect x="28" y="55" width="13" height="11" fill="#F2C36B"/><path d="M34.5 55 V66 M28 60.5 H41" fill="none" stroke="#6E4C30" stroke-width="1"/>
+    <rect x="26.5" y="66" width="16" height="4" fill="#8E6440"/><circle cx="29.5" cy="65.4" r="1.6" fill="#D9606B" stroke-width=".6"/><circle cx="34.5" cy="65" r="1.6" fill="#F3ECDD" stroke-width=".6"/><circle cx="39.5" cy="65.4" r="1.6" fill="#D9606B" stroke-width=".6"/>
+    <path d="M59 84 V61 Q65 55 71 61 V84Z" fill="#6E4C30"/><circle cx="68.5" cy="73" r="1" fill="#F2C36B" stroke="none"/>
+    <ellipse cx="50" cy="93" rx="5" ry="2" fill="#CFC6B3" stroke-width=".7"/><ellipse cx="51" cy="88.6" rx="3.6" ry="1.5" fill="#CFC6B3" stroke-width=".7"/>
+    ${[2,9,16,23,30,64,71,78,85,92].map(x=>`<path d="M${x} 96 V77 L${x+2.6} 73.4 L${x+5.2} 77 V96Z" fill="#F3ECDD" stroke-width="1"/>`).join('')}
+    <path d="M1 81 H37 M63 81 H99 M1 90 H37 M63 90 H99" fill="none" stroke-width="1.6"/><path d="M1 81 H37 M63 81 H99 M1 90 H37 M63 90 H99" fill="none" stroke="#E2D6BE" stroke-width=".8"/>
+    <rect x="36" y="70" width="5" height="26" fill="#8E6440"/><rect x="59" y="70" width="5" height="26" fill="#8E6440"/><circle cx="38.5" cy="69" r="2.6" fill="#8E6440"/><circle cx="61.5" cy="69" r="2.6" fill="#8E6440"/>
+    <path d="M38.5 66 Q50 50 61.5 66" fill="none" stroke="#5E8C5A" stroke-width="2.6"/>${[[40,62],[44,57.5],[50,55.6],[56,57.5],[60,62]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.3" fill="${i%2?'#D9606B':'#7FAF6E'}" stroke-width=".6"/>`).join('')}
+    <g class="wick">${[42,47.5,53].map(x=>`<path d="M${x} 94 V79 L${x+2.3} 76 L${x+4.6} 79 V94Z" fill="#E3C27A" stroke-width=".9"/>`).join('')}<path d="M41.5 81.5 H58.5 M41.5 90.5 H58.5 M42 90.5 L58 81.5" fill="none" stroke="#8E6440" stroke-width="1.6"/></g>
+  </g>`,
   hut:`<g ${INK}>${SMOKE(65.5,11)}
     <rect x="61" y="15" width="9" height="22" fill="#9C917E"/><rect x="59.5" y="12" width="12" height="4" fill="#BDB3A0"/>
     <rect x="31" y="52" width="48" height="44" fill="#A88661"/><rect x="67" y="52" width="12" height="44" ${SH}/>
@@ -812,6 +835,7 @@ const HOUSE=[
  {k:'hut',    n:'Сторожка',           why:'Согласная после гласной — как сторож у двери: закрывает слог, и гласной некуда «растянуться». Поэтому звук короткий: cat, pen, sit.'},
  {k:'forge',  n:'Кузница',            why:'Здесь две буквы сплавляют в одну: s и h вместе дают новый звук [ʃ], не похожий ни на одну из них.'},
  {k:'magic',  n:'Дом волшебника',     why:'Немая e в конце слова сама не звучит, но колдует: делает гласную перед собой долгой. cap → cape.'},
+ {k:'wicket', n:'Калитка', sub:'ball, find, old',            why:'Сторож закрыл слог согласной, но иногда открывает калитку, и гласная проходит дальше: звучит долго или иначе. Таких калиток немного, и за каждой стоит целая группа слов: ball, find, old.'},
  {k:'gazebo', n:'Беседка',            why:'Беседка — место для беседы. Английские дети учат правило «когда две гласные гуляют вместе, говорит первая»: rain, boat, see.'},
  {k:'kennel', n:'Конура',             why:'Ещё в Древнем Риме r называли «собачьей буквой»: она рычит. Перед r гласная меняет звук: car, her, fork.'},
  {k:'mill',   n:'Мельница', sub:'oo, ou, ow, oi, au',           why:'Крылья мельницы поворачиваются, и звук в этих сочетаниях тоже «прокручивается» из одного в другой: ау, ой. А oo умеет звучать двумя способами.'},
@@ -833,15 +857,15 @@ const hillBack=x=>260+8*Math.sin(x/170+1), hillFront=x=>304+7*Math.sin(x/205+2.2
 function layout(){
   const items=[...HOUSE.map((h,i)=>({...h,s:h.sub||ST[i].name,i})),{...TOWER,i:-1},{...WORKSHOP,i:-2},{...GATE,i:-3}];
   // the barrier stands across the road just before the mountain; its signboard goes beside the road
-  const gateAt=(pts,y,pill)=>{ const g=items[14], c=curve(pts), p=c.reduce((a,b)=>Math.abs(b[1]-y)<Math.abs(a[1]-y)?b:a);
+  const gateAt=(pts,y,pill)=>{ const g=items.find(h=>h.i===-3), c=curve(pts), p=c.reduce((a,b)=>Math.abs(b[1]-y)<Math.abs(a[1]-y)?b:a);
     g.x=p[0]; g.y=p[1]; g.side='road'; g.pillAt=pill; g.spur=[[g.x,g.y],[g.x,g.y-1]]; };
   if(!PHONE.matches){
     const W=1640,H=925, ry=x=>612+20*Math.sin((x-40)/150), pts=[];
     for(let x=-130;x<=1130;x+=45) pts.push([x,ry(x)]);
     pts.push([1185,626],[1232,594],[1254,538],[1250,468],[1234,404],[1222,345],[1222,300],[1224,hillBack(1224)-2]);
     const dx=132; pts.forEach(p=>p[0]+=dx); pts.unshift([-40,ry(-40)+4]); // room for the forest on both sides
-    items.forEach((h,k)=>{ if(k===13) k=-1; h.x=105+dx+100*k; h.side=k%2?'below':'above'; h.y=h.side==='above'?ry(h.x-dx)-80:ry(h.x-dx)+188; });
-    const t=items[12]; t.x=1504; t.y=548; t.side='road';
+    const N=HOUSE.length,sp=1235/N; items.forEach((h,k)=>{ if(h.i===-2) k=-1; h.x=88+dx+sp*k; h.side=k%2?'below':'above'; h.y=h.side==='above'?ry(h.x-dx)-80:ry(h.x-dx)+188; });
+    const t=items.find(h=>h.i===-1); t.x=1552; t.y=548; t.side='road';
     items.forEach(h=>{ const y=h.y-3, r=ry(h.x-dx);
       h.spur = h.side==='above' ? [[h.x,h.y],[h.x,r]]
         : h.side==='below' ? [[h.x-70,ry(h.x-70-dx)],[h.x-84,r+70],[h.x-84,r+130],[h.x-66,y-8],[h.x-30,y],[h.x,y]]
@@ -851,11 +875,11 @@ function layout(){
       river:[[1140,hillBack(1140)],[1085,300],[980,326],[870,322],[750,338],[620,352],[480,338],[340,350],[200,346],[70,350],[-40,356]],rw:[4,30],
       clouds:[[160,92,1.15],[460,58,.8],[740,112,1],[970,52,.7],[1550,104,.75]]};
   }
-  const W=520,H=1950, y0=H-280, pts=[];
+  const W=520,H=1850+100*(HOUSE.length-11), y0=H-280, pts=[];
   const rx=y=>260+15*Math.cos(2*Math.PI*(y-(y0+39))/200);
   for(let y=H+40;y>=470;y-=25) pts.push([rx(y),y]);
   pts.push([268,425],[294,372],[318,322],[322,284],[320,hillBack(320)-2]);
-  items.forEach((h,k)=>{ if(k===13) k=-1; h.y=y0-100*k; h.side=k%2?'right':'left'; h.x=h.side==='left'?130:390; const y=h.y-3; h.spur=[[rx(y-10),y-10],[(rx(y)+h.x)/2,y],[h.x,y]]; });
+  items.forEach((h,k)=>{ if(h.i===-2) k=-1; h.y=y0-100*k; h.side=k%2?'right':'left'; h.x=h.side==='left'?130:390; const y=h.y-3; h.spur=[[rx(y-10),y-10],[(rx(y)+h.x)/2,y],[h.x,y]]; });
   gateAt(pts,352,[-176,-54]);
   return {phone:true,W,H,items,pts,sc:1.12,mt:{x:322,y:78,k:.9},
     river:[[398,hillBack(398)],[392,296],[430,328],[474,352],[512,372],[560,378]],rw:[4,26],
@@ -1105,7 +1129,10 @@ function openSt(id,from){
       ${p.tip?`<p class="tip"><b>Подсказка.</b> ${esc(p.tip)}</p>`:''}<div class="chips">${p.w.map(w=>chip(w,s.allRebels)).join('')}</div>${p.ws?`<button type="button" class="wslink" data-ws="${p.ws}">Как поставить звук: мастерская звуков →</button>`:''}</div>`;
   });
   if(!s.allRebels && s.rebs.length){
-    body+=`<h4>Бунтари этой остановки</h4><div class="pat rb"><p class="tip">Эти слова не подчиняются правилу. Их нужно запомнить отдельно, они же собраны в зале бунтарей.</p><div class="chips">${s.rebs.map(w=>chip(w,true)).join('')}</div></div>`;
+    body+=`<h4>Бунтари этой остановки</h4>`;
+    if(s.rebFam){ let k=0; body+=`<p class="pnote" style="margin-bottom:12px">Эти слова не подчиняются правилу. Их легче запомнить семьями. Все они собраны и в зале бунтарей.</p>`+s.rebFam.map(([t,d,n])=>{const ws=s.rebs.slice(k,k+=n);
+      return `<div class="pat rb"><div class="hd"><span class="sp">${esc(t)}</span><span class="rr ru">${n} ${n<5?'слова':'слов'}</span></div><p class="tip">${esc(d)}</p><div class="chips">${ws.map(w=>chip(w,true)).join('')}</div></div>`;}).join(''); }
+    else body+=`<div class="pat rb"><p class="tip">${esc(s.rebNote||'Эти слова не подчиняются правилу. Их нужно запомнить отдельно, они же собраны в зале бунтарей.')}</p><div class="chips">${s.rebs.map(w=>chip(w,true)).join('')}</div></div>`;
   }
   if(!HAS_TTS) body+=`<p class="noaudio">Озвучка в этом браузере недоступна. Слово можно проверить в онлайн-словаре.</p>`;
   body+=`<h4>Проверь себя</h4><div id="quiz">${s.quiz.map((q,i)=>`<div class="q" data-i="${i}"><div class="p"><span>Как читается:</span> <b>${esc(q[0])}</b>${HAS_TTS?`<button type="button" class="ib" data-say="${esc(s.alphabet?(LET.find(l=>l[0]===q[0])||[0,q[0]])[1]:q[0])}" aria-label="Послушать">${ICON_SPK}</button>`:''}</div>
