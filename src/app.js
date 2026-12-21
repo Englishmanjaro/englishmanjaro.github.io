@@ -264,7 +264,7 @@ function renderOverall() {
 }
 function renderAll() { renderCamps(); renderTabs(); renderPanel(); renderOverall(); }
 
-const homeCamp = () => TEACHER ? 'a1' : LEVELS[me.unlocked].id;
+const homeCamp = () => TEACHER || me.allSteps ? 'a1' : LEVELS[me.unlocked].id;
 function select(id) {
   current = id;
   if (location.hash !== '#' + id) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
@@ -671,7 +671,7 @@ function intro() {
     const code = $('#ic').value.trim();
     if (code) {
       const r = applyCode(code);
-      if (!r.ok || r.kind !== 'start') { $('#introMsg').textContent = r.ok ? 'Это код другого типа. Его вводят позже, в лагере.' : r.msg; return; }
+      if (!r.ok || (r.kind !== 'start' && r.kind !== 'all')) { $('#introMsg').textContent = r.ok ? 'Это код другого типа. Его вводят позже, в лагере.' : r.msg; return; }
     }
     me.intro = true; save(); current = homeCamp(); closeSheet(); renderAll(); meetGuide(lvById(current));
   };
