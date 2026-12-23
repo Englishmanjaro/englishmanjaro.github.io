@@ -135,8 +135,8 @@ a.topic.ready:hover{transform:translateY(-1px)}
 /* Say: picture */
 .pic{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;background:linear-gradient(var(--where-soft),var(--bg));border-radius:16px;padding:18px 12px 8px;min-height:200px;overflow:hidden}
 .heroes{display:flex;align-items:flex-end}
-.heroes svg{width:clamp(170px,44vw,230px);height:auto;margin:-14px -10px -6px}
-.pic.n2 .heroes svg{width:clamp(130px,32vw,190px);margin:-10px -18px -6px} .pic.n3 .heroes svg{width:clamp(104px,26vw,160px);margin:-8px -20px -6px}
+.heroes svg,.heroes img{width:clamp(170px,44vw,230px);height:auto;margin:-14px -10px -6px}
+.pic.n2 .heroes svg,.pic.n2 .heroes img{width:clamp(130px,32vw,190px);margin:-10px -18px -6px} .pic.n3 .heroes svg,.pic.n3 .heroes img{width:clamp(104px,26vw,160px);margin:-8px -20px -6px}
 .pic .prop{width:clamp(70px,18vw,100px);height:auto;align-self:center}
 .bubble{position:absolute;top:10px;left:50%;transform:translateX(-120%);background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:2px 14px;font-size:22px;font-weight:700}
 .hints{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
@@ -162,6 +162,39 @@ a.topic.ready:hover{transform:translateY(-1px)}
 
 @media (prefers-reduced-motion: reduce){.shake{animation:none}.prog i{transition:none}}
 @media (max-width:560px){.slot{min-width:70px}.card{font-size:17px;padding:9px 13px}}
+
+/* Conversation with the guide: a chat */
+.scene{display:flex;align-items:center;gap:14px;background:var(--accent-soft);border-radius:14px;padding:10px 16px;margin-bottom:16px}
+.scene img,.scene svg{width:84px;height:auto;flex:none}
+.scene p{margin:0;font-weight:600}
+.chat{display:flex;flex-direction:column;gap:12px}
+.say-h{display:flex;align-items:flex-end;gap:8px;max-width:92%}
+.say-h .ava{width:46px;height:46px;border-radius:50%;background:var(--bg);overflow:hidden;flex:none;display:grid;place-items:center}
+.say-h .ava img,.say-h .ava svg{width:62px;height:auto;margin-top:16px}
+.bub{background:var(--bg);border-radius:16px;padding:10px 14px;font-size:clamp(18px,4.2vw,21px);font-weight:600}
+.say-h .bub{border-bottom-left-radius:4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+.say-me{display:flex;justify-content:flex-end}
+.say-me .bub{background:var(--ok-soft);border-bottom-right-radius:4px;max-width:88%}
+.bub .lbl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:2px}
+.bub .ln{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 0}
+.bub .spk{width:34px;height:34px}
+.about-hints{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px;font-weight:500;color:var(--muted)}
+.about-hints .chip{font-size:13px;background:var(--surface)}
+
+/* Progress scale */
+.meter{position:relative;display:flex;height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%}
+.meter .ok{background:var(--ok)}
+.meter .way{background:var(--ok);opacity:.35}
+.meter.mini{height:6px;margin:5px 0 3px;min-width:110px}
+.prog-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.prog-card p{margin:8px 0 0}
+.res-meter{margin:6px 0 14px}
+.res-meter p{margin:8px 0 0}
+.gain{color:var(--ok);font-weight:600;white-space:nowrap}
+.hero-line{display:flex;align-items:center;gap:12px;background:var(--accent-soft);border-radius:14px;padding:8px 14px;margin:10px 0 14px}
+.hero-line img,.hero-line svg{width:64px;height:auto;flex:none}
+.hero-line p{margin:0}
 
 /* Own parts of «Рефлекс»; the base is ../trainer/src/style.css */
 .wrap{max-width:720px}
@@ -300,7 +333,7 @@ h1,h2{text-wrap:balance}
 </head>
 <body>
 <main class="wrap" id="app"><p class="nojs">Откройте эту страницу в браузере (Safari, Chrome): в режиме просмотра файла она не работает.</p></main>
-<footer class="credit"><nav class="around" aria-label="Вокруг горы"><span>Вокруг горы:</span><a href="https://englishmanjaro.github.io/">Englishmanjaro</a><a href="https://englishmanjaro.github.io/sounds/">Деревня звуков</a><a href="https://englishmanjaro.github.io/museum/">Музей трудных слов</a><span aria-current="page">Скалодром</span></nav><p>© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</p></footer>
+<footer class="credit"><nav class="around" aria-label="Вокруг горы"><span>Вокруг горы:</span><a href="https://englishmanjaro.github.io/">Englishmanjaro</a><a href="https://englishmanjaro.github.io/sounds/">Деревня звуков</a><a href="https://englishmanjaro.github.io/museum/">Музей трудных слов</a><span aria-current="page">Скалодром</span><a href="https://englishmanjaro.github.io/verbs/">Серпантин неправильных глаголов</a></nav><p>© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</p></footer>
 <script>
 const SKIN_KEY = 'reflex-mountain';
 // ── Content: numbers and question words ──

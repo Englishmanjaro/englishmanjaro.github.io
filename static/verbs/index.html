@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Серпантин неправильных глаголов · Englishmanjaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Same palette and fonts as the Englishmanjaro map. */
+:root{
+  --bg:#E9EFF5; --surface:#FFFFFF; --ink:#14233A; --muted:#566880; --line:#CAD6E2;
+  --accent:#E0951C; --accent-ink:#3A2600; --accent-soft:#FBEBD0;
+  --ok:#2E8A57; --ok-soft:#E1F2E8; --bad:#BF3F38; --bad-soft:#F9E4E2;
+  --band-a:#3B9567; --band-b:#2D6FB5; --band-c:#7558BE;
+  /* places in a sentence */
+  --who:#7558BE; --who-soft:#EEE8FA; --do:#D9861A; --do-soft:#FBEBD0; --what:#2E8A57; --what-soft:#E1F2E8;
+  --where:#2F86C9; --where-soft:#DDEEFA; --when:#7A8696; --when-soft:#E9ECF0;
+  --f-display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0E1622; --surface:#16212F; --ink:#E5ECF4; --muted:#98A9BE; --line:#2A3A50;
+  --accent:#F2B245; --accent-ink:#2A1A00; --accent-soft:#3A2B12;
+  --ok:#5CC48A; --ok-soft:#173326; --bad:#F07A72; --bad-soft:#3A1E1D;
+  --band-a:#5CC08D; --band-b:#65A3E8; --band-c:#A58BEA;
+  --who:#A58BEA; --who-soft:#2A2340; --do:#F2B245; --do-soft:#3A2B12; --what:#5CC48A; --what-soft:#173326;
+  --where:#65A3E8; --where-soft:#172A40; --when:#A2AEBD; --when-soft:#232E3C; color-scheme:dark}}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nojs{background:#FFF4D6;color:#3A2600;border:1.5px solid #E0A41C;border-radius:12px;padding:12px 14px}
+.credit{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 24px}
+
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--f-display);font-size:clamp(24px,5vw,34px);line-height:1.15;margin:6px 0 8px}
+h2{font-family:var(--f-display);font-size:20px;margin:0 0 10px}
+.lead{color:var(--muted);margin:0;max-width:56ch}
+.note,.small{color:var(--muted);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--surface);border:1.5px solid var(--line)}
+.btn.ok{background:var(--ok);color:var(--surface)}
+.btn.bad{background:var(--bad-soft);color:var(--bad);border:1.5px solid var(--bad)}
+.btn.big{font-size:17px;padding:13px 22px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin:20px 0 6px}
+.switch{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:15px;cursor:pointer}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* Home */
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:22px}
+.tip summary{cursor:pointer;font-weight:600}
+.tip p{margin:10px 0 4px}
+.camp{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--band);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.camp h2{display:flex;gap:10px;align-items:center;font-size:18px}
+.camp .code{background:var(--band);color:var(--surface);border-radius:8px;padding:2px 8px;font-size:14px}
+.camp.locked{opacity:.55}
+.later{align-self:center;color:var(--muted);font-size:14px}
+.lockmsg{margin:-4px 0 10px;color:var(--muted);font-size:14px}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topic{display:inline-flex;flex-direction:column;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;text-decoration:none;color:var(--muted)}
+.topic .tt{font-weight:600;font-size:15px}
+.topic .td{font-size:12px}
+.topic.ready{color:var(--ink);border-color:var(--band)}
+a.topic.ready{background:var(--accent-soft);border-color:var(--accent)}
+a.topic.ready .td{color:var(--accent-ink);font-weight:600}
+@media (prefers-color-scheme: dark){a.topic.ready .td{color:var(--accent)}}
+a.topic.ready:hover{transform:translateY(-1px)}
+
+/* Topic ladder */
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{width:100%;display:grid;grid-template-columns:42px 1fr;gap:2px 12px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer}
+.step:hover{border-color:var(--accent)}
+.step .n{grid-row:span 2;align-self:center;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-size:15px}
+@media (prefers-color-scheme: dark){.step .n{color:var(--accent)}}
+.step .st{font-weight:600}
+.step .st em{font-style:normal;font-size:12px;color:var(--muted);font-weight:500;margin-left:6px}
+.step .sd{color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--muted)}
+
+/* Chips and role colours */
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;background:var(--bg);border:1.5px solid var(--line)}
+.chip.big{font-size:20px;padding:6px 16px;background:var(--surface)}
+.r-who{--c:var(--who);--cs:var(--who-soft)} .r-do{--c:var(--do);--cs:var(--do-soft)} .r-what{--c:var(--what);--cs:var(--what-soft)}
+.r-where{--c:var(--where);--cs:var(--where-soft)} .r-when{--c:var(--when);--cs:var(--when-soft)}
+.chip[class*="r-"]{background:var(--cs);border-color:var(--c);color:var(--ink)}
+.t-who{color:var(--who)} .t-do{color:var(--do)} .t-what{color:var(--what)} .t-where{color:var(--where)} .t-when{color:var(--when)}
+
+/* Runner */
+.runner{max-width:720px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:12px}
+.x{background:none;border:none;font-size:28px;line-height:1;cursor:pointer;color:var(--muted);padding:4px 8px}
+.prog{flex:1;height:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.pos{font-size:14px;color:var(--muted);min-width:52px;text-align:right}
+.stepname{font-family:var(--f-display);font-size:14px;color:var(--muted);margin:18px 0 12px}
+.task{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,4vw,28px)}
+.hint{color:var(--muted);margin:12px 0}
+.en{font-size:clamp(22px,5vw,28px);font-weight:600}
+.spk{background:var(--accent-soft);border:none;border-radius:50%;width:40px;height:40px;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle;margin-left:8px;color:var(--accent-ink);flex:none}
+@media (prefers-color-scheme: dark){.spk{color:var(--accent)}}
+.spk svg{width:22px;height:22px}
+.model{font-size:clamp(20px,4.5vw,24px);font-weight:600;padding:10px 14px;background:var(--bg);border-radius:12px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.model.ok{background:var(--ok-soft)}
+.okmsg{color:var(--ok);font-weight:600}
+
+/* Build */
+.ru{font-size:clamp(20px,4.5vw,24px);font-weight:600;margin-bottom:18px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;min-height:70px}
+.slot{min-width:88px;min-height:56px;border:2px dashed var(--c);background:transparent;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 10px;cursor:pointer}
+.slot .w{font-size:19px;font-weight:600;min-height:26px}
+.slot .lab{font-size:11px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.slot.full{border-style:solid;background:var(--cs)}
+.slot.active{box-shadow:0 0 0 3px var(--cs);border-width:3px}
+.slot.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.slot.right{border-color:var(--ok)}
+.punct{font-size:28px;font-weight:700;padding-bottom:12px}
+.msg{min-height:28px;margin:12px 0 6px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;padding-top:14px;border-top:1px dashed var(--line)}
+.card{font-size:19px;font-weight:600;padding:10px 16px;border-radius:12px;border:2px solid var(--c);background:var(--cs);cursor:pointer}
+.card.used{visibility:hidden}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+
+/* Say: picture */
+.pic{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;background:linear-gradient(var(--where-soft),var(--bg));border-radius:16px;padding:18px 12px 8px;min-height:200px;overflow:hidden}
+.heroes{display:flex;align-items:flex-end}
+.heroes svg,.heroes img{width:clamp(170px,44vw,230px);height:auto;margin:-14px -10px -6px}
+.pic.n2 .heroes svg,.pic.n2 .heroes img{width:clamp(130px,32vw,190px);margin:-10px -18px -6px} .pic.n3 .heroes svg,.pic.n3 .heroes img{width:clamp(104px,26vw,160px);margin:-8px -20px -6px}
+.pic .prop{width:clamp(70px,18vw,100px);height:auto;align-self:center}
+.bubble{position:absolute;top:10px;left:50%;transform:translateX(-120%);background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:2px 14px;font-size:22px;font-weight:700}
+.hints{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.question{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.timer{height:8px;background:var(--bg);border-radius:999px;overflow:hidden;margin:10px 0}
+.timer i{display:block;height:100%;background:var(--accent);animation:melt linear forwards}
+@keyframes melt{from{width:100%}to{width:0}}
+.marks{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Chain */
+.chain{display:flex;flex-direction:column;gap:14px;align-items:flex-start;margin:10px 0}
+.cur{display:flex;align-items:center}
+.swap{display:flex;align-items:center;gap:10px;font-size:22px}
+.arrow{color:var(--accent);font-weight:700}
+
+/* Offer and result */
+.card-big{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px clamp(18px,4vw,32px);margin-top:20px}
+.result h2{font-size:clamp(20px,4.5vw,26px);margin-top:8px}
+.missed{padding-left:20px} .missed li{font-weight:600;margin:4px 0}
+.shot{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-weight:600}
+.namein{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.namein input{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){.shake{animation:none}.prog i{transition:none}}
+@media (max-width:560px){.slot{min-width:70px}.card{font-size:17px;padding:9px 13px}}
+
+/* Conversation with the guide: a chat */
+.scene{display:flex;align-items:center;gap:14px;background:var(--accent-soft);border-radius:14px;padding:10px 16px;margin-bottom:16px}
+.scene img,.scene svg{width:84px;height:auto;flex:none}
+.scene p{margin:0;font-weight:600}
+.chat{display:flex;flex-direction:column;gap:12px}
+.say-h{display:flex;align-items:flex-end;gap:8px;max-width:92%}
+.say-h .ava{width:46px;height:46px;border-radius:50%;background:var(--bg);overflow:hidden;flex:none;display:grid;place-items:center}
+.say-h .ava img,.say-h .ava svg{width:62px;height:auto;margin-top:16px}
+.bub{background:var(--bg);border-radius:16px;padding:10px 14px;font-size:clamp(18px,4.2vw,21px);font-weight:600}
+.say-h .bub{border-bottom-left-radius:4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+.say-me{display:flex;justify-content:flex-end}
+.say-me .bub{background:var(--ok-soft);border-bottom-right-radius:4px;max-width:88%}
+.bub .lbl{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:2px}
+.bub .ln{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 0}
+.bub .spk{width:34px;height:34px}
+.about-hints{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px;font-weight:500;color:var(--muted)}
+.about-hints .chip{font-size:13px;background:var(--surface)}
+
+/* Progress scale */
+.meter{position:relative;display:flex;height:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%}
+.meter .ok{background:var(--ok)}
+.meter .way{background:var(--ok);opacity:.35}
+.meter.mini{height:6px;margin:5px 0 3px;min-width:110px}
+.prog-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.prog-card p{margin:8px 0 0}
+.res-meter{margin:6px 0 14px}
+.res-meter p{margin:8px 0 0}
+.gain{color:var(--ok);font-weight:600;white-space:nowrap}
+.hero-line{display:flex;align-items:center;gap:12px;background:var(--accent-soft);border-radius:14px;padding:8px 14px;margin:10px 0 14px}
+.hero-line img,.hero-line svg{width:64px;height:auto;flex:none}
+.hero-line p{margin:0}
+
+/* Own parts of «Рефлекс»; the base is ../trainer/src/style.css */
+.wrap{max-width:720px}
+[hidden]{display:none}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.hero .mascot{width:clamp(96px,24vw,140px);height:auto;flex:none}
+.daily{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:18px;padding:18px 22px;margin-bottom:26px}
+.daily h2{margin:0 0 4px}.daily p{margin:0}
+.block{margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.step{display:flex;flex-direction:column;gap:2px}.step span{color:var(--muted);font-size:14px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;flex-direction:column;align-items:center;gap:4px;min-width:52px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:5px 10px;font-weight:600;font-size:15px}
+.chip.weak{border-color:var(--bad)}.chip.done{background:var(--ok-soft);border-color:var(--ok)}
+.dots{display:flex;gap:4px}.dots b{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots b.on{background:var(--ok)}
+.bar{display:flex;align-items:center;gap:10px}
+.num{font-family:var(--f-display);font-weight:700;font-size:clamp(56px,17vw,96px);line-height:1.1;text-align:center;margin:14px 0;font-variant-numeric:tabular-nums}
+.listen{display:flex;align-items:center;justify-content:center;gap:22px}.typed{font-size:clamp(40px,11vw,64px);min-width:2ch}.typed.right{color:var(--ok)}.typed.wrong{color:var(--bad)}
+.spk.huge{width:76px;height:76px;margin:0}.spk.huge svg{width:40px;height:40px}
+.reply,.sent{font-size:clamp(23px,6vw,32px);font-weight:600;line-height:1.35;text-align:center;margin:26px 0;text-wrap:balance}
+mark{background:var(--accent-soft);color:inherit;border-bottom:3px solid var(--accent);border-radius:4px 4px 0 0;padding:0 4px}
+.timer.still i{animation-play-state:paused}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.opt{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 10px;font-size:19px;font-weight:600;cursor:pointer}
+.opt:hover:enabled{border-color:var(--accent)}.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:14px auto 0}
+.pad button{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;font-size:23px;font-weight:600;padding:10px;cursor:pointer;touch-action:manipulation}.pad .okk{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#a{margin-top:16px}#fb{margin-top:14px}
+.contrast{display:grid;gap:8px}.contrast p{margin:0}
+.cl{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:19px}.cl span{flex:1}.cl.good{background:var(--ok-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stats div{color:var(--muted);font-size:14px;line-height:1.35}.stats b{display:block;color:var(--ink);font-family:var(--f-display);font-size:clamp(17px,4.6vw,24px)}
+h3{margin:18px 0 6px;font-size:17px}
+.opts.three{grid-template-columns:1fr}
+.num.long{font-size:clamp(44px,13vw,90px)}
+.credit .around{justify-content:center;margin:0 0 8px;font-size:14px}.credit p{margin:0}
+.around{display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 0;font-size:13.5px;color:var(--muted)}.around a{color:var(--ink);text-underline-offset:3px}.around [aria-current]{color:var(--muted)}
+
+/* Englishmanjaro palette; a navy split-flap board at the foot of the mountain. */
+:root{--rock:#93A6BC;--rock-2:#C3D0DD;--rock-3:#B4C3D3;--snow:#FFF;
+ --b-bg:#1A2C47;--b-flap:#2E4566;--b-flap2:#263A57;--b-ink:#F3F7FB;--b-muted:#AFC0D4;--b-line:#3A5172;--b-edge:#93A6BC;--b-gold:#F2B245;--b-ok:#7FDCA8;--b-bad:#FF9C92}
+@media (prefers-color-scheme:dark){:root{--rock:#3B4F68;--rock-2:#1B2939;--rock-3:#2C3D54;--snow:#D5E1EE;--b-bg:#16243A;--b-edge:#3B4F68}}
+h1,h2{text-wrap:balance}
+.peak{position:relative;margin-bottom:-3px}
+.peak h1{font-size:clamp(25px,6.6vw,38px);margin:0 0 10px}
+.peak .lead{max-width:46ch}
+.peak .home{font-weight:600;color:var(--ink);text-underline-offset:3px}
+.range{display:block;width:100%;height:auto;margin-top:6px}
+.board,.task{--ink:var(--b-ink);--muted:var(--b-muted);--bg:var(--b-flap2);--surface:var(--b-bg);--line:var(--b-line);--accent:var(--b-gold);--accent-ink:#2A1A00;--ok:var(--b-ok);--ok-soft:#1D4A45;--bad:var(--b-bad);--bad-soft:#57303D;
+ position:relative;color:var(--ink);background:var(--b-bg);border:3px solid var(--b-edge);border-radius:14px}
+.board{padding:16px 14px 18px;margin:0 0 26px}
+.task{margin:14px 0 24px;padding:20px clamp(14px,4vw,26px) 24px}
+.board h2{font-size:19px;margin:2px 4px 12px}
+.today{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--b-flap2);border-radius:10px;padding:16px;margin-bottom:18px}
+.today h2{margin:0 0 4px;color:var(--b-gold)}.today p{margin:0}
+.task .btn.ok{color:#0F2A1C}
+.train,.boardhead{display:grid;grid-template-columns:74px 1fr auto;gap:0 12px;align-items:center}
+.boardhead{color:var(--muted);font-size:14px;padding:0 4px 8px}
+.train{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--b-line);padding:11px 4px;cursor:pointer;color:var(--ink)}
+.train:hover{background:var(--b-flap2)}
+.train b{display:block;font-size:18px;font-weight:600;line-height:1.25}
+.train small{color:var(--muted);font-size:14px;line-height:1.35;display:block}
+.st{font-size:14px;text-align:right;line-height:1.35;font-variant-numeric:tabular-nums}.st em{display:block;font-style:normal;color:var(--bad)}
+/* flaps */
+.fl{position:relative;display:inline-grid;place-items:center;background:linear-gradient(var(--b-flap) 0 50%,var(--b-flap2) 50%);border-radius:6px;color:var(--b-ink);font-family:var(--f-display);font-weight:700}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--b-bg)}
+.train .fl{width:40px;height:44px;font-size:23px}
+.num{display:flex;justify-content:center;gap:6px;font-size:clamp(62px,18vw,100px);margin:20px 0}
+.num .fl{width:.92em;height:1.25em;border-radius:10px}.num .fl.sep{width:.22em;background:none}.num .fl.sep::after{display:none}
+.num.long{font-size:clamp(30px,8.800vw,62px);gap:4px}
+.typed{font-size:clamp(40px,11vw,66px);margin:0;gap:4px}.typed.long{font-size:clamp(22px,6.200vw,44px)}
+.typed.right .fl{color:var(--ok)}.typed.wrong .fl{color:var(--bad)}
+.listen{gap:16px}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:22px 0;font-size:clamp(20px,5.600vw,27px)}
+.words .fl{font-family:var(--f-body);font-weight:600;padding:6px 10px;line-height:1.3;animation:drop .22s both}.words .fl.hot{color:var(--b-gold)}
+.words .fl::after{background:linear-gradient(90deg,var(--b-bg) 5px,#0000 5px calc(100% - 5px),var(--b-bg) calc(100% - 5px))}
+@keyframes drop{from{transform:rotateX(-88deg)}to{transform:none}}
+.stepname{font-size:19px;color:var(--ink);margin:0}.hint{margin:6px 0 10px}
+.task .timer{height:auto;min-height:44px;background:none;border-radius:0;margin:6px 0}
+.left{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--muted);margin-bottom:7px;min-height:30px}.left b{color:var(--b-gold);font-family:var(--f-display);font-size:21px}
+.rail{height:7px;border-radius:9px;background:var(--b-flap2);overflow:hidden}.rail i{display:block;height:100%;background:var(--b-gold);animation:melt linear forwards}
+.timer.still .rail i{animation-play-state:paused}
+.opt,.pad button{background:#F3F7FB;color:#14233A;border:0;border-radius:10px}
+.opt:hover:enabled,.pad button:hover{background:#FFF}.pad .okk,.pad .okk:hover{background:var(--b-gold);color:#2A1A00}
+.opt.right{background:#A5E8C3;box-shadow:inset 0 0 0 3px #2E8A57}.opt.wrong{background:#FFCBC6;box-shadow:inset 0 0 0 3px #BF3F38}
+.cl{flex-wrap:wrap}.cl span{min-width:8ch}
+.task .spk{background:#F3F7FB;color:#14233A}
+/* choose what to train */
+.words-list{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.w{display:inline-flex;flex-direction:column;align-items:center;gap:6px;min-width:46px;background:var(--b-flap2);border:1.500px solid var(--b-line);border-radius:9px;padding:6px 9px 7px;font-weight:600;font-size:16px;line-height:1.2;cursor:pointer;color:var(--ink)}
+.w:hover{border-color:var(--b-gold)}.w.done{color:var(--ok);border-color:var(--ok)}.w.weak{color:var(--bad);border-color:var(--bad)}
+.w[aria-pressed=false]{background:none;border-style:dashed;border-color:var(--b-line);color:var(--muted);text-decoration:line-through}.w[aria-pressed=false] .dots{visibility:hidden}
+.dots b{background:#587092}.dots b.on{background:var(--ok)}
+.switch{color:var(--ink);margin:0 4px 14px}
+.tipline{margin:0 4px 14px;color:var(--muted);font-size:15px}.tipline button{background:none;border:0;padding:0;color:var(--b-gold);text-decoration:underline;cursor:pointer}
+.key{margin:0 4px;color:var(--muted);font-size:14px}.key .g{color:var(--ok)}.key .r{color:var(--bad)}
+/* result sheet */
+.sheet{background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--accent);border-radius:14px;padding:22px clamp(16px,5vw,30px);margin:16px 0 18px}
+.sheet .from{color:var(--muted);font-size:14px;margin:0 0 4px}.sheet h1{font-size:clamp(22px,5.800vw,30px);margin:0 0 18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.fields span{display:block;font-size:14px;color:var(--muted)}.fields b{font-family:var(--f-display);font-size:clamp(17px,4.800vw,23px);line-height:1.35}
+.fields input{font-family:var(--f-display);font-size:clamp(17px,4.800vw,21px);font-weight:700;width:100%;border:0;border-bottom:2px solid var(--line);background:none;padding:0;color:inherit;border-radius:0}
+.rec{background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:18px 0 0;font-weight:600}
+.weaklist{margin:18px 0 0}.weaklist ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:2px}.weaklist b{font-weight:600}
+@media(max-width:430px){.train small{display:none}.train{padding-block:9px}}
+.opts:not(.three){grid-template-columns:1fr 1fr}
+.num.long .fl::after{background:linear-gradient(90deg,var(--b-bg) 3px,#0000 3px calc(100% - 3px),var(--b-bg) calc(100% - 3px))}
+.peak h1{font-size:clamp(34px,10vw,54px);margin:0}
+.sub{font-family:var(--f-display);font-weight:500;font-size:clamp(15px,4.200vw,19px);margin:4px 0 12px}
+/* «Собери вопрос» */
+.built{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:62px;padding:8px 10px;border:2px dashed var(--b-line);border-radius:12px}
+.built.right{border-style:solid;border-color:var(--ok)}.built.wrong{border-style:solid;border-color:var(--bad)}
+.built .empty{color:var(--muted);font-size:15px}.qm{font-size:24px;font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tile{background:#F3F7FB;color:#14233A;border:0;border-radius:10px;padding:10px 15px;font-size:19px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.tile:hover:enabled{background:#FFF}.tile.used{background:none;color:transparent;box-shadow:inset 0 0 0 2px var(--b-line);pointer-events:none}.tile:disabled{cursor:default}
+.built .tile{background:var(--b-gold);color:#2A1A00}
+/* progress per track, levels */
+.or{margin:4px 4px 12px!important}
+.st{min-width:84px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-weight:600}
+.st.done{color:var(--ok)}
+.meter{display:block;width:72px;height:6px;border-radius:6px;background:var(--b-flap2);overflow:hidden}.meter i{display:block;height:100%;background:var(--b-gold)}
+.st.done .meter i{background:var(--ok)}
+.lv{font-size:12px;font-weight:400;color:var(--muted)}
+.board h3{font-size:16px;margin:16px 4px 10px;color:var(--muted);font-weight:600}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.lvl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:none;border:1.5px solid var(--b-line);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--muted);font-size:14px;line-height:1.25}
+.lvl b{font-family:var(--f-display);font-size:18px;color:var(--ink)}
+.lvl[aria-pressed=true]{background:var(--b-gold);border-color:var(--b-gold);color:#2A1A00}.lvl[aria-pressed=true] b{color:#2A1A00}
+.dots b.half{background:linear-gradient(90deg,var(--ok) 50%,#587092 50%)}
+.board .key{margin-top:12px}
+@media(max-width:430px){.train,.boardhead{grid-template-columns:48px 1fr 64px;gap:0 10px}.st{min-width:0}.meter{width:100%}.train .fl{width:36px;height:40px;font-size:21px}.train b{font-size:17px}}
+.keep{color:var(--muted);font-size:14px;margin:0 0 10px}
+.reset{margin-left:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.reset:hover{border-color:var(--accent)}.reset.confirm{border-color:var(--bad);color:var(--bad)}
+
+/* Own parts of the serpentine; the rest comes from the trainer base, Скалодром extras and its mountain theme */
+.peak h1{font-size:clamp(28px,8vw,46px);line-height:1.08}
+.serp{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5;opacity:.55}
+.verb{display:flex;justify-content:center;margin:22px 0 4px}.verb .fl{font-size:clamp(40px,12vw,64px);padding:8px 22px;border-radius:12px}
+.task .ru{text-align:center;color:var(--muted);margin:0 0 8px;font-size:17px}
+.task .model span{font-size:clamp(20px,5.600vw,26px)}
+.ruq{font-size:clamp(19px,5.200vw,24px)!important;margin:16px 0!important}
+.contrast p{margin:4px 0}
+.turn{margin:0 0 10px}.tname{display:block;color:var(--muted);font-size:14px;margin:0 4px 6px}
+.turn .words-list{margin-bottom:6px}
+.vw{min-width:0;padding:7px 11px 8px;gap:6px}
+.mini{display:block;width:100%;min-width:30px;height:4px;border-radius:4px;background:#587092;overflow:hidden}.mini i{display:block;height:100%;background:var(--ok)}
+.w[aria-pressed=false] .mini{visibility:hidden}
+.lvl:disabled{opacity:.5;cursor:default}
+/* study tables */
+.study h3{font-size:17px;color:var(--ink);margin:22px 4px 4px}
+.rule{margin:0 4px 10px;color:var(--muted);font-size:15px;line-height:1.45}
+.vtab{border:1px solid var(--b-line);border-radius:10px;overflow:hidden}
+.vhead,.vrow{display:grid;grid-template-columns:1fr 1fr 1fr 40px;gap:2px 8px;align-items:center;padding:8px 10px}
+.vhead{background:var(--b-flap2);color:var(--muted);font-size:13px;padding-block:6px}
+.vrow{border-top:1px solid var(--b-line);border-left:4px solid transparent;padding-left:8px}
+.vrow .f{font-weight:600;font-size:clamp(16px,4.400vw,19px);overflow-wrap:anywhere}
+.vrow .f mark{background:none;border:0;padding:0;color:var(--b-gold)}
+.vrow .spk{grid-column:4;grid-row:1;width:36px;height:36px;margin:0;justify-self:center}.vrow .spk svg{width:19px;height:19px}
+.vru{grid-column:1 / span 2;grid-row:3;color:var(--muted);font-size:14px;line-height:1.3}
+.vrow .mini{grid-column:3;grid-row:3;width:100%;max-width:80px}
+.tog{grid-column:4;grid-row:2 / span 2;justify-self:center;width:30px;height:26px;border-radius:7px;border:1.5px solid var(--b-line);background:none;color:var(--ok);font-weight:700;font-size:14px;line-height:1;cursor:pointer}
+.tog[aria-pressed=false]{color:var(--muted)}.tog:hover{border-color:var(--b-gold)}
+.vrow.done{background:color-mix(in srgb,var(--ok) 12%,transparent)}.vrow.done .f{color:var(--ok)}
+.vrow.weak{border-left-color:var(--bad)}
+.vrow.off{opacity:.45}.vrow.off .f{text-decoration:line-through}
+.study .lvls{grid-template-columns:repeat(3,minmax(0,1fr))}
+.study .lvl{min-width:0;overflow-wrap:anywhere}.study .lvl b{font-size:clamp(13px,3.800vw,17px)}
+.vtr{grid-column:1 / span 3;grid-row:2;color:var(--ink);opacity:.8;font-size:14.5px;letter-spacing:.01em}
+.mtr{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:2px}
+/* track 3: a row of the table with a gap */
+.ptab{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 8px;text-align:center;margin:18px 0 6px;align-items:center}
+.ptab span:nth-child(-n+3){color:var(--muted);font-size:13px}
+.ptab b,.ptab .gap,.ptab .hid{font-size:clamp(22px,6.400vw,32px);font-weight:700;padding:12px 4px;border-radius:10px;background:var(--b-flap2);font-family:var(--f-display)}
+.ptab .gap{color:var(--b-gold);box-shadow:inset 0 0 0 2px var(--b-gold)}
+.ptab .hid{color:var(--muted);font-family:var(--f-body)}
+/* the card before a track */
+.intro .itext{font-size:18px;line-height:1.55;margin:14px 0 6px}.intro .itext b{color:var(--b-gold)}
+.intro .btn{margin-top:10px}
+.vrow .f{overflow-wrap:normal;hyphens:none}.vrow .f.lng{font-size:clamp(13px,3.700vw,17px)}
+.vhead,.vrow{grid-template-columns:repeat(3,minmax(0,1fr)) 40px}
+.vrow .f.xl{font-size:clamp(12px,3.400vw,16px);letter-spacing:-.01em}
+@media(max-width:345px){.vhead,.vrow{gap:2px 5px;padding-inline:8px 6px;grid-template-columns:repeat(3,minmax(0,1fr)) 36px}.vrow .f{font-size:14px}.vrow .f.lng{font-size:13px}.vrow .f.xl{font-size:11.5px;letter-spacing:-.02em}}
+.study .lvls{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){.study .lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><p class="nojs">Откройте эту страницу в браузере (Safari, Chrome): в режиме просмотра файла она не работает.</p></main>
+<footer class="credit"><nav class="around" aria-label="Вокруг горы"><span>Вокруг горы:</span><a href="https://englishmanjaro.github.io/">Englishmanjaro</a><a href="https://englishmanjaro.github.io/sounds/">Деревня звуков</a><a href="https://englishmanjaro.github.io/museum/">Музей трудных слов</a><a href="https://englishmanjaro.github.io/numbers/">Скалодром</a><span aria-current="page">Серпантин неправильных глаголов</span></nav><p>© 2026 Englishmanjaro. Concept &amp; teaching method by Ekaterina Tsvetkova. Built with AI assistance.</p></footer>
+<script>
+// ── Серпантин неправильных глаголов: content ──
+// Turns (families): verbs in one turn change the same way, so they are easier to learn together
+// [id, name, how the verbs of this turn change]
+const TURNS = [
+ ['same', 'Не меняются', 'Все три формы одинаковые. Но в прошедшем времени read читается [red], как red «красный».'],
+ ['ought', 'На -ought', 'Вторая и третья формы одинаковые и заканчиваются на -ought: buy → bought.'],
+ ['iau', 'i – a – u', 'Меняется только одна буква: i в первой форме, a во второй, u в третьей. drink → drank → drunk.'],
+ ['iuu', 'i – u – u', 'Вторая и третья формы одинаковые, в них буква u: cling → clung → clung.'],
+ ['ew', '-ew – -own', 'Вторая форма на -ew, третья на -own: know → knew → known.'],
+ ['n3', 'Третья на -n', 'Вторая форма правильная, на -ed, а третья на -n: sew → sewed → sewn.'],
+ ['t', '2 = 3 на -t', 'Вторая и третья формы одинаковые, на конце t, а двойная ee становится одной e: sleep → slept.'],
+ ['s23', '2 = 3, другие', 'Вторая и третья формы одинаковые, но каждый глагол меняется по-своему: make → made, find → found.'],
+ ['en', '-en в третьей', 'Третья форма заканчивается на -en или -n: take → took → taken.'],
+ ['aba', 'Третья как первая', 'Третья форма совпадает с первой: come → came → come.'],
+ ['two', 'Два варианта', 'В британском английском верны обе формы: learnt и learned. Форма на -t чаще звучит в Британии, на -ed в Америке. В заданиях засчитываются обе.'],
+ ['pref', 'С приставкой', 'Глагол с приставкой меняется так же, как глагол без неё: come → came → come, значит overcome → overcame → overcome.'],
+ ['sp', 'Особые', 'Их просто нужно запомнить. У be две вторые формы: was для I, he, she, it и were для you, we, they.'],
+];
+// A turn can have its own rule on one step
+const TURN_RULE = { 'sp:3': 'lie и lay легко перепутать: lay — это и вторая форма lie «лежать», и первая форма lay «класть». Различайте по смыслу.' };
+// [base, past, participle, meaning, turn, step, the wrong «-ed» form students invent]
+const VERBS = [
+ ['put','put','put','класть','same',1,'putted'], ['cut','cut','cut','резать','same',2,'cutted'], ['read','read','read','читать','same',1,'readed'],
+ ['buy','bought','bought','покупать','ought',1,'buyed'], ['bring','brought','brought','приносить','ought',1,'bringed'], ['think','thought','thought','думать','ought',1,'thinked'],
+ ['drink','drank','drunk','пить','iau',1,'drinked'], ['swim','swam','swum','плавать','iau',2,'swimmed'], ['begin','began','begun','начинать','iau',1,'beginned'],
+ ['know','knew','known','знать','ew',1,'knowed'], ['fly','flew','flown','летать','ew',2,'flyed'],
+ ['sleep','slept','slept','спать','t',2,'sleeped'], ['feel','felt','felt','чувствовать','t',1,'feeled'], ['leave','left','left','уходить, оставлять','t',1,'leaved'],
+ ['keep','kept','kept','хранить, держать','t',1,'keeped'], ['meet','met','met','встречать','t',1,'meeted'],
+ ['have','had','had','иметь','s23',1,'haved'], ['make','made','made','делать, готовить','s23',1,'maked'], ['say','said','said','сказать','s23',1,'sayed'],
+ ['tell','told','told','рассказать','s23',1,'telled'], ['hear','heard','heard','слышать','s23',1,'heared'], ['find','found','found','находить','s23',1,'finded'],
+ ['get','got','got','получать','s23',1,'getted'], ['sit','sat','sat','сидеть','s23',1,'sitted'], ['stand','stood','stood','стоять','s23',1,'standed'],
+ ['take','took','taken','брать','en',1,'taked'], ['give','gave','given','давать','en',1,'gived'], ['see','saw','seen','видеть','en',1,'seed'],
+ ['eat','ate','eaten','есть','en',1,'eated'], ['write','wrote','written','писать','en',1,'writed'], ['speak','spoke','spoken','говорить','en',1,'speaked'],
+ ['come','came','come','приходить','aba',1,'comed'], ['run','ran','run','бегать','aba',1,'runned'],
+ ['be','was / were','been','быть','sp',1,'beed'], ['do','did','done','делать','sp',1,'doed'], ['go','went','gone','идти, ехать','sp',1,'goed'],
+ ['show','showed','shown','показывать','en',1,'shows'], ['beat','beat','beaten','побеждать, бить','en',3,'beated'], ['deal','dealt','dealt','иметь дело, справляться','t',3,'dealed'],
+ // (step numbers below follow corpus frequency, see the turn list in app)
+ ['let','let','let','позволять','same',1,'letted'], ['hit','hit','hit','ударять','same',2,'hitted'], ['cost','cost','cost','стоить','same',2,'costed'],
+ ['shut','shut','shut','закрывать','same',2,'shutted'], ['hurt','hurt','hurt','ушибить, причинить боль','same',2,'hurted'],
+ ['catch','caught','caught','ловить','ought',2,'catched'], ['teach','taught','taught','учить, преподавать','ought',2,'teached'], ['fight','fought','fought','драться, бороться','ought',2,'fighted'],
+ ['sing','sang','sung','петь','iau',2,'singed'], ['ring','rang','rung','звонить','iau',2,'ringed'],
+ ['grow','grew','grown','расти','ew',2,'growed'], ['throw','threw','thrown','бросать','ew',2,'throwed'], ['draw','drew','drawn','рисовать','ew',2,'drawed'],
+ ['send','sent','sent','отправлять','t',2,'sended'], ['spend','spent','spent','тратить, проводить время','t',2,'spended'], ['build','built','built','строить','t',2,'builded'],
+ ['lose','lost','lost','терять, проигрывать','t',2,'losed'], ['mean','meant','meant','значить, иметь в виду','t',1,'meaned'],
+ ['pay','paid','paid','платить','s23',1,'payed'], ['sell','sold','sold','продавать','s23',2,'selled'], ['hold','held','held','держать','s23',1,'holded'],
+ ['understand','understood','understood','понимать','s23',2,'understanded'], ['win','won','won','побеждать, выигрывать','s23',2,'winned'], ['feed','fed','fed','кормить','s23',2,'feeded'],
+ ['break','broke','broken','ломать','en',2,'breaked'], ['choose','chose','chosen','выбирать','en',2,'choosed'], ['drive','drove','driven','водить машину','en',2,'drived'],
+ ['ride','rode','ridden','ездить верхом, на велосипеде','en',2,'rided'], ['forget','forgot','forgotten','забывать','en',2,'forgetted'], ['fall','fell','fallen','падать','en',2,'falled'],
+ ['wear','wore','worn','носить одежду','en',2,'weared'], ['wake','woke','woken','просыпаться, будить','en',2,'waked'], ['hide','hid','hidden','прятать','en',2,'hided'],
+ ['shake','shook','shaken','трясти','en',2,'shaked'], ['bite','bit','bitten','кусать','en',2,'bited'],
+ ['become','became','become','становиться','aba',1,'becomed'],
+ ['learn','learnt / learned','learnt / learned','учить, научиться','two',2,'learns'], ['dream','dreamt / dreamed','dreamt / dreamed','видеть сон, мечтать','two',2,'dreams'],
+ ['spell','spelt / spelled','spelt / spelled','писать по буквам','two',2,'spells'],
+ ['set','set','set','ставить, накрывать на стол','same',1,'setted'], ['spread','spread','spread','распространять, намазывать','same',3,'spreaded'], ['bet','bet','bet','спорить на что-то','same',3,'betted'],
+ ['seek','sought','sought','искать','ought',3,'seeked'],
+ ['sink','sank','sunk','тонуть','iau',3,'sinked'], ['shrink','shrank','shrunk','садиться после стирки, уменьшаться','iau',3,'shrinked'],
+ ['blow','blew','blown','дуть','ew',3,'blowed'],
+ ['lend','lent','lent','одалживать кому-то','t',3,'lended'], ['bend','bent','bent','сгибать, нагибаться','t',3,'bended'], ['sweep','swept','swept','подметать','t',3,'sweeped'],
+ ['lead','led','led','вести, руководить','s23',2,'leaded'], ['hang','hung','hung','вешать, висеть','s23',3,'hunged'], ['dig','dug','dug','копать','s23',3,'digged'],
+ ['stick','stuck','stuck','приклеивать, застревать','s23',3,'sticked'], ['shoot','shot','shot','стрелять, снимать видео','s23',3,'shooted'], ['light','lit','lit','зажигать','s23',3,'lited'],
+ ['strike','struck','struck','ударять','s23',3,'striked'], ['flee','fled','fled','бежать, спасаться','s23',3,'fleed'],
+ ['steal','stole','stolen','красть','en',3,'stealed'], ['freeze','froze','frozen','замерзать','en',3,'freezed'], ['forgive','forgave','forgiven','прощать','en',3,'forgived'],
+ ['swear','swore','sworn','клясться','en',3,'sweared'], ['tear','tore','torn','рвать','en',3,'teared'], ['rise','rose','risen','подниматься','en',3,'rised'],
+ ['forbid','forbade','forbidden','запрещать','en',3,'forbidded'],
+ ['lie','lay','lain','лежать','sp',3,'layed'], ['lay','laid','laid','класть','sp',3,'layd'],
+ ['burn','burnt / burned','burnt / burned','гореть, обжечь','two',3,'burns'], ['smell','smelt / smelled','smelt / smelled','пахнуть, нюхать','two',3,'smells'],
+ ['spill','spilt / spilled','spilt / spilled','проливать','two',3,'spills'],
+ // Step 4: for strong students, C1, olympiads
+ ['burst','burst','burst','лопаться, врываться','same',4,'bursted'], ['cast','cast','cast','бросать, отбрасывать тень','same',4,'casted'], ['shed','shed','shed','сбрасывать (листья, кожу)','same',4,'shedded'],
+ ['split','split','split','раскалывать, делить','same',4,'splitted'], ['thrust','thrust','thrust','толкать, совать','same',4,'thrusted'], ['quit','quit','quit','бросать (работу, привычку)','same',4,'quits'],
+ ['bid','bid','bid','предлагать цену','same',4,'bidded'], ['broadcast','broadcast','broadcast','транслировать','same',4,'broadcasts'], ['forecast','forecast','forecast','предсказывать (погоду)','same',4,'forecasts'],
+ ['spring','sprang','sprung','прыгать, возникать','iau',4,'springed'], ['stink','stank','stunk','вонять','iau',4,'stinked'],
+ ['cling','clung','clung','цепляться','iuu',4,'clinged'], ['fling','flung','flung','швырять','iuu',4,'flinged'], ['sting','stung','stung','жалить','iuu',4,'stinged'],
+ ['swing','swung','swung','качаться, размахивать','iuu',4,'swinged'], ['spin','spun','spun','вращать, прясть','iuu',4,'spinned'], ['wring','wrung','wrung','выжимать, скручивать','iuu',4,'wringed'],
+ ['sew','sewed','sewn','шить','n3',4,'sews'], ['sow','sowed','sown','сеять','n3',4,'sows'], ['swell','swelled','swollen','опухать, разбухать','n3',4,'swells'],
+ ['prove','proved','proven / proved','доказывать','n3',4,'proves'],
+ ['creep','crept','crept','ползти, красться','t',4,'creeps'], ['weep','wept','wept','плакать','t',4,'weeped'], ['kneel','knelt / kneeled','knelt / kneeled','вставать на колени','t',4,'kneels'],
+ ['leap','leapt / leaped','leapt / leaped','прыгать','t',4,'leaps'],
+ ['bind','bound','bound','связывать','s23',4,'binded'], ['grind','ground','ground','молоть','s23',4,'grinds'], ['wind','wound','wound','заводить (часы), извиваться','s23',4,'winds'],
+ ['breed','bred','bred','разводить (животных)','s23',4,'breeded'], ['shine','shone','shone','светить, сиять','s23',4,'shines'], ['slide','slid','slid','скользить','s23',4,'slided'],
+ ['spit','spat','spat','плевать','s23',4,'spits'],
+ ['arise','arose','arisen','возникать','en',4,'arised'], ['awake','awoke','awoken','просыпаться','en',4,'awakes'], ['bear','bore','borne / born','нести, выносить, терпеть','en',4,'beared'],
+ ['forsake','forsook','forsaken','покидать, бросать','en',4,'forsaked'], ['stride','strode','stridden','шагать широко','en',4,'strided'], ['strive','strove','striven','стремиться','en',4,'strives'],
+ ['tread','trod','trodden','ступать','en',4,'treaded'], ['weave','wove','woven','ткать, плести','en',4,'weaves'],
+ ['overcome','overcame','overcome','преодолевать','pref',4,'overcomed'], ['undergo','underwent','undergone','подвергаться, проходить (лечение)','pref',4,'undergoed'],
+ ['withdraw','withdrew','withdrawn','снимать (деньги), отзывать','pref',4,'withdrawed'], ['mislead','misled','misled','вводить в заблуждение','pref',4,'misleaded'],
+ ['foresee','foresaw','foreseen','предвидеть','pref',4,'foreseed'], ['undertake','undertook','undertaken','браться за что-то','pref',4,'undertaked'],
+ ['overtake','overtook','overtaken','обгонять','pref',4,'overtaked'], ['withstand','withstood','withstood','выдерживать','pref',4,'withstanded'],
+];
+// How the three forms sound, in Russian letters, for when there is no sound. * = th (no such sound in Russian)
+const RUS = {
+ put: 'пут – пут – пут', cut: 'кат – кат – кат', read: 'рид – рэд – рэд',
+ buy: 'бай – бот – бот', bring: 'бринг – брот – брот', think: 'синк* – сот* – сот*',
+ drink: 'дринк – дрэнк – дранк', swim: 'свим – свэм – свам', begin: 'бигин – бигэн – биган',
+ know: 'ноу – нью – ноун', fly: 'флай – флу – флоун',
+ sleep: 'слип – слэпт – слэпт', feel: 'фил – фэлт – фэлт', leave: 'лив – лэфт – лэфт', keep: 'кип – кэпт – кэпт', meet: 'мит – мэт – мэт',
+ have: 'хэв – хэд – хэд', make: 'мейк – мейд – мейд', say: 'сей – сэд – сэд', tell: 'тэл – тоулд – тоулд', hear: 'хиэ – хёд – хёд',
+ find: 'файнд – фаунд – фаунд', get: 'гэт – гот – гот', sit: 'сит – сэт – сэт', stand: 'стэнд – студ – студ',
+ take: 'тейк – тук – тейкн', give: 'гив – гейв – гивн', see: 'си – со – син', eat: 'ит – ейт – итн', write: 'райт – роут – ритн', speak: 'спик – споук – споукн',
+ come: 'кам – кейм – кам', run: 'ран – рэн – ран',
+ be: 'би – воз / вё – бин', do: 'ду – дид – дан', go: 'гоу – уэнт – гон',
+ let: 'лэт – лэт – лэт', hit: 'хит – хит – хит', cost: 'кост – кост – кост', shut: 'шат – шат – шат', hurt: 'хёт – хёт – хёт',
+ catch: 'кэтч – кот – кот', teach: 'тич – тот – тот', fight: 'файт – фот – фот', sing: 'синг – сэнг – санг', ring: 'ринг – рэнг – ранг',
+ grow: 'гроу – гру – гроун', throw: 'сроу* – сру* – сроун*', draw: 'дро – дру – дрон',
+ send: 'сэнд – сэнт – сэнт', spend: 'спэнд – спэнт – спэнт', build: 'билд – билт – билт', lose: 'луз – лост – лост', mean: 'мин – мэнт – мэнт',
+ pay: 'пей – пейд – пейд', sell: 'сэл – соулд – соулд', hold: 'хоулд – хэлд – хэлд', understand: 'андэстэнд – андэстуд – андэстуд', win: 'вин – ван – ван', feed: 'фид – фэд – фэд',
+ break: 'брейк – броук – броукн', choose: 'чуз – чоуз – чоузн', drive: 'драйв – дроув – дривн', ride: 'райд – роуд – ридн', forget: 'фэгэт – фэгот – фэготн',
+ fall: 'фол – фэл – фолн', wear: 'уэа – уо – уон', wake: 'уэйк – уоук – уоукн', hide: 'хайд – хид – хидн', shake: 'шейк – шук – шейкн', bite: 'байт – бит – битн',
+ become: 'бикам – бикейм – бикам', learn: 'лён – лёнт / лёнд – лёнт / лёнд', dream: 'дрим – дрэмт / дримд – дрэмт / дримд', spell: 'спэл – спэлт / спэлд – спэлт / спэлд',
+ set: 'сэт – сэт – сэт', spread: 'спрэд – спрэд – спрэд', bet: 'бэт – бэт – бэт', seek: 'сик – сот – сот', sink: 'синк – сэнк – санк', shrink: 'шринк – шрэнк – шранк',
+ blow: 'блоу – блу – блоун', lend: 'лэнд – лэнт – лэнт', bend: 'бэнд – бэнт – бэнт', sweep: 'свип – свэпт – свэпт',
+ lead: 'лид – лэд – лэд', hang: 'хэнг – ханг – ханг', dig: 'диг – даг – даг', stick: 'стик – стак – стак', shoot: 'шут – шот – шот', light: 'лайт – лит – лит',
+ strike: 'страйк – страк – страк', flee: 'фли – флэд – флэд', steal: 'стил – стоул – стоулн', freeze: 'фриз – фроуз – фроузн', forgive: 'фэгив – фэгейв – фэгивн',
+ swear: 'свэа – сво – свон', tear: 'тэа – то – тон', rise: 'райз – роуз – ризн', forbid: 'фэбид – фэбэд – фэбидн', lie: 'лай – лей – лейн', lay: 'лей – лейд – лейд',
+ show: 'шоу – шоуд – шоун', beat: 'бит – бит – битн', deal: 'дил – дэлт – дэлт',
+ burst: 'бёст – бёст – бёст', cast: 'каст – каст – каст', shed: 'шэд – шэд – шэд', split: 'сплит – сплит – сплит', thrust: 'сраст* – сраст* – сраст*',
+ quit: 'квит – квит – квит', bid: 'бид – бид – бид', broadcast: 'бродкаст – бродкаст – бродкаст', forecast: 'фокаст – фокаст – фокаст',
+ spring: 'спринг – спрэнг – спранг', stink: 'стинк – стэнк – станк', cling: 'клинг – кланг – кланг', fling: 'флинг – фланг – фланг', sting: 'стинг – станг – станг',
+ swing: 'свинг – сванг – сванг', spin: 'спин – спан – спан', wring: 'ринг – ранг – ранг',
+ sew: 'соу – соуд – соун', sow: 'соу – соуд – соун', swell: 'свэл – свэлд – своулэн', prove: 'прув – прувд – прувн / прувд',
+ creep: 'крип – крэпт – крэпт', weep: 'уип – уэпт – уэпт', kneel: 'нил – нэлт / нилд – нэлт / нилд', leap: 'лип – лэпт / липт – лэпт / липт',
+ bind: 'байнд – баунд – баунд', grind: 'грайнд – граунд – граунд', wind: 'уайнд – уаунд – уаунд', breed: 'брид – брэд – брэд', shine: 'шайн – шон – шон',
+ slide: 'слайд – слид – слид', spit: 'спит – спэт – спэт',
+ arise: 'эрайз – эроуз – эризн', awake: 'эуэйк – эуоук – эуоукн', bear: 'бэа – бо – бон / бон', forsake: 'фэсейк – фэсук – фэсейкн', stride: 'страйд – строуд – стридн',
+ strive: 'страйв – строув – стривн', tread: 'трэд – трод – тродн', weave: 'уив – уоув – уоувн',
+ overcome: 'оувэкам – оувэкейм – оувэкам', undergo: 'андэгоу – андэуэнт – андэгон', withdraw: 'уиздро* – уиздру* – уиздрон*', mislead: 'мислид – мислэд – мислэд',
+ foresee: 'фоси – фосо – фосин', undertake: 'андэтейк – андэтук – андэтейкн', overtake: 'оувэтейк – оувэтук – оувэтейкн', withstand: 'уизстэнд* – уизстуд* – уизстуд*',
+ burn: 'бён – бёнт / бёнд – бёнт / бёнд', smell: 'смэл – смэлт / смэлд – смэлт / смэлд', spill: 'спил – спилт / спилд – спилт / спилд',
+};
+// Extra look-alikes for «which verb is it?»: verbs that sound or look close
+const LOOKALIKE = { buy: 'bring', bring: 'buy', think: 'thank', leave: 'live', feel: 'fall', find: 'fine', sit: 'set', see: 'say', say: 'see',
+  meet: 'make', make: 'meet', tell: 'take', take: 'tell', come: 'become', become: 'come', read: 'ride', write: 'ride', ride: 'write', know: 'now', fly: 'flow', run: 'ring',
+  lie: 'lay', lay: 'lie', lead: 'lend', lend: 'lead', rise: 'raise', fall: 'feel', send: 'spend', spend: 'send', sing: 'sink', sink: 'sing', wake: 'walk', hold: 'hit', win: 'want' };
+// Verbs whose three forms are the same need one more trap
+const TRAP = { put: 'puted', cut: 'cuted', read: 'red' };
+// Past Simple: [sentence with *form*, verb, Russian]
+const PAST = [
+ ['Yesterday I *put* my keys on the table.','put','Вчера я положил ключи на стол.'],
+ ['She *cut* the cake an hour ago.','cut','Она разрезала торт час назад.'],
+ ['I *read* this book last summer.','read','Я прочитал эту книгу прошлым летом.'],
+ ['We *bought* a new car last year.','buy','Мы купили новую машину в прошлом году.'],
+ ['He *brought* flowers yesterday.','bring','Вчера он принёс цветы.'],
+ ['I *thought* about you yesterday.','think','Вчера я думал о тебе.'],
+ ['She *drank* a glass of milk this morning.','drink','Сегодня утром она выпила стакан молока.'],
+ ['We *swam* in the sea last summer.','swim','Прошлым летом мы плавали в море.'],
+ ['The film *began* at seven.','begin','Фильм начался в семь.'],
+ ['I *knew* him when I was a child.','know','Я знал его, когда был ребёнком.'],
+ ['We *flew* to Moscow last week.','fly','На прошлой неделе мы летали в Москву.'],
+ ['I *slept* for ten hours yesterday.','sleep','Вчера я спал десять часов.'],
+ ['I *felt* tired last night.','feel','Вчера вечером я чувствовал себя уставшим.'],
+ ['He *left* the house at eight.','leave','Он вышел из дома в восемь.'],
+ ['She *kept* the letter for many years.','keep','Она хранила письмо много лет.'],
+ ['I *met* my friend yesterday.','meet','Вчера я встретил друга.'],
+ ['We *had* a great time last weekend.','have','В прошлые выходные мы отлично провели время.'],
+ ['Mum *made* a cake yesterday.','make','Вчера мама испекла торт.'],
+ ['He *said* hello and smiled.','say','Он сказал «привет» и улыбнулся.'],
+ ['She *told* me a funny story yesterday.','tell','Вчера она рассказала мне смешную историю.'],
+ ['I *heard* a strange noise last night.','hear','Вчера ночью я услышал странный шум.'],
+ ['I *found* my phone under the bed.','find','Я нашёл телефон под кроватью.'],
+ ['I *got* a letter yesterday.','get','Вчера я получил письмо.'],
+ ['We *sat* in the garden all evening.','sit','Мы весь вечер сидели в саду.'],
+ ['He *stood* at the door for a minute.','stand','Он минуту стоял у двери.'],
+ ['I *took* a taxi yesterday.','take','Вчера я взял такси.'],
+ ['She *gave* me a present last week.','give','На прошлой неделе она подарила мне подарок.'],
+ ['I *saw* a great film last night.','see','Вчера вечером я посмотрел отличный фильм.'],
+ ['We *ate* pizza yesterday.','eat','Вчера мы ели пиццу.'],
+ ['He *wrote* a letter to his mum last week.','write','На прошлой неделе он написал письмо маме.'],
+ ['I *spoke* to the teacher yesterday.','speak','Вчера я поговорил с учителем.'],
+ ['They *came* home late yesterday.','come','Вчера они пришли домой поздно.'],
+ ['I *ran* five kilometres yesterday.','run','Вчера я пробежал пять километров.'],
+ ['I *was* at home yesterday.','be','Вчера я был дома.'],
+ ['I *did* my homework yesterday.','do','Вчера я сделал домашнее задание.'],
+ ['We *went* to the park last Sunday.','go','В прошлое воскресенье мы ходили в парк.'],
+];
+// Present Perfect: the third form after have / has
+const PERFECT = [
+ ['I have already *put* the milk in the fridge.','put'], ['Oh no, I have *cut* my finger!','cut'], ['I have just *read* your message.','read'],
+ ['She has just *bought* a new dress.','buy'], ['He has *brought* his dog with him.','bring'], ['I have never *thought* about it.','think'],
+ ['He has already *drunk* his coffee.','drink'], ['I have never *swum* in the ocean.','swim'], ['The lesson has already *begun*.','begin'],
+ ['I have *known* her for ten years.','know'], ['She has never *flown* on a plane.','fly'], ['I have *slept* badly this week.','sleep'],
+ ['I have never *felt* so happy.','feel'], ['The train has just *left*.','leave'], ['She has *kept* all my letters.','keep'],
+ ['I have already *met* your sister.','meet'], ['We have *had* a busy day.','have'], ['I have *made* a cup of tea for you.','make'],
+ ['I have already *said* yes.','say'], ['She has *told* me everything.','tell'], ['I have never *heard* this song.','hear'],
+ ['Great, I have *found* my keys!','find'], ['I have just *got* your message.','get'], ['I have *sat* at my desk all day.','sit'],
+ ['He has *stood* in the queue for an hour.','stand'], ['Someone has *taken* my pen!','take'], ['She has *given* me her phone number.','give'],
+ ['I have never *seen* snow.','see'], ['I have already *eaten*.','eat'], ['He has *written* three books.','write'],
+ ['I have already *spoken* to the manager.','speak'], ['Our guests have just *come*.','come'], ['I have never *run* a marathon.','run'],
+ ['I have *been* to London twice.','be'], ['I have already *done* my homework.','do'], ['She has *gone* to the shop.','go'],
+];
+// Step 2 and 3 sentences
+PAST.push(
+ ['My parents *let* me stay up late last night.','let','Вчера вечером родители разрешили мне лечь спать поздно.'],
+ ['He *hit* the ball very hard.','hit','Он очень сильно ударил по мячу.'],
+ ['The tickets *cost* fifty pounds last year.','cost','В прошлом году билеты стоили пятьдесят фунтов.'],
+ ['She *shut* the window because it was cold.','shut','Она закрыла окно, потому что было холодно.'],
+ ['I *hurt* my leg when I was playing football.','hurt','Я ушиб ногу, когда играл в футбол.'],
+ ['The cat *caught* a mouse yesterday.','catch','Вчера кошка поймала мышь.'],
+ ['My grandmother *taught* me to cook.','teach','Бабушка научила меня готовить.'],
+ ['The two boys *fought* in the playground.','fight','Два мальчика подрались на площадке.'],
+ ['We *sang* songs around the fire.','sing','Мы пели песни у костра.'],
+ ['The phone *rang* in the middle of the night.','ring','Телефон зазвонил посреди ночи.'],
+ ['The children *grew* very fast last year.','grow','В прошлом году дети очень быстро выросли.'],
+ ['He *threw* the ball to his dog.','throw','Он бросил мяч своей собаке.'],
+ ['My little sister *drew* a picture of our house.','draw','Моя младшая сестра нарисовала наш дом.'],
+ ['I *sent* you an email this morning.','send','Сегодня утром я отправил тебе письмо.'],
+ ['We *spent* two weeks in Spain last summer.','spend','Прошлым летом мы провели две недели в Испании.'],
+ ['My grandfather *built* this house many years ago.','build','Мой дедушка построил этот дом много лет назад.'],
+ ['I *lost* my keys yesterday.','lose','Вчера я потерял ключи.'],
+ ['Sorry, I *meant* Tuesday, not Thursday.','mean','Извини, я имел в виду вторник, а не четверг.'],
+ ['I *paid* for dinner last night.','pay','Вчера вечером я заплатил за ужин.'],
+ ['We *sold* our old car last month.','sell','В прошлом месяце мы продали нашу старую машину.'],
+ ['She *held* the baby in her arms.','hold','Она держала ребёнка на руках.'],
+ ['I finally *understood* the rule.','understand','Наконец я понял правило.'],
+ ['Our team *won* the match on Saturday.','win','В субботу наша команда выиграла матч.'],
+ ['I *fed* the cat before I left.','feed','Я покормил кошку перед уходом.'],
+ ['He *broke* his arm last winter.','break','Прошлой зимой он сломал руку.'],
+ ['She *chose* the red dress.','choose','Она выбрала красное платье.'],
+ ['We *drove* to the sea last weekend.','drive','В прошлые выходные мы ездили на машине к морю.'],
+ ['I *rode* a horse for the first time last summer.','ride','Прошлым летом я впервые катался на лошади.'],
+ ['I *forgot* my umbrella at home.','forget','Я забыл зонт дома.'],
+ ['The old man *fell* on the ice.','fall','Пожилой мужчина упал на льду.'],
+ ['She *wore* a beautiful dress to the party.','wear','На вечеринку она надела красивое платье.'],
+ ['I *woke* up at six this morning.','wake','Сегодня утром я проснулся в шесть.'],
+ ['The children *hid* behind the tree.','hide','Дети спрятались за деревом.'],
+ ['He *shook* my hand and smiled.','shake','Он пожал мне руку и улыбнулся.'],
+ ['A dog *bit* my brother last week.','bite','На прошлой неделе собака укусила моего брата.'],
+ ['She *became* a doctor five years ago.','become','Она стала врачом пять лет назад.'],
+ ['I *learnt* to swim when I was five.','learn','Я научился плавать, когда мне было пять.'],
+ ['I *dreamt* about the sea last night.','dream','Прошлой ночью мне снилось море.'],
+ ['He *spelt* my name wrong.','spell','Он неправильно написал моё имя.'],
+ ['She *set* the table for dinner.','set','Она накрыла на стол к ужину.'],
+ ['He *spread* butter on his bread.','spread','Он намазал масло на хлеб.'],
+ ['I *bet* him ten pounds that our team would win.','bet','Я поспорил с ним на десять фунтов, что наша команда выиграет.'],
+ ['They *sought* help from their neighbours.','seek','Они искали помощи у соседей.'],
+ ['The Titanic *sank* in the cold ocean.','sink','«Титаник» затонул в холодном океане.'],
+ ['My sweater *shrank* in the wash.','shrink','Мой свитер сел после стирки.'],
+ ['The wind *blew* all night.','blow','Ветер дул всю ночь.'],
+ ['I *lent* my bike to a friend.','lend','Я одолжил свой велосипед другу.'],
+ ['He *bent* down to pick up the coin.','bend','Он нагнулся, чтобы поднять монету.'],
+ ['She *swept* the floor after dinner.','sweep','После ужина она подмела пол.'],
+ ['The guide *led* us through the forest.','lead','Гид провёл нас через лес.'],
+ ['I *hung* my coat on the hook.','hang','Я повесил пальто на крючок.'],
+ ['The dog *dug* a hole in the garden.','dig','Собака выкопала яму в саду.'],
+ ['She *stuck* a photo on the fridge.','stick','Она прилепила фотографию на холодильник.'],
+ ['They *shot* the film in Italy.','shoot','Этот фильм снимали в Италии.'],
+ ['He *lit* a candle.','light','Он зажёг свечу.'],
+ ['Lightning *struck* the old tree.','strike','Молния ударила в старое дерево.'],
+ ['The family *fled* from the war.','flee','Семья бежала от войны.'],
+ ['Someone *stole* my bike last night.','steal','Прошлой ночью кто-то украл мой велосипед.'],
+ ['The lake *froze* last winter.','freeze','Прошлой зимой озеро замёрзло.'],
+ ['She *forgave* him for being late.','forgive','Она простила его за опоздание.'],
+ ['He *swore* to tell the truth.','swear','Он поклялся говорить правду.'],
+ ['I *tore* my jeans on a nail.','tear','Я порвал джинсы о гвоздь.'],
+ ['The sun *rose* at five this morning.','rise','Сегодня утром солнце взошло в пять.'],
+ ['His parents *forbade* him to go out.','forbid','Родители запретили ему выходить из дома.'],
+ ['She *lay* on the sofa and read a book.','lie','Она лежала на диване и читала книгу.'],
+ ['He *laid* the book on the table.','lay','Он положил книгу на стол.'],
+ ['I *burnt* my finger on the stove.','burn','Я обжёг палец о плиту.'],
+ ['The kitchen *smelt* of fresh bread.','smell','На кухне пахло свежим хлебом.'],
+ ['I *spilt* coffee on my shirt.','spill','Я пролил кофе на рубашку.'],
+ ['She *showed* me her new flat.','show','Она показала мне свою новую квартиру.'],
+ ['We *beat* the best team in the city last week.','beat','На прошлой неделе мы обыграли лучшую команду города.'],
+ ['She *dealt* with the problem very quickly.','deal','Она очень быстро разобралась с проблемой.'],
+ ['The balloon *burst* with a loud bang.','burst','Шарик лопнул с громким хлопком.'],
+ ['The tree *cast* a long shadow on the grass.','cast','Дерево отбрасывало длинную тень на траву.'],
+ ['The trees *shed* their leaves early that autumn.','shed','В ту осень деревья рано сбросили листья.'],
+ ['We *split* the bill between the four of us.','split','Мы разделили счёт на четверых.'],
+ ['He *thrust* the letter into my hand.','thrust','Он сунул письмо мне в руку.'],
+ ['She *quit* her job last spring.','quit','Прошлой весной она уволилась с работы.'],
+ ['He *bid* a thousand pounds for the painting.','bid','Он предложил за картину тысячу фунтов.'],
+ ['The channel *broadcast* the match live.','broadcast','Канал транслировал матч в прямом эфире.'],
+ ['They *forecast* heavy rain for the weekend.','forecast','На выходные обещали сильный дождь.'],
+ ['The cat *sprang* onto the table.','spring','Кошка прыгнула на стол.'],
+ ['The fridge *stank* of old fish.','stink','Холодильник вонял старой рыбой.'],
+ ['The child *clung* to his mother.','cling','Ребёнок прижался к маме.'],
+ ['He *flung* his coat on the chair.','fling','Он швырнул пальто на стул.'],
+ ['A bee *stung* me on the arm.','sting','Пчела ужалила меня в руку.'],
+ ['The door *swung* open.','swing','Дверь распахнулась.'],
+ ['The car *spun* on the icy road.','spin','Машину закрутило на обледеневшей дороге.'],
+ ['She *wrung* out the wet towel.','wring','Она выжала мокрое полотенце.'],
+ ['My grandmother *sewed* this dress herself.','sew','Бабушка сама сшила это платье.'],
+ ['The farmer *sowed* wheat in the spring.','sow','Весной фермер посеял пшеницу.'],
+ ['Her ankle *swelled* after the fall.','swell','После падения у неё распухла лодыжка.'],
+ ['He *proved* that he was right.','prove','Он доказал, что был прав.'],
+ ['The cat *crept* towards the bird.','creep','Кошка подкралась к птице.'],
+ ['She *wept* when she heard the news.','weep','Услышав новость, она заплакала.'],
+ ['He *knelt* down and proposed to her.','kneel','Он встал на колени и сделал ей предложение.'],
+ ['The dog *leapt* over the fence.','leap','Собака перепрыгнула через забор.'],
+ ['They *bound* his hands with a rope.','bind','Ему связали руки верёвкой.'],
+ ['She *ground* the coffee beans by hand.','grind','Она смолола кофейные зёрна вручную.'],
+ ['The road *wound* through the mountains.','wind','Дорога вилась среди гор.'],
+ ['They *bred* horses on their farm.','breed','На своей ферме они разводили лошадей.'],
+ ['The sun *shone* all day.','shine','Солнце светило весь день.'],
+ ['The children *slid* down the hill on their sledges.','slide','Дети скатились с горки на санках.'],
+ ['He *spat* out the bitter medicine.','spit','Он выплюнул горькое лекарство.'],
+ ['A problem *arose* during the meeting.','arise','Во время встречи возникла проблема.'],
+ ['I *awoke* to the sound of rain.','awake','Я проснулся от шума дождя.'],
+ ['She *bore* the pain without a word.','bear','Она молча терпела боль.'],
+ ['He *forsook* his family for money.','forsake','Он бросил семью ради денег.'],
+ ['He *strode* into the room.','stride','Он широким шагом вошёл в комнату.'],
+ ['She *strove* to be the best in her class.','strive','Она стремилась быть лучшей в классе.'],
+ ['He *trod* on my foot.','tread','Он наступил мне на ногу.'],
+ ['She *wove* a beautiful carpet.','weave','Она соткала красивый ковёр.'],
+ ['She *overcame* her fear of flying.','overcome','Она преодолела страх полётов.'],
+ ['He *underwent* surgery last month.','undergo','В прошлом месяце ему сделали операцию.'],
+ ['I *withdrew* some money from the bank.','withdraw','Я снял немного денег в банке.'],
+ ['The advert *misled* many customers.','mislead','Реклама ввела в заблуждение многих покупателей.'],
+ ['Nobody *foresaw* the crisis.','foresee','Никто не предвидел кризиса.'],
+ ['She *undertook* a long journey across Africa.','undertake','Она отправилась в долгое путешествие по Африке.'],
+ ['A red car *overtook* us on the motorway.','overtake','Нас на трассе обогнала красная машина.'],
+ ['The bridge *withstood* the storm.','withstand','Мост выдержал шторм.'],
+);
+PERFECT.push(
+ ['They have *let* the cat into the house.','let'], ['A car has *hit* a tree on our street.','hit'], ['This trip has *cost* us a lot of money.','cost'],
+ ['The shop has already *shut*.','shut'], ['I have *hurt* my hand.','hurt'], ['I have *caught* a cold.','catch'],
+ ['She has *taught* English for twenty years.','teach'], ['They have never *fought* before.','fight'], ['She has *sung* in the choir since she was ten.','sing'],
+ ['Someone has *rung* the doorbell.','ring'], ['Your son has *grown* a lot!','grow'], ['I have *thrown* away the old newspapers.','throw'],
+ ['He has *drawn* a map for us.','draw'], ['She has already *sent* the invitations.','send'], ['I have *spent* all my money.','spend'],
+ ['They have *built* a new school near my house.','build'], ['Our team has *lost* three games this month.','lose'], ['This day has always *meant* a lot to me.','mean'],
+ ['I have already *paid* the bill.','pay'], ['She has *sold* all her paintings.','sell'], ['He has *held* this job for five years.','hold'],
+ ['I have never *understood* this joke.','understand'], ['She has *won* a trip to Paris!','win'], ['Dad has already *fed* the dog.','feed'],
+ ['Someone has *broken* the window.','break'], ['We have *chosen* a name for the baby.','choose'], ['I have never *driven* a big car.','drive'],
+ ['She has *ridden* her bike to school today.','ride'], ['I have *forgotten* his name.','forget'], ['The prices have *fallen* this year.','fall'],
+ ['I have never *worn* a suit.','wear'], ['The baby has just *woken* up.','wake'], ['Where have you *hidden* the presents?','hide'],
+ ['I have *shaken* the bottle well.','shake'], ['Something has *bitten* me!','bite'], ['It has *become* very cold.','become'],
+ ['I have *learnt* a lot this year.','learn'], ['She has always *dreamt* of visiting Japan.','dream'], ['You have *spelt* this word correctly.','spell'],
+ ['I have *set* my alarm for six.','set'], ['The news has *spread* very quickly.','spread'], ['He has *bet* all his money on one horse.','bet'],
+ ['Scientists have *sought* the answer for years.','seek'], ['The boat has *sunk* to the bottom.','sink'], ['Our team has *shrunk* to five people.','shrink'],
+ ['The wind has *blown* down the old tree.','blow'], ['She has *lent* me her notes.','lend'], ['Someone has *bent* my spoon!','bend'],
+ ['I have already *swept* the kitchen.','sweep'], ['She has *led* the team for three years.','lead'], ['They have *hung* a new picture in the hall.','hang'],
+ ['We have *dug* a small pond.','dig'], ['The door has *stuck* again.','stick'], ['She has *shot* a video for her blog.','shoot'],
+ ['We have *lit* the fire.','light'], ['A strange idea has *struck* me.','strike'], ['Thousands of people have *fled* the city.','flee'],
+ ['Someone has *stolen* my wallet!','steal'], ['My fingers have *frozen*!','freeze'], ['I have *forgiven* you.','forgive'],
+ ['She has *sworn* never to smoke again.','swear'], ['The cat has *torn* the curtains.','tear'], ['Prices have *risen* again.','rise'],
+ ['The school has *forbidden* phones in class.','forbid'], ['The letter has *lain* on my desk for a week.','lie'], ['The hen has *laid* an egg.','lay'],
+ ['He has *shown* us the way.','show'], ['Nobody has ever *beaten* him at chess.','beat'], ['I have already *dealt* with it.','deal'],
+ ['The river has *burst* its banks.','burst'], ['The director has already *cast* the main role.','cast'], ['The snake has *shed* its skin.','shed'],
+ ['The group has *split* into two teams.','split'], ['Fame has *thrust* her into the spotlight.','thrust'], ['He has finally *quit* smoking.','quit'],
+ ['Three companies have *bid* for the contract.','bid'], ['The channel has *broadcast* the news all day.','broadcast'], ['Experts have *forecast* a cold winter.','forecast'],
+ ['New cafés have *sprung* up all over the city.','spring'], ['The room has *stunk* of smoke for days.','stink'], ['She has always *clung* to her dreams.','cling'],
+ ['Someone has *flung* a stone through the window.','fling'], ['A wasp has *stung* the dog.','sting'], ['Public opinion has *swung* against the plan.','swing'],
+ ['The spider has *spun* a web in the corner.','spin'], ['I have *wrung* out all the clothes.','wring'], ['I have *sewn* a button on your shirt.','sew'],
+ ['We have *sown* the seeds of change.','sow'], ['My knee has *swollen* up.','swell'], ['The new method has *proven* very effective.','prove'],
+ ['Doubts have *crept* into my mind.','creep'], ['He has *wept* for hours.','weep'], ['She has *knelt* by the bed all night.','kneel'],
+ ['Prices have *leapt* by ten percent.','leap'], ['The contract has *bound* us for five years.','bind'], ['The traffic has *ground* to a halt.','grind'],
+ ['I have already *wound* the old clock.','wind'], ['Scientists have *bred* a new kind of rose.','breed'], ['The stars have *shone* for billions of years.','shine'],
+ ['Prices have *slid* again.','slide'], ['The baby has *spat* out his food again.','spit'], ['New questions have *arisen*.','arise'],
+ ['The town has *awoken* from its winter sleep.','awake'], ['He has *borne* this burden for years.','bear'], ['Her friends have *forsaken* her.','forsake'],
+ ['She has *stridden* ahead of her rivals.','stride'], ['We have always *striven* for quality.','strive'], ['Few people have *trodden* this path.','tread'],
+ ['The spider has *woven* its web.','weave'], ['We have *overcome* many difficulties.','overcome'], ['The city has *undergone* great changes.','undergo'],
+ ['The company has *withdrawn* the product from sale.','withdraw'], ['The map has *misled* us.','mislead'], ['We have *foreseen* all the risks.','foresee'],
+ ['The council has *undertaken* to repair the road.','undertake'], ['China has *overtaken* many countries in trade.','overtake'], ['These walls have *withstood* centuries of war.','withstand'],
+ ['Oh no, I have *burnt* the toast!','burn'], ['I have never *smelt* anything like this.','smell'], ['Someone has *spilt* milk on the floor.','spill'],
+);
+// Forms that sound exactly like another verb's form: not asked by ear (track 2)
+const SOUNDALIKE = new Set(['sewed', 'sowed', 'sewn', 'sown']);
+// Words the voice reads wrongly without help: past «read» is [red]
+const SAYFIX = { read: '[[ɹˈɛd]]', swum: '[[swˈʌm]]' };
+
+const AUDIO = null;
+// «Серпантин неправильных глаголов»: same engine and look as «Скалодром», six tracks over irregular verbs.
+const KEY = 'serpentine-v1';
+const me = Object.assign({ name: '', step: 1, days: [], st: {}, off: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} };
+const app = document.querySelector('#app'), $ = s => app.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffled = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const uniq = a => [...new Set(a)];
+const plural = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x >= 2 && x <= 4 && (y < 12 || y > 14) ? b : c; };
+const slug = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const dayKey = (shift = 0) => { const d = new Date(); d.setDate(d.getDate() + shift); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const s1 = x => x.toFixed(1).replace('.', ',');
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const spk = k => `<button class="spk" type="button" data-say="${esc(k)}" aria-label="Послушать">${SPEAKER}</button>`;
+// Mark what changed against the first form: buy → b<mark>ought</mark>, drink → dr<mark>a</mark>nk
+function hl(base, f) {
+  if (f === base) return esc(f);
+  let p = 0; while (p < f.length && p < base.length && f[p] === base[p]) p++;
+  let q = 0; while (q < f.length - p && q < base.length - p && f[f.length - 1 - q] === base[base.length - 1 - q]) q++;
+  return esc(f.slice(0, p)) + '<mark>' + esc(f.slice(p, f.length - q)) + '</mark>' + esc(f.slice(f.length - q));
+}
+const flap = t => `<span class="fl">${esc(t)}</span>`;
+
+/* ── Verbs and the sentences built on them ── */
+const V = VERBS.map(([b, f2, f3, ru, turn, step, wrong]) => ({ b, f2, f3, ru, turn, step, wrong }));
+const vb = b => V.find(v => v.b === b);
+const forms = v => `${v.b} – ${v.f2} – ${v.f3}`;
+const fone = f => f.split(' / ')[0];                         // «was / were», «learnt / learned» → the first one
+const f2one = v => fone(v.f2);
+const SENT = [...PAST.map(([s, b, ru]) => ({ s, b, ru, n: 2 })), ...PERFECT.map(([s, b]) => ({ s, b, n: 3 }))];
+const formOf = (v, n) => n === 2 ? v.f2 : v.f3;
+
+/* ── Sound: recorded clips inside the page. Keys: t-<verb> three forms, f-<form>, s-<sentence> ── */
+const AKEY = { triple: v => 't-' + v.b, form: f => 'f-' + slug(f), sent: s => 's-' + slug(s.replace(/\*/g, '')) };
+let player = null;
+function play(key, done) {
+  if (player) { player.onended = null; player.pause(); }
+  // The single file carries the clips inside; the site build loads audio/<key>.mp3 only when needed
+  const src = AUDIO ? AUDIO[key] && 'data:audio/mpeg;base64,' + AUDIO[key] : 'audio/' + key + '.mp3'; let called = false;
+  const end = () => { if (!called) { called = true; if (done) done(); } };
+  if (!src) return end();
+  player = new Audio(src); player.onended = end; player.play().catch(end);
+}
+app.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) play(b.dataset.say); });
+
+/* ── Progress: per track and verb; a verb is learnt after 3 different days with fast, faultless answers ── */
+const GOAL = 3;
+function mark(key, ok, fast) {
+  const s = me.st[key] = me.st[key] || { days: [], bad: 0, badDay: '' }, t = dayKey();
+  if (!ok) { s.bad = Math.min(s.bad + 1, 4); s.badDay = t; s.days = s.days.filter(d => d !== t); }
+  else { if (s.bad) s.bad--; if (fast && s.badDay !== t && !s.days.includes(t)) s.days.push(t); }
+  save();
+}
+const level = key => Math.min(GOAL, ((me.st[key] || {}).days || []).length);
+function streak() { let n = 0, s = me.days.includes(dayKey()) ? 0 : -1; while (me.days.includes(dayKey(s - n))) n++; return n; }
+const weight = key => { const s = me.st[key]; return (s ? s.bad * 2 : 0) + (GOAL - level(key)) + Math.random() * 2.5; };
+
+/* ── Steps (levels) and the verbs that are switched on ── */
+const STEP_SUB = ['', 'самые частые', 'средняя частота', 'реже, но нужны', 'редкие глаголы для экзаменов и олимпиад'];   // steps follow corpus frequency (LOB), not textbook levels
+const stepVerbs = () => V.filter(v => v.step === me.step);
+const onVerbs = () => stepVerbs().filter(v => !me.off[v.b]);
+const isOn = b => onVerbs().some(v => v.b === b);
+// Options «which verb is it?»: the right one, verbs from the same turn, a look-alike, then any
+function verbOptions(v) {
+  const mates = shuffled(V.filter(x => x.turn === v.turn && x.b !== v.b).map(x => x.b));
+  const pool = uniq([...mates.slice(0, 2), LOOKALIKE[v.b], ...shuffled(V.map(x => x.b))].filter(x => x && x !== v.b));
+  return pool.slice(0, 3);
+}
+// Real forms only as traps: the other form of the same verb, then the same form of verbs from the same turn, then look-alikes
+function pickTraps(v, n) {
+  const right = formOf(v, n), other = formOf(v, n === 2 ? 3 : 2);
+  const mates = shuffled(V.filter(u => u.turn === v.turn && u.b !== v.b)), look = V.filter(u => u.b === LOOKALIKE[v.b]), rest = shuffled(V.filter(u => u.b !== v.b));
+  return uniq([other, ...[...mates, ...look, ...rest].flatMap(u => [formOf(u, n), formOf(u, n === 2 ? 3 : 2)])]).filter(f => f !== right).slice(0, 2);
+}
+const whose = f => { for (const u of V) for (const k of [2, 3]) if (formOf(u, k) === f) return { v: u, n: k }; return null; };
+const meaning = b => (vb(b) || {}).ru || ({ raise: 'поднимать', walk: 'гулять, ходить', want: 'хотеть', thank: 'благодарить', live: 'жить', fall: 'падать', fine: 'штрафовать', set: 'ставить', become: 'становиться', ride: 'ездить верхом', now: 'сейчас (не глагол)', flow: 'течь', ring: 'звонить' })[b] || '';
+
+/* ── Six tracks; limit = seconds that count as «fast» ── */
+const MODES = {
+ vsay:   { t: 'Вижу → говорю', d: 'Назовите вслух вторую и третью формы, потом сверьтесь.', limit: 5,
+           list: () => onVerbs().map(v => ({ v })) },
+ vhear:  { t: 'Слышу → узнаю', d: 'Послушайте форму. От какого она глагола?', limit: 4,
+           list: () => onVerbs().flatMap(v => uniq([f2one(v), fone(v.f3)]).filter(f => (f !== v.b || v.b === 'read') && !V.some(u => u.b === f && u !== v) && !SOUNDALIKE.has(f)).map(f => ({ v, f }))) },
+ vpick:  { t: 'Не перепутай', d: 'Какой формы не хватает в табличке?', limit: 6,
+           list: () => onVerbs().flatMap(v => [{ v, n: 2 }, { v, n: 3 }]) },
+ vctx:   { t: 'Какая форма нужна', d: 'Вставьте глагол в нужной форме.', limit: 7,
+           list: () => SENT.filter(s => isOn(s.b)).map(s => ({ v: vb(s.b), s })) },
+ vread:  { t: 'В предложении', d: 'От какого глагола выделенное слово?', limit: 7,
+           list: () => SENT.filter(s => isOn(s.b)).map(s => ({ v: vb(s.b), s })) },
+ vbuild: { t: 'Собери фразу', d: 'Соберите фразу по-английски. Одна карточка лишняя.', limit: 15,
+           list: () => SENT.filter(s => s.ru && isOn(s.b)).map(s => ({ v: vb(s.b), s })) },
+};
+// The card before a track: what to do, with an example. Shown once per track in a round.
+const INTRO = {
+ vsay: 'Вы увидите глагол в первой форме. Скажите вслух вторую и третью формы, потом нажмите «Проверить» и сверьтесь с записью.<br>Например: <b>go</b> → went, gone.',
+ vhear: 'Прозвучит одна форма глагола, вторая или третья. Выберите, от какого она глагола. Послушать ещё раз можно кнопкой с динамиком.<br>Например: услышали <b>bought</b>, значит, это buy.',
+ vpick: 'В табличке не хватает одной формы, на её месте знак вопроса. Выберите её из вариантов.<br>Например: <b>write → ? → · · ·</b> Нужна вторая форма: wrote.',
+ vctx: 'В предложении пропущен глагол, в скобках его первая форма. Выберите нужную форму.<br>Подсказка: <b>yesterday, ago, last…</b> значит вторая форма, <b>have / has</b> перед глаголом значит третья.',
+ vread: 'В предложении выделена форма глагола. Выберите, от какого она глагола и что значит.<br>Например: <b>She left early.</b> Это leave, «уходить».',
+ vbuild: 'Вверху фраза по-русски. Соберите её по-английски, нажимая на карточки по порядку. Одна карточка лишняя. Если ошиблись, нажмите на карточку в строке, и она вернётся.',
+};
+const READ_MS = 1000;   // the question stays on screen this long before the clock starts
+Object.entries(MODES).forEach(([k, m]) => { m.key = x => k + ':' + x.v.b; });
+function tasks(mode, n) {
+  const m = MODES[mode], list = m.list();
+  const out = list.map(x => [weight(m.key(x)), x]).sort((a, b) => b[0] - a[0]).slice(0, n).map(x => x[1]);
+  while (out.length < n) out.push(...shuffled(list).slice(0, n - out.length));
+  return shuffled(out).map(x => ({ mode, x, key: m.key(x), b: x.v.b }));
+}
+function progress(k) { const vs = onVerbs(), sum = vs.reduce((a, v) => a + level(k + ':' + v.b), 0);
+  return { pct: vs.length ? Math.floor(sum / (GOAL * vs.length) * 100) : 0, done: vs.length && sum === GOAL * vs.length }; }
+
+/* ── A round ── */
+let R = null, timer = 0, tick = 0, pause = 0, onKey = null;
+function stop() { clearTimeout(timer); clearTimeout(pause); clearInterval(tick); onKey = null; if (player) { player.onended = null; player.pause(); } }
+document.addEventListener('keydown', e => { if (onKey && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) onKey(e); });
+function start(list, daily) { R = { seen: {}, q: list, i: 0, total: list.length, first: 0, fast: 0, times: [], missed: new Set(), daily, track: Object.keys(MODES).indexOf(list[0].mode) + 1 }; scrollTo(0, 0); step(); }
+// Sentences as flaps, the marked word in gold; gap = show «___» instead of it
+function words(s, gap) {
+  const out = [];
+  s.split(/(\*.+?\*)/).forEach(p => { if (p[0] === '*') return out.push([gap ? '___' : p.slice(1, -1), 1]);
+    p.trim().split(/ +/).filter(Boolean).forEach(w => { if (/^[.,?!]+$/.test(w)) out[out.length - 1][0] += w; else out.push([w, 0]); }); });
+  return `<div class="words">${out.map(([w, h], i) => `<span class="fl${h ? ' hot' : ''}" style="animation-delay:${i * 35}ms">${esc(w)}</span>`).join(' ')}</div>`;
+}
+function step() {
+  stop();
+  if (R.i >= R.q.length) return result();
+  const T = R.q[R.i], m = MODES[T.mode], x = T.x, v = x.v, n = Object.keys(MODES).indexOf(T.mode) + 1;
+  if (!R.seen[T.mode]) return intro(T, n);
+  app.innerHTML = `<div class="bar"><button class="x" aria-label="Выйти">×</button><div class="prog"><i style="width:${R.i / R.q.length * 100}%"></i></div><span class="pos">${R.i + 1} / ${R.q.length}</span></div>
+   <section class="task"><div class="stepname">Трасса ${n}. ${m.t}</div><p class="hint">${m.d}</p><div id="q"></div><div class="timer" id="tm"></div><div id="a"></div><div id="fb" aria-live="polite"></div></section>`;
+  $('.x').onclick = backToTracks;
+  let t0 = 0, done = false;
+  const go = () => { if (done || !$('#tm')) return; $('#tm').innerHTML = '<div class="left"><span>Прочитайте задание…</span></div>'; pause = setTimeout(goNow, READ_MS); };
+  const goNow = () => { if (done || R.q[R.i] !== T || !$('#tm')) return; t0 = performance.now(); const lim = m.limit;
+    $('#tm').innerHTML = `<div class="left"><span>Осталось секунд</span><b>${s1(lim)}</b></div><div class="rail"><i style="animation-duration:${lim}s"></i></div>`;
+    tick = setInterval(() => { const el = $('.left'); if (!el) return clearInterval(tick); const left = lim - (performance.now() - t0) / 1000;
+      if (left > 0) el.querySelector('b').textContent = s1(left); else { el.textContent = 'Время вышло, но ответить ещё можно'; clearInterval(tick); } }, 100); };
+  const shown = () => setTimeout(go, ($$('.words .fl').length || 0) * 35 + 200);
+  const secs = () => t0 ? (performance.now() - t0) / 1000 : 0;
+  const freeze = () => { done = true; clearInterval(tick); $('#tm').classList.add('still'); };
+  const line = (a, b, say, good) => `<div class="cl${good ? ' good' : ''}"><b>${esc(a)}</b><span>${esc(b)}</span>${say ? spk(say) : ''}</div>`;
+  const verbLine = (w, good) => vb(w) ? line(forms(vb(w)), vb(w).ru, AKEY.triple(vb(w)), good) : line(w, meaning(w), '', good);
+
+  function finish(ok, sec, contrast, wait, cutSound) {
+    const fast = ok && sec <= m.limit;
+    if (!T.again) { if (ok) { R.first++; R.times.push(sec); } if (fast) R.fast++; }
+    if (!ok) { R.missed.add(T.b); R.q.splice(Math.min(R.i + 4, R.q.length), 0, { ...T, again: true }); }
+    mark(T.key, ok, fast && !T.again);
+    const next = () => { R.i++; step(); };
+    if (ok) { $('#fb').innerHTML = `<p class="okmsg">${fast ? `Быстро и верно: ${s1(sec)} с` : `Верно: ${s1(sec)} с. В следующий раз быстрее`}</p><div class="contrast">${line(forms(v), v.ru, '', true)}</div>`;
+      // Let the recording finish (it used to be cut off after 1.5 s); track 1 cuts it on purpose, for pace
+      const least = wait || (fast ? 1500 : 2000), t0 = Date.now(), p = player;
+      if (!cutSound && p && !p.paused && !p.ended) {
+        p.onended = () => { clearTimeout(timer); timer = setTimeout(next, Math.max(300, least - (Date.now() - t0))); };
+        timer = setTimeout(next, 8000);                          // safety: never hang if «ended» does not come
+      } else timer = setTimeout(next, least); }
+    else {
+      $('#fb').innerHTML = `<div class="contrast">${contrast}</div><p class="note">Повторите вслух все три формы. Этот глагол скоро вернётся.</p><button class="btn primary big" id="next">Дальше</button>`;
+      $('#next').onclick = next; $('#next').focus({ preventScroll: true }); $('#next').scrollIntoView({ block: 'nearest' }); onKey = null;
+    }
+  }
+  function choice(right, wrong, after) {
+    const opts = shuffled([right, ...wrong]);
+    $('#a').innerHTML = `<div class="opts${opts.length === 3 ? ' three' : ''}">${opts.map(o => `<button class="opt">${esc(o)}</button>`).join('')}</div>`;
+    const bs = [...app.querySelectorAll('.opt')];
+    const take = i => { onKey = null; freeze(); const sec = secs(); bs.forEach((b, j) => { b.disabled = true; if (opts[j] === right) b.classList.add('right'); });
+      if (opts[i] !== right) bs[i].classList.add('wrong'); after(opts[i] === right, opts[i], sec); };
+    bs.forEach((b, i) => b.onclick = () => take(i));
+    onKey = e => { const i = +e.key - 1; if (bs[i]) take(i); };
+  }
+  const ask = (n2) => n2 === 2 ? 'вторая форма' : 'третья форма';
+
+  if (T.mode === 'vsay') {
+    $('#q').innerHTML = `<div class="verb">${flap(v.b)}</div><p class="ru">${esc(v.ru)}</p>`;
+    $('#a').innerHTML = '<button class="btn primary big" id="chk">Проверить</button>';
+    const check = () => { onKey = null; const sec = secs(); freeze(); play(AKEY.triple(v));
+      $('#a').innerHTML = `<div class="model"><span>${esc(forms(v))}<small class="mtr">[${esc(RUS[v.b] || '')}]</small></span>${spk(AKEY.triple(v))}</div><p class="hint">Вслух получилось так же?</p><div class="marks"><button class="btn ok big" id="y">Да</button><button class="btn bad big" id="n">Нет</button></div>`;
+      const end = ok => { $('#a').innerHTML = ''; finish(ok, sec, verbLine(v.b, true), 500, true); };   // «Да» does not wait for the recording: the next verb comes at once
+      $('#y').onclick = () => end(true); $('#n').onclick = () => end(false); };
+    $('#chk').onclick = check; onKey = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); check(); } };
+    go();
+  }
+  if (T.mode === 'vhear') {
+    const key = x.f === 'read' ? 'f-read-past' : AKEY.form(x.f);
+    $('#q').innerHTML = `<div class="listen"><button class="spk huge" id="rep" aria-label="Послушать ещё раз">${SPEAKER}</button></div>`;
+    choice(v.b, verbOptions(v), (ok, got, sec) => finish(ok, sec, `<p>Прозвучало <b>${esc(x.f)}</b>:</p>` + verbLine(v.b, true) + (ok ? '' : verbLine(got))));
+    $('#rep').onclick = () => { if (!done) play(key); };
+    play(key, () => goNow());
+  }
+  if (T.mode === 'vpick') {
+    // The table row from step 1 with one form missing; the other one stays hidden (for buy – bought – bought it would give the answer away)
+    const right = formOf(v, x.n), slot = f => f === right ? '<span class="gap">?</span>' : '<span class="hid">· · ·</span>';
+    const wrong = pickTraps(v, x.n);
+    $('#q').innerHTML = `<div class="ptab"><span>1 форма</span><span>2 форма</span><span>3 форма</span><b>${esc(v.b)}</b>${x.n === 2 ? slot(right) + slot('') : slot('') + slot(right)}</div><p class="ru">${esc(v.ru)}</p>`;
+    choice(right, wrong, (ok, got, sec) => { play(AKEY.triple(v)); const w = whose(got);
+      finish(ok, sec, verbLine(v.b, true) + (ok || !w ? '' : `<p><b>${esc(got)}</b> — это ${w.n === 2 ? 'вторая' : 'третья'} форма глагола ${esc(w.v.b)}${w.v.b === v.b ? '' : ` (${esc(w.v.ru)})`}.</p>` + (w.v.b === v.b ? '' : verbLine(w.v.b)))); });
+    go();
+  }
+  if (T.mode === 'vctx') {
+    const s = x.s, right = s.n === 2 ? f2one(v) : fone(v.f3), other = s.n === 2 ? fone(v.f3) : f2one(v);
+    const wrong = uniq([other !== right ? other : v.b, v.b, v.wrong, v.b + 's']).filter(w => w !== right).slice(0, 2);   // put: putted, puts
+    $('#q').innerHTML = words(s.s, true) + `<p class="ru">(${esc(v.b)})</p>`;
+    choice(right, wrong, (ok, got, sec) => { play(AKEY.sent(s.s));
+      finish(ok, sec, line(s.s.replace(/\*/g, ''), '', AKEY.sent(s.s), true) + `<p>${s.n === 2 ? 'Действие в прошлом, а перед глаголом нет <b>have / has</b>: нужна вторая форма.' : 'После <b>have / has</b> всегда третья форма.'}</p>` + (v.turn === 'two' ? '<p>У этого глагола верны обе формы: ' + esc(s.n === 2 ? v.f2 : v.f3) + '.</p>' : '') + verbLine(v.b, true), 2600); });
+    shown();
+  }
+  if (T.mode === 'vread') {
+    const s = x.s;
+    $('#q').innerHTML = words(s.s);
+    const opt = b => `${b} — ${meaning(b)}`;
+    choice(opt(v.b), verbOptions(v).map(opt), (ok, got, sec) => { play(AKEY.sent(s.s)); finish(ok, sec, verbLine(v.b, true) + (ok ? '' : verbLine(got.split(' — ')[0]))); });
+    shown();
+  }
+  if (T.mode === 'vbuild') {
+    const s = x.s, ws = s.s.replace(/\*/g, '').replace(/[.!?]$/, '').split(' '), extra = Math.random() < .5 ? v.b : v.wrong;
+    const bank = shuffled([...ws, extra]), got = [];
+    $('#q').innerHTML = `<div class="sent ruq">${esc(s.ru)}</div>`;
+    $('#a').innerHTML = `<div class="built" id="built"></div><div class="tiles">${bank.map((w, i) => `<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div>`;
+    const draw = () => { $('#built').innerHTML = got.map(i => `<button class="tile" data-back="${i}">${esc(bank[i])}</button>`).join(' ') + (got.length ? '' : '<span class="empty">Нажимайте на карточки по порядку</span>');
+      app.querySelectorAll('.tiles .tile').forEach(b => b.classList.toggle('used', got.includes(+b.dataset.i))); };
+    $('#a').onclick = e => { const t = e.target.closest('.tile'); if (!t || done) return;
+      if (t.dataset.back != null) got.splice(got.indexOf(+t.dataset.back), 1); else if (!got.includes(+t.dataset.i)) got.push(+t.dataset.i);
+      draw();
+      if (got.length === ws.length) { const sec = secs(), ok = got.map(i => bank[i]).join(' ') === ws.join(' ');
+        freeze(); onKey = null; $('#built').classList.add(ok ? 'right' : 'wrong'); app.querySelectorAll('#a .tile').forEach(b => { b.disabled = true; });
+        play(AKEY.sent(s.s)); finish(ok, sec, line(s.s.replace(/\*/g, ''), '', AKEY.sent(s.s), true) + verbLine(v.b, true), 3000); } };
+    onKey = e => { if (e.key === 'Backspace' && got.length) { got.pop(); draw(); } };
+    draw(); go();
+  }
+}
+const $$ = s => app.querySelectorAll(s);
+
+/* ── Home: daily training, six tracks, steps and turns ── */
+const RANGE = `<svg class="range" viewBox="0 0 720 132" aria-hidden="true">
+ <path d="M0 132V96L52 70 92 88 150 46 205 84 248 66 300 104 352 80 400 110V132Z" fill="var(--rock-2)"/>
+ <path d="M250 132 318 92 352 104 420 62 470 92 520 78 600 110 660 74 720 102V132Z" fill="var(--rock-3)"/>
+ <clipPath id="pk"><path d="M356 132 430 84 462 70 516 22 544 8 566 20 592 30 640 78 668 92 720 126V132Z"/></clipPath>
+ <path d="M356 132 430 84 462 70 516 22 544 8 566 20 592 30 640 78 668 92 720 126V132Z" fill="var(--rock)"/>
+ <path clip-path="url(#pk)" d="M440 0H680V60L626 64 608 50 594 66 574 46 556 70 538 50 520 68 504 54 486 62 440 60Z" fill="var(--snow)"/></svg>`;
+const MIN = 3;
+function home(tip) {
+  stop();
+  const n = streak(), today = me.days.includes(dayKey()), msg = typeof tip === 'string' ? tip : '';
+  const rows = Object.keys(MODES).map((k, i) => { const m = MODES[k], p = progress(k);
+    return `<button class="train" data-mode="${k}">${flap(i + 1)}<span><b>${m.t.replace('→', '–')}</b><small>${m.d}</small></span><span class="st${p.done ? ' done' : ''}">${p.done ? '⚑ пройдена' : p.pct + '%'}<span class="meter"><i style="width:${p.pct}%"></i></span></span></button>`; }).join('');
+  // One table row per verb: three forms with the changed letters marked, meaning, sound, progress, on/off
+  const row = v => { const tr = Object.keys(MODES), sum = tr.reduce((a, k) => a + level(k + ':' + v.b), 0), pct = sum / (GOAL * tr.length) * 100, weak = tr.some(k => (me.st[k + ':' + v.b] || {}).bad), off = !!me.off[v.b];
+    const cell = f => { const n = Math.max(...f.split(' / ').map(x => x.length)); return `<span class="f${n > 9 ? ' xl' : n > 7 ? ' lng' : ''}">${f.split(' / ').map(x => hl(v.b, x)).join(' / ')}</span>`; };
+    return `<div class="vrow${pct >= 100 ? ' done' : weak ? ' weak' : ''}${off ? ' off' : ''}">${cell(v.b)}${cell(v.f2)}${cell(v.f3)}${spk(AKEY.triple(v))}
+      <span class="vtr">[${esc(RUS[v.b] || '')}]</span><span class="vru">${esc(v.ru)}</span><span class="mini" title="пройдено ${Math.floor(pct)}%"><i style="width:${pct}%"></i></span><button class="tog" data-w="${v.b}" aria-pressed="${!off}" aria-label="${off ? 'Вернуть в тренировку' : 'Убрать из тренировки'}: ${v.b}">${off ? '+' : '✓'}</button></div>`; };
+  let shownTurns = 0;
+  const turns = TURNS.map(([id, name, base]) => { const rule = TURN_RULE[id + ':' + me.step] || base; const vs = stepVerbs().filter(v => v.turn === id); return vs.length ? `<div class="turn"><h3>Поворот ${++shownTurns}. ${esc(name)}</h3><p class="rule">${esc(rule)}</p>
+      <div class="vtab"><div class="vhead"><span>1 форма</span><span>2 форма</span><span>3 форма</span></div>${vs.map(row).join('')}</div></div>` : ''; }).join('');
+  app.innerHTML = `<header class="peak"><h1>Серпантин неправильных глаголов</h1><p class="lead">Часть маршрута <a class="home" href="https://englishmanjaro.github.io/" target="_blank" rel="noopener">Englishmanjaro</a>. Неправильные глаголы — самый извилистый участок пути. Здесь они запоминаются до автоматизма.</p>${RANGE}</header>
+   <section class="board study"><h2>Шаг 1. Посмотрите и проговорите</h2>
+    <div class="lvls" role="group" aria-label="Ступень">${[1, 2, 3, 4].map(l => `<button class="lvl" data-l="${l}" aria-pressed="${me.step === l}"${V.some(v => v.step === l) ? '' : ' disabled'}><b>Ступень ${l}</b>${STEP_SUB[l]} · ${V.filter(v => v.step === l).length} ${plural(V.filter(v => v.step === l).length, 'глагол', 'глагола', 'глаголов')}</button>`).join('')}</div>
+    <p class="tipline">Прочитайте каждую строку вслух, все три формы подряд, и нажмите на динамик, чтобы сверить произношение. В квадратных скобках подсказка, как глагол звучит, если нет возможности послушать. Звёздочка * значит, что такого звука нет в русском языке, и он произносится особым образом.</p>
+    ${turns}
+    <p class="tipline" aria-live="polite">${msg || 'Кнопка ✓ в строке убирает глагол из тренировки, + возвращает его.'}${Object.keys(me.off).length ? ' <button id="all">Вернуть все</button>' : ''}</p>
+    <p class="key">Полоска в строке показывает, сколько глагол пройден по всем шести трассам. <b class="g">Зелёная строка</b>: глагол освоен. <b class="r">Красная черта слева</b>: пока путается и попадается чаще.</p></section>
+   <section class="board" id="train"><h2>Шаг 2. Тренируйтесь</h2><div class="today"><div><h2>${today ? 'На сегодня готово' : 'Тренировка на каждый день'}</h2><p>Все шесть трасс понемногу, 18 заданий, около четырёх минут.${n ? `<br><b>${n} ${plural(n, 'день', 'дня', 'дней')} подряд</b>` : ''}${me.best ? `<br>Рекорд: ${s1(me.best)} с на ответ` : ''}</p></div><button class="btn primary big" id="daily">${today ? 'Ещё раз' : 'Начать'}</button></div>
+    <h2 class="or">Или потренируйте одну трассу</h2>
+    <div class="boardhead"><span>Трасса</span><span>Что делать</span><span>Пройдено</span></div>${rows}
+    <p class="key">Трасса растёт, когда вы отвечаете быстро и без ошибок. Каждый глагол нужно пройти в три разных дня, подряд не обязательно.</p></section>
+   <p class="keep">Ваш прогресс хранится только в этом браузере. <button class="reset" id="reset" type="button">Начать заново</button></p>`;
+  const again = t => { save(); const y = scrollY; home(t); scrollTo(0, y); };
+  $('#daily').onclick = () => start(Object.keys(MODES).flatMap(m => tasks(m, 3)), true);
+  app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => start(tasks(b.dataset.mode, 8), false));
+  app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { me.step = +b.dataset.l; again(); });
+  if ($('#all')) $('#all').onclick = () => { me.off = {}; again(); };
+  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const k = b.dataset.w; let t;
+    if (me.off[k]) delete me.off[k]; else if (onVerbs().length <= MIN) t = `Оставьте хотя бы ${MIN} глагола.`; else me.off[k] = 1;
+    again(t); const same = [...app.querySelectorAll('[data-w]')].find(q => q.dataset.w === k); if (same) same.focus({ preventScroll: true }); });
+  let arm = 0; $('#reset').onclick = () => { const b = $('#reset'), idle = () => { arm = 0; b.classList.remove('confirm'); b.textContent = 'Начать заново'; };
+    if (!arm) { arm = setTimeout(idle, 4000); b.classList.add('confirm'); b.textContent = 'Нажмите ещё раз: всё пройденное сотрётся'; return; }
+    clearTimeout(arm); Object.assign(me, { name: '', step: 1, days: [], st: {}, off: {} }); delete me.best; save(); home(); scrollTo(0, 0); };
+}
+
+// Leaving a track or its result goes back to the tracks, not to the verb tables at the top
+function intro(T, n) {
+  const m = MODES[T.mode];
+  app.innerHTML = `<div class="bar"><button class="x" aria-label="Выйти">×</button><div class="prog"><i style="width:${R.i / R.q.length * 100}%"></i></div><span class="pos">${R.i + 1} / ${R.q.length}</span></div>
+   <section class="task intro"><div class="stepname">Трасса ${n}. ${m.t}</div><p class="itext">${INTRO[T.mode]}</p><p class="hint">На каждый ответ ${m.limit} ${plural(m.limit, 'секунда', 'секунды', 'секунд')}. Таймер начнёт отсчёт, когда вы прочитаете задание.</p>
+   <button class="btn primary big" id="ready">Понятно, поехали</button></section>`;
+  $('.x').onclick = backToTracks;
+  const go = () => { R.seen[T.mode] = 1; step(); };
+  $('#ready').onclick = go; $('#ready').focus({ preventScroll: true });
+  onKey = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+}
+function backToTracks() { home(); const t = document.getElementById('train'); if (t) t.scrollIntoView({ block: 'start' }); }
+
+function result() {
+  if (R.daily && !me.days.includes(dayKey())) me.days.push(dayKey());
+  const avg = R.times.length ? R.times.reduce((a, b) => a + b, 0) / R.times.length : 0, n = streak();
+  const old = me.best, need = Math.ceil(R.total * .8), rec = R.daily && R.first >= need && (!old || avg < old);
+  if (rec) me.best = avg; save();
+  const weak = [...R.missed].map(b => vb(b));
+  app.innerHTML = `<section class="sheet"><p class="from">Серпантин неправильных глаголов, Englishmanjaro</p><h1>${R.daily ? 'Тренировка закончена' : `Трасса ${R.track}: подход закончен`}</h1><div class="fields">
+    <label><span>Имя</span><input id="name" maxlength="40" autocomplete="given-name" placeholder="Ваше имя"></label><div><span>Дата</span><b>${new Date().toLocaleDateString('ru-RU')}</b></div>
+    <div><span>Верно с первого раза</span><b>${R.first} из ${R.total}</b></div><div><span>Успели вовремя</span><b>${R.fast} из ${R.total}</b></div>
+    <div><span>В среднем на ответ</span><b>${avg ? s1(avg) + ' с' : '–'}</b></div><div><span>Дней подряд</span><b>${n}</b></div></div>
+    ${!R.daily ? `<p class="rec">Трасса ${R.track}: пройдено ${progress(Object.keys(MODES)[R.track - 1]).pct}%. Каждый глагол нужно пройти в три разных дня, тогда трасса будет пройдена полностью.</p>` : ''}
+    ${rec ? `<p class="rec">${old ? `Новый рекорд серпантина! Раньше было ${s1(old)} с` : 'Это ваш первый рекорд. Завтра попробуйте быстрее'}</p>` : R.daily && R.first < need ? `<p class="rec">Для рекорда нужно хотя бы ${need} верных ответов из ${R.total}</p>` : ''}
+    <div class="weaklist">${weak.length ? `Повторить:<ul>${weak.map(v => `<li><b>${esc(forms(v))}</b> – ${esc(v.ru)}</li>`).join('')}</ul>` : 'Ни одной ошибки.'}</div></section>
+   <p>Сделайте скриншот и отправьте преподавателю.</p><button class="btn primary big" id="home">На главную</button>`;
+  $('#name').value = me.name; $('#name').oninput = e => { me.name = e.target.value.trim(); save(); };
+  $('#home').onclick = backToTracks; scrollTo(0, 0);
+}
+home();
+
+</script>
+</body>
+</html>

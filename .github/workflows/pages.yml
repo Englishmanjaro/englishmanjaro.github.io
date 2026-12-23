@@ -38,6 +38,10 @@ jobs:
         run: |
           mkdir -p _site/numbers
           cp -r static/numbers/. _site/numbers/
+      - name: Add the irregular verbs trainer «Серпантин» (built in grammar-map/serpentine)
+        run: |
+          mkdir -p _site/verbs
+          cp -r static/verbs/. _site/verbs/
       - name: Check that no teacher build slipped in
         run: |
           grep -q "const TEACHER = false;" _site/index.html
