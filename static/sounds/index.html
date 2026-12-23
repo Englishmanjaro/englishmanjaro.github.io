@@ -258,6 +258,12 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,44px)
 .let .nm{font-size:12.5px;color:var(--muted)}
 .let.v{background:var(--bg);border-color:var(--accent)}
 .legend{font-size:12.5px;color:var(--muted);margin-top:14px}
+.rbctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 16px}.rbn{font-size:14px;color:var(--muted);flex:1 1 100%}
+.rbprog{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin:6px 0 10px}
+.rbcard{border:1.5px dashed var(--rebel);background:var(--rebel-soft);border-radius:14px;padding:26px 16px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.rbw{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,8vw,56px);color:var(--rebel);overflow-wrap:anywhere}.rbask{color:var(--muted)}
+.rbans{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.rbipa{font-family:var(--f-mono);font-size:19px}.rbcard .mean{font-size:16px}
+.rbbtns{justify-content:center}.btn.good{background:var(--ok-soft,#E1F2E8);border:1.5px solid var(--ok)}.btn.miss{background:var(--bad-soft,#F9E4E2);border:1.5px solid var(--bad,#BF3F38)}
 .q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
 .q .p{font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .q .p b{font-size:20px;font-family:var(--f-display);font-weight:500}
@@ -1017,7 +1023,7 @@ function drawDecor(){
 function houseEl(h){
   const isWs=h.i===-2, isGate=h.i===-3, isTower=h.i===-1, sp=h.i<0, s=sp?null:ST[h.i], {phone,sc}=LAY;
   const el=document.createElementNS(NS,'g');
-  const isDone=isGate?gateOpen:!sp&&done.has(s.id);
+  const isDone=isGate?gateOpen:isTower?REBS.every(r=>known.has(r.w.w.toLowerCase())):!sp&&done.has(s.id);
   el.setAttribute('class','house'+(isWs?' workshop':isTower?' tower':isGate?' gate':'')+(!sp&&s.lair?' lair':'')+(isDone?' done':'')+(isGate&&gateOpen?' open':''));
   el.setAttribute('transform',`translate(${h.x},${h.y.toFixed(1)})`);
   el.setAttribute('tabindex','0'); el.setAttribute('role','button');
@@ -1070,7 +1076,7 @@ let filt='';
 function renderPaneRb(){
   const p=document.getElementById('paneRb');
   if(!p.dataset.ready){
-    p.innerHTML=`<div class="hallhead"><p>Все слова-исключения со всех остановок. Нажмите на слово, чтобы послушать, и отметьте «Знаю», когда запомните.</p>
+    p.innerHTML=`<div class="hallhead"><p>Все слова-исключения со всех остановок. Нажмите на слово, чтобы послушать. Проверять бунтарей удобнее в домиках: там есть карточки и кнопка «Знаю всех бунтарей домика». Когда выучены все, над башней загорается зелёная галочка: башня покорена.</p>
       <input class="find" id="find" type="search" placeholder="Найти слово или звук, например ea" aria-label="Поиск по бунтарям"></div><ul class="rows" id="rows"></ul>`;
     p.dataset.ready='1';
     document.getElementById('find').addEventListener('input',e=>{filt=e.target.value.trim().toLowerCase();renderRows();});
@@ -1090,7 +1096,7 @@ function renderRows(){
     ${MEAN[r.w.w]?`<span class="mean">${esc(MEAN[r.w.w])}</span>`:''}
     <span class="tag">${r.st.map(s=>esc(s.name)).join(' · ')}</span></li>`;}).join('');
   ul.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
-  ul.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;known.has(k)?known.delete(k):known.add(k);store(K2,known);renderRows();renderStats();});
+  ul.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;known.has(k)?known.delete(k):known.add(k);store(K2,known);renderRows();renderStats();renderHouses();});
 }
 function renderStats(){
   const n=ST.filter(s=>done.has(s.id)).length;
@@ -1138,6 +1144,9 @@ function openSt(id,from){
       return `<div class="pat rb"><div class="hd"><span class="sp">${esc(t)}</span><span class="rr ru">${n} ${n<5?'слова':'слов'}</span></div><p class="tip">${esc(d)}</p><div class="chips">${ws.map(w=>chip(w,true)).join('')}</div></div>`;}).join(''); }
     else body+=`<div class="pat rb"><p class="tip">${esc(s.rebNote||'Эти слова не подчиняются правилу. Их нужно запомнить отдельно, они же собраны в зале бунтарей.')}</p><div class="chips">${s.rebs.map(w=>chip(w,true)).join('')}</div></div>`;
   }
+  if(s.rebs.length){ const kn=s.rebs.filter(w=>known.has(w.w.toLowerCase())).length, all=kn===s.rebs.length;
+    body+=`<div class="rbctl"><span class="rbn">${all?'✓ Все бунтари домика выучены':`Выучено: ${kn} из ${s.rebs.length}`}</span>
+      <button class="btn primary" type="button" id="rbRun">Проверить бунтарей (${s.rebs.length})</button>${all?'':'<button class="btn ghost" type="button" id="rbAll">Знаю всех бунтарей домика</button>'}</div>`; }
   if(!HAS_TTS) body+=`<p class="noaudio">Озвучка в этом браузере недоступна. Слово можно проверить в онлайн-словаре.</p>`;
   body+=`<h4>Проверь себя</h4><div id="quiz">${s.quiz.map((q,i)=>`<div class="q" data-i="${i}"><div class="p"><span>Как читается:</span> <b>${esc(q[0])}</b>${HAS_TTS?`<button type="button" class="ib" data-say="${esc(s.alphabet?(LET.find(l=>l[0]===q[0])||[0,q[0]])[1]:q[0])}" aria-label="Послушать">${ICON_SPK}</button>`:''}</div>
     <div class="opts">${q[1].map((o,j)=>`<button type="button" class="opt" data-j="${j}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="res" hidden></div></div>`).join('')}</div>`;
@@ -1153,8 +1162,30 @@ function openSt(id,from){
     const q=g.closest('.q'); q.classList.remove('need','right','wrong'); q.querySelector('.res').hidden=true;}));
   sheet.querySelectorAll('.wslink').forEach(b=>b.onclick=()=>openWs(b.dataset.ws,lastFocus));
   sheet.querySelector('#check').onclick=()=>check(s);
+  const rr=sheet.querySelector('#rbRun'); if(rr) rr.onclick=()=>rebRun(s,s.rebs);
+  const ra=sheet.querySelector('#rbAll'); if(ra) ra.onclick=()=>{s.rebs.forEach(w=>known.add(w.w.toLowerCase()));store(K2,known);renderAll();const y=sheet.scrollTop;openSt(s.id,lastFocus);sheet.scrollTop=y;};
   sheet.querySelector('#toggleDone').onclick=()=>setDone(id,!done.has(id));
   overlay.hidden=false; document.body.style.overflow='hidden'; sheet.scrollTop=0; sheet.querySelector('.close').focus();
+}
+function rebRun(s,list,i=0,miss=[]){
+  const back=lastFocus, hd=`<button class="close" type="button" aria-label="Закрыть">×</button><div class="crumb">Остановка ${s.no+1} · ${esc(HOUSE[s.no].n)} · бунтари</div>`;
+  const wire=()=>{sheet.querySelector('.close').onclick=closeSt;sheet.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));sheet.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>openSt(s.id,back));};
+  if(i>=list.length){
+    sheet.innerHTML=hd+`<h3 id="sheetTitle">${list.length-miss.length} из ${list.length} прочитано верно</h3>
+      ${miss.length?`<p class="pnote">Эти слова пока не отмечены как выученные. Послушайте их ещё раз:</p><div class="chips">${miss.map(w=>chip(w,true)).join('')}</div>`:'<p class="pnote">Ни одной ошибки. Все бунтари этого домика выучены!</p>'}
+      <div class="actions">${miss.length?'<button class="btn primary" type="button" id="again">Повторить ошибки</button>':''}<span style="flex:1"></span><button class="btn ghost" type="button" data-home>Вернуться в домик</button></div>`;
+    wire(); const a=sheet.querySelector('#again'); if(a) a.onclick=()=>rebRun(s,[...miss].sort(()=>Math.random()-.5)); sheet.scrollTop=0; renderAll(); return;
+  }
+  const w=list[i], card=open=>{
+    sheet.innerHTML=hd+`<h3 id="sheetTitle">Прочитайте вслух</h3><div class="rbprog"><span>Слово ${i+1} из ${list.length}</span><span>Ошибок: ${miss.length}</span></div>
+      <div class="rbcard"><div class="rbw" lang="en">${esc(w.w)}</div>${open?`<div class="rbans">${HAS_TTS?`<button type="button" class="ib" data-say="${esc(w.w)}" aria-label="Послушать">${ICON_SPK}</button>`:''}<span class="rbipa">[${esc(w.ipa)}]</span><span class="ru">${esc(w.ru)}</span></div>${MEAN[w.w]?`<div class="mean">${esc(MEAN[w.w])}</div>`:''}`:'<div class="rbask">Сначала прочитайте сами, потом откройте ответ.</div>'}</div>
+      <div class="actions rbbtns">${open?'<button class="btn miss" type="button" id="no">Ошибся</button><button class="btn good" type="button" id="yes">Прочитал верно</button>':'<button class="btn primary" type="button" id="show">Показать ответ</button>'}</div>
+      <div class="actions"><span style="flex:1"></span><button class="btn ghost" type="button" data-home>Вернуться в домик</button></div>`;
+    wire();
+    if(!open){const b=sheet.querySelector('#show');b.onclick=()=>{card(true);say(w.w);};b.focus();}
+    else{const k=w.w.toLowerCase();sheet.querySelector('#yes').onclick=()=>{known.add(k);store(K2,known);rebRun(s,list,i+1,miss);};sheet.querySelector('#no').onclick=()=>{known.delete(k);store(K2,known);rebRun(s,list,i+1,[...miss,w]);};}
+  };
+  card(false);
 }
 function setDone(id,v){
   v?done.add(id):done.delete(id); store(K1,done); renderAll();
