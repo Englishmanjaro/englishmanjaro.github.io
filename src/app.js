@@ -104,6 +104,16 @@ const NS = 'http://www.w3.org/2000/svg';
 const C = 2 * Math.PI * 30;
 const SEGMENTS = ['M180,505 Q370,505 560,455', 'M560,455 Q430,425 300,385', 'M300,385 Q470,355 640,300', 'M640,300 Q560,262 460,222', 'M460,222 Q505,170 520,112'];
 let current = null;
+// Desktop: camps stand on the painted trail of the picture (image px × 1000/1648, minus the cropped top); the phone keeps the drawn mountain.
+const ART_POS = { a1: [331, 517, [42, 0, 'start']], a2: [661, 409, [-42, 0, 'end']], b1: [405, 323, [-42, 0, 'end']],
+  b2: [631, 228, [42, 0, 'start']], c1: [493, 166, [-42, 0, 'end']], c2: [527, 68, [42, 2, 'start']] };
+LEVELS.forEach(l => { l.home = [l.x, l.y, l.lab]; });
+const artMap = () => typeof MAP_ART !== 'undefined' && !PHONE.matches;
+function placeCamps() {
+  const art = artMap(); $('#map').classList.toggle('art', art);
+  if (art && !$('#mapArt').getAttribute('href')) $('#mapArt').setAttribute('href', MAP_ART);
+  LEVELS.forEach(l => { [l.x, l.y, l.lab] = art ? ART_POS[l.id] : l.home; });
+}
 
 // Phone layout of camp labels: bigger text needs its own places so labels never overlap.
 const LAB_PHONE = { a1: [42, 14, 'start'], a2: [-42, 0, 'end'], b1: [42, 0, 'start'], b2: [-42, 0, 'end'], c1: [-42, 0, 'end'], c2: [42, 4, 'start'] };
@@ -111,6 +121,7 @@ const LAB_PHONE = { a1: [42, 14, 'start'], a2: [-42, 0, 'end'], b1: [42, 0, 'sta
 const PIN_ABOVE_PHONE = { a1: true, b1: true, c1: true };
 const PIN_SHIFT_PHONE = { a1: 22 }; // A1 sits at the left edge of the cropped map: move its pin right
 function renderCamps() {
+  placeCamps();
   const s = S();
   $('#walked').innerHTML = SEGMENTS.map((d, i) => i < s.unlocked && (!TEACHER || ro()) ? `<path d="${d}"/>` : '').join('');
   const g = $('#camps'); g.innerHTML = '';
@@ -146,7 +157,7 @@ function renderCamps() {
   if (PHONE.matches && label.length > 11) label = ro() ? 'здесь' : 'Вы здесь'; // long names don't fit the phone map
   const c = LEVELS[s.unlocked];
   const w = Math.max(70, label.length * 7.6 + 22);
-  const up = PHONE.matches ? PIN_ABOVE_PHONE[c.id] : c.id === 'b1'; // on desktop B1's pin would touch the A1 label
+  const up = PHONE.matches ? PIN_ABOVE_PHONE[c.id] : artMap() ? c.id === 'c2' || c.id === 'a1' : c.id === 'b1'; // on desktop B1's pin would touch the A1 label
   const sh = up ? (PIN_SHIFT_PHONE[c.id] || 0) : 0;
   const k = PHONE.matches ? 1.4 : 1;
   const at = up ? `translate(${c.x + sh * k},${c.y - (PHONE.matches ? 44 : 38)}) scale(${k})` : `translate(${c.x},${Math.min(c.y + 42, 534)})${PHONE.matches ? ' scale(1.4)' : ''}`;
