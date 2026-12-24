@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Проба: объёмная гора</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;600&display=swap">
+<style>
+/* Trial page for the teacher: two painted mountains with clickable camps. Not linked from the site. */
+:root{--bg:#E9EFF5;--ink:#14233A;--muted:#566880;--line:#CAD6E2;--accent:#E0951C}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 48px}h1{font-family:Unbounded,sans-serif;font-size:clamp(22px,3.6vw,34px);margin:0 0 6px}
+h2{font-family:Unbounded,sans-serif;font-size:20px;margin:34px 0 10px}p{margin:0 0 10px;color:var(--muted);max-width:75ch}
+.pic{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#DCE7F1}
+.pic img{display:block;width:100%;height:auto}
+.hot{position:absolute;display:block;border-radius:999px;outline:0;transition:box-shadow .2s,background .2s}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 4px rgba(224,149,28,.9);background:rgba(255,255,255,.18)}
+.hot.box{border-radius:12px}
+.show .hot{box-shadow:0 0 0 3px rgba(224,149,28,.85);background:rgba(224,149,28,.12)}
+/* drawn labels for the empty mountain */
+.camp{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5em;text-decoration:none;color:var(--ink);font-size:clamp(9px,1.05vw,15px)}
+.camp .c{width:3.4em;height:3.4em;border-radius:50%;background:#fff;border:.28em solid #D9CDB4;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:700;font-size:1.05em;box-shadow:0 2px 6px rgba(20,35,58,.25);flex:none}
+.camp .t{background:rgba(255,255,255,.94);border-radius:.7em;padding:.35em .8em;box-shadow:0 2px 6px rgba(20,35,58,.18);white-space:nowrap;line-height:1.25}
+.camp .t b{display:block;font-weight:600}.camp .t span{color:var(--muted);font-size:.9em}
+.camp.l{flex-direction:row-reverse}.camp:hover .c,.camp:focus-visible .c{border-color:var(--accent)}
+.camp.a1 .c{border-color:#E0951C}
+.flag{position:absolute;transform:translate(-20%,-100%);width:3.2%;}
+.under{margin-top:10px}.under a{display:inline-block;background:rgba(255,255,255,.94);border-radius:12px;padding:.5em 1em;font-weight:600;color:var(--ink);text-decoration:none;box-shadow:0 2px 6px rgba(20,35,58,.2);font-size:clamp(10px,1.1vw,15px)}
+label{display:inline-flex;gap:8px;align-items:center;margin:6px 0 12px;font-size:15px;cursor:pointer}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink)}
+</style></head><body><div class="wrap">
+<h1>Проба: объёмная гора</h1>
+<p>Пробная страница только для преподавателя: с сайта на неё нет ссылок. Лагеря нажимаются и ведут на настоящую карту Englishmanjaro, деревня ведёт в Деревню звуков.</p>
+<label><input type="checkbox" id="sh"> Показать, где можно нажать</label>
+
+<h2>Вариант 1. Гора с деревней у подножия</h2>
+<p>Подписи лагерей нарисованы прямо на картинке, поверх них лежат невидимые кнопки.</p>
+<div class="pic" id="p1"><img src="mountain-village.webp" width="1648" height="954" alt="Гора Englishmanjaro с лагерями A1–C2 и деревней звуков у подножия"></div>
+
+<h2>Вариант 2. Гора без деревни, подписи наши</h2>
+<p>Картинка чистая, а лагеря, подписи и часы нарисованы страницей поверх неё. Их можно менять, подсвечивать пройденные и закрытые лагеря, показывать, где ученик сейчас.</p>
+<div class="pic" id="p2"><img src="mountain-empty.webp" width="1648" height="954" alt="Гора Englishmanjaro с серпантином"></div>
+<p class="note" style="margin-top:18px">Проверьте и на телефоне: картинка широкая, поэтому на узком экране подписи становятся мелкими.</p>
+</div>
+<script>
+const W=1648,H=954, pct=(v,t)=>(v/t*100).toFixed(2)+'%';
+const add=(box,href,x0,y0,x1,y1,cls,label)=>{const a=document.createElement('a');a.className='hot '+(cls||'');a.href=href;a.setAttribute('aria-label',label);
+  Object.assign(a.style,{left:pct(x0,W),top:pct(y0,H),width:pct(x1-x0,W),height:pct(y1-y0,H)});box.appendChild(a);};
+const MAP='../#';
+// variant 1: buttons over the painted circles and plates
+const p1=document.getElementById('p1');
+[['a1','A1 Подножие',387,572,[455,525,617,578]],['a2','A2 Альпийские луга',924,515,[966,488,1180,545]],['b1','B1 Каменная гряда',591,437,[330,410,548,468]],
+ ['b2','B2 Ледник',1055,345,[1097,318,1251,377]],['c1','C1 Штурмовой лагерь',790,248,[500,222,748,282]],['c2','C2 Вершина',875,120,[930,92,1106,152]]].forEach(([id,n,x,y,b])=>{
+  add(p1,MAP+id,x-34,y-34,x+34,y+34,'',n);add(p1,MAP+id,b[0],b[1],b[2],b[3],'box',n);});
+add(p1,'../sounds/',118,600,1610,790,'box','Деревня звуков');
+// variant 2: our own camps on the clean picture
+const p2=document.getElementById('p2');
+const C=[['a1','A1','Подножие','≈ 90–100 ч',545,868,'r'],['a2','A2','Альпийские луга','≈ 180–200 ч',1090,690,'l'],['b1','B1','Каменная гряда','≈ 350–400 ч',668,548,'l'],
+ ['b2','B2','Ледник','≈ 500–600 ч',1040,392,'r'],['c1','C1','Штурмовой лагерь','≈ 700–800 ч',812,290,'l'],['c2','C2','Вершина','≈ 1000–1200 ч',868,128,'r']];
+C.forEach(([id,code,n,h,x,y,side])=>{const a=document.createElement('a');a.className='camp '+id+(side==='l'?' l':'');a.href=MAP+id;
+  a.style.left=pct(x,W);a.style.top=pct(y,H);a.innerHTML=`<span class="c">${code}</span><span class="t"><b>${code} · ${n}</b><span>${h} с нуля</span></span>`;
+  // keep the circle on the trail: shift by half of the plate
+  a.style.transform=side==='l'?'translate(calc(-100% + 1.7em),-50%)':'translate(-1.7em,-50%)';p2.appendChild(a);});
+p2.insertAdjacentHTML('beforeend',`<svg class="flag" viewBox="0 0 40 60" style="left:${pct(870,W)};top:${pct(96,H)}"><path d="M4 60V4" stroke="#3A2E25" stroke-width="3"/><path d="M5 5 H34 L27 14 L34 23 H5Z" fill="#E0951C" stroke="#3A2E25" stroke-width="1.5"/></svg>`);
+p2.insertAdjacentHTML('afterend',`<div class="under"><a href="../sounds/">Деревня звуков у подножия →</a></div>`);
+document.getElementById('sh').onchange=e=>document.body.classList.toggle('show',e.target.checked);
+</script></body></html>
