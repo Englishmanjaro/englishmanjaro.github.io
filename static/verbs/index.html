@@ -378,6 +378,13 @@ h1,h2{text-wrap:balance}
 .vrow .f.xl{font-size:clamp(12px,3.400vw,16px);letter-spacing:-.01em}
 @media(max-width:345px){.vhead,.vrow{gap:2px 5px;padding-inline:8px 6px;grid-template-columns:repeat(3,minmax(0,1fr)) 36px}.vrow .f{font-size:14px}.vrow .f.lng{font-size:13px}.vrow .f.xl{font-size:11.5px;letter-spacing:-.02em}}
 .study .lvls{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){.study .lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* stages inside a step */
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0 0 14px}
+.stg{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:none;border:1.5px dashed var(--b-line);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--muted);font-size:13.5px;line-height:1.25}
+.stg b{font-size:16px;color:var(--ink)}.stg .mini{max-width:none;margin-top:3px}
+.stg[aria-pressed=true]{border-style:solid;border-color:var(--b-gold);background:var(--b-flap2)}.stg[aria-pressed=true] b{color:var(--b-gold)}
+.stg.done b{color:var(--ok)}.stg.all .mini{display:none}
+.scope{margin:-4px 4px 12px;color:var(--muted);font-size:15px}
 
 </style>
 </head>
@@ -403,6 +410,13 @@ const TURNS = [
  ['pref', 'С приставкой', 'Глагол с приставкой меняется так же, как глагол без неё: come → came → come, значит overcome → overcame → overcome.'],
  ['sp', 'Особые', 'Их просто нужно запомнить. У be две вторые формы: was для I, he, she, it и were для you, we, they.'],
 ];
+// Stages inside a step: 12–17 verbs each, whole turns only, the most frequent first
+const STAGES = {
+ 1: [['sp', 'same', 'ought', 'iau', 'ew'], ['s23', 'aba'], ['t', 'en']],
+ 2: [['same', 'ought', 'iau', 'ew'], ['t', 's23', 'two'], ['en']],
+ 3: [['same', 'ought', 'iau', 'ew', 't', 'sp', 'two'], ['s23', 'en']],
+ 4: [['same', 'iau', 'n3'], ['iuu', 't', 's23'], ['en', 'pref']],
+};
 // A turn can have its own rule on one step
 const TURN_RULE = { 'sp:3': 'lie и lay легко перепутать: lay — это и вторая форма lie «лежать», и первая форма lay «класть». Различайте по смыслу.' };
 // [base, past, participle, meaning, turn, step, the wrong «-ed» form students invent]
@@ -747,7 +761,7 @@ const SAYFIX = { read: '[[ɹˈɛd]]', swum: '[[swˈʌm]]' };
 const AUDIO = null;
 // «Серпантин неправильных глаголов»: same engine and look as «Скалодром», six tracks over irregular verbs.
 const KEY = 'serpentine-v1';
-const me = Object.assign({ name: '', step: 1, days: [], st: {}, off: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+const me = Object.assign({ name: '', step: 1, stage: {}, days: [], st: {}, off: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} };
 const app = document.querySelector('#app'), $ = s => app.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -805,7 +819,12 @@ const weight = key => { const s = me.st[key]; return (s ? s.bad * 2 : 0) + (GOAL
 /* ── Steps (levels) and the verbs that are switched on ── */
 const STEP_SUB = ['', 'самые частые', 'средняя частота', 'реже, но нужны', 'редкие глаголы для экзаменов и олимпиад'];   // steps follow corpus frequency (LOB), not textbook levels
 const stepVerbs = () => V.filter(v => v.step === me.step);
-const onVerbs = () => stepVerbs().filter(v => !me.off[v.b]);
+// Stage of a verb inside its step (1, 2, 3…); the chosen stage per step, 0 = the whole step
+const stageOf = v => STAGES[v.step].findIndex(turns => turns.includes(v.turn)) + 1;
+const curStage = () => me.stage[me.step] === undefined ? 1 : me.stage[me.step];
+const stageVerbs = (n = curStage()) => stepVerbs().filter(v => !n || stageOf(v) === n);
+let scope = null;   // a set of verbs for the review part of the daily training
+const onVerbs = () => (scope ? stepVerbs().filter(v => scope.has(v.b)) : stageVerbs()).filter(v => !me.off[v.b]);
 const isOn = b => onVerbs().some(v => v.b === b);
 // Options «which verb is it?»: the right one, verbs from the same turn, a look-alike, then any
 function verbOptions(v) {
@@ -854,6 +873,19 @@ function tasks(mode, n) {
   while (out.length < n) out.push(...shuffled(list).slice(0, n - out.length));
   return shuffled(out).map(x => ({ mode, x, key: m.key(x), b: x.v.b }));
 }
+// Daily training inside a stage: two tasks per track from the stage, one from other stages already started
+function daily() {
+  const st = curStage(), review = st ? stepVerbs().filter(v => stageOf(v) !== st && !me.off[v.b] && Object.keys(MODES).some(k => me.st[k + ':' + v.b])) : [];
+  return Object.keys(MODES).flatMap(m => {
+    if (!review.length) return tasks(m, 3);
+    const own = tasks(m, 2);
+    scope = new Set(review.map(v => v.b));
+    try { return [...own, ...(MODES[m].list().length ? tasks(m, 1) : (scope = null, tasks(m, 1)))]; } finally { scope = null; }
+  });
+}
+function stagePct(n) { const vs = stageVerbs(n).filter(v => !me.off[v.b]), tr = Object.keys(MODES);
+  const sum = vs.reduce((a, v) => a + tr.reduce((b, k) => b + level(k + ':' + v.b), 0), 0);
+  return vs.length ? Math.floor(sum / (GOAL * tr.length * vs.length) * 100) : 0; }
 function progress(k) { const vs = onVerbs(), sum = vs.reduce((a, v) => a + level(k + ':' + v.b), 0);
   return { pct: vs.length ? Math.floor(sum / (GOAL * vs.length) * 100) : 0, done: vs.length && sum === GOAL * vs.length }; }
 
@@ -997,22 +1029,26 @@ function home(tip) {
     return `<div class="vrow${pct >= 100 ? ' done' : weak ? ' weak' : ''}${off ? ' off' : ''}">${cell(v.b)}${cell(v.f2)}${cell(v.f3)}${spk(AKEY.triple(v))}
       <span class="vtr">[${esc(RUS[v.b] || '')}]</span><span class="vru">${esc(v.ru)}</span><span class="mini" title="пройдено ${Math.floor(pct)}%"><i style="width:${pct}%"></i></span><button class="tog" data-w="${v.b}" aria-pressed="${!off}" aria-label="${off ? 'Вернуть в тренировку' : 'Убрать из тренировки'}: ${v.b}">${off ? '+' : '✓'}</button></div>`; };
   let shownTurns = 0;
-  const turns = TURNS.map(([id, name, base]) => { const rule = TURN_RULE[id + ':' + me.step] || base; const vs = stepVerbs().filter(v => v.turn === id); return vs.length ? `<div class="turn"><h3>Поворот ${++shownTurns}. ${esc(name)}</h3><p class="rule">${esc(rule)}</p>
+  const turns = TURNS.map(([id, name, base]) => { const rule = TURN_RULE[id + ':' + me.step] || base; const vs = stageVerbs().filter(v => v.turn === id); return vs.length ? `<div class="turn"><h3>Поворот ${++shownTurns}. ${esc(name)}</h3><p class="rule">${esc(rule)}</p>
       <div class="vtab"><div class="vhead"><span>1 форма</span><span>2 форма</span><span>3 форма</span></div>${vs.map(row).join('')}</div></div>` : ''; }).join('');
   app.innerHTML = `<header class="peak"><h1>Серпантин неправильных глаголов</h1><p class="lead">Часть маршрута <a class="home" href="https://englishmanjaro.github.io/" target="_blank" rel="noopener">Englishmanjaro</a>. Неправильные глаголы — самый извилистый участок пути. Здесь они запоминаются до автоматизма.</p>${RANGE}</header>
    <section class="board study"><h2>Шаг 1. Посмотрите и проговорите</h2>
     <div class="lvls" role="group" aria-label="Ступень">${[1, 2, 3, 4].map(l => `<button class="lvl" data-l="${l}" aria-pressed="${me.step === l}"${V.some(v => v.step === l) ? '' : ' disabled'}><b>Ступень ${l}</b>${STEP_SUB[l]} · ${V.filter(v => v.step === l).length} ${plural(V.filter(v => v.step === l).length, 'глагол', 'глагола', 'глаголов')}</button>`).join('')}</div>
+    <div class="stages" role="group" aria-label="Этап">${STAGES[me.step].map((_, k) => { const n = k + 1, c = stageVerbs(n).length, pct = stagePct(n);
+      return `<button class="stg${pct >= 100 ? ' done' : ''}" data-s="${n}" aria-pressed="${curStage() === n}"><b>Этап ${n}${pct >= 100 ? ' ✓' : ''}</b>${c} ${plural(c, 'глагол', 'глагола', 'глаголов')}<span class="mini"><i style="width:${pct}%"></i></span></button>`; }).join('')}
+     <button class="stg all" data-s="0" aria-pressed="${curStage() === 0}"><b>Вся ступень</b>${stepVerbs().length} глаголов, итоговая проверка</button></div>
     <p class="tipline">Прочитайте каждую строку вслух, все три формы подряд, и нажмите на динамик, чтобы сверить произношение. В квадратных скобках подсказка, как глагол звучит, если нет возможности послушать. Звёздочка * значит, что такого звука нет в русском языке, и он произносится особым образом.</p>
     ${turns}
     <p class="tipline" aria-live="polite">${msg || 'Кнопка ✓ в строке убирает глагол из тренировки, + возвращает его.'}${Object.keys(me.off).length ? ' <button id="all">Вернуть все</button>' : ''}</p>
     <p class="key">Полоска в строке показывает, сколько глагол пройден по всем шести трассам. <b class="g">Зелёная строка</b>: глагол освоен. <b class="r">Красная черта слева</b>: пока путается и попадается чаще.</p></section>
-   <section class="board" id="train"><h2>Шаг 2. Тренируйтесь</h2><div class="today"><div><h2>${today ? 'На сегодня готово' : 'Тренировка на каждый день'}</h2><p>Все шесть трасс понемногу, 18 заданий, около четырёх минут.${n ? `<br><b>${n} ${plural(n, 'день', 'дня', 'дней')} подряд</b>` : ''}${me.best ? `<br>Рекорд: ${s1(me.best)} с на ответ` : ''}</p></div><button class="btn primary big" id="daily">${today ? 'Ещё раз' : 'Начать'}</button></div>
+   <section class="board" id="train"><h2>Шаг 2. Тренируйтесь</h2><p class="scope">${curStage() ? `Задания по глаголам этапа ${curStage()}, ступень ${me.step}` : `Итоговая проверка: все глаголы ступени ${me.step}`}</p><div class="today"><div><h2>${today ? 'На сегодня готово' : 'Тренировка на каждый день'}</h2><p>Все шесть трасс понемногу, 18 заданий, около четырёх минут.${curStage() ? ' Немного повторения из других этапов, которые вы уже начинали.' : ''}${n ? `<br><b>${n} ${plural(n, 'день', 'дня', 'дней')} подряд</b>` : ''}${me.best ? `<br>Рекорд: ${s1(me.best)} с на ответ` : ''}</p></div><button class="btn primary big" id="daily">${today ? 'Ещё раз' : 'Начать'}</button></div>
     <h2 class="or">Или потренируйте одну трассу</h2>
     <div class="boardhead"><span>Трасса</span><span>Что делать</span><span>Пройдено</span></div>${rows}
     <p class="key">Трасса растёт, когда вы отвечаете быстро и без ошибок. Каждый глагол нужно пройти в три разных дня, подряд не обязательно.</p></section>
    <p class="keep">Ваш прогресс хранится только в этом браузере. <button class="reset" id="reset" type="button">Начать заново</button></p>`;
   const again = t => { save(); const y = scrollY; home(t); scrollTo(0, y); };
-  $('#daily').onclick = () => start(Object.keys(MODES).flatMap(m => tasks(m, 3)), true);
+  $('#daily').onclick = () => start(daily(), true);
+  app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { me.stage[me.step] = +b.dataset.s; again(); });
   app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => start(tasks(b.dataset.mode, 8), false));
   app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { me.step = +b.dataset.l; again(); });
   if ($('#all')) $('#all').onclick = () => { me.off = {}; again(); };
@@ -1021,7 +1057,7 @@ function home(tip) {
     again(t); const same = [...app.querySelectorAll('[data-w]')].find(q => q.dataset.w === k); if (same) same.focus({ preventScroll: true }); });
   let arm = 0; $('#reset').onclick = () => { const b = $('#reset'), idle = () => { arm = 0; b.classList.remove('confirm'); b.textContent = 'Начать заново'; };
     if (!arm) { arm = setTimeout(idle, 4000); b.classList.add('confirm'); b.textContent = 'Нажмите ещё раз: всё пройденное сотрётся'; return; }
-    clearTimeout(arm); Object.assign(me, { name: '', step: 1, days: [], st: {}, off: {} }); delete me.best; save(); home(); scrollTo(0, 0); };
+    clearTimeout(arm); Object.assign(me, { name: '', step: 1, stage: {}, days: [], st: {}, off: {} }); delete me.best; save(); home(); scrollTo(0, 0); };
 }
 
 // Leaving a track or its result goes back to the tracks, not to the verb tables at the top
