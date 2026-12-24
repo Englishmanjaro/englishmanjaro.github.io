@@ -328,6 +328,13 @@ h1,h2{text-wrap:balance}
 @media(max-width:430px){.train,.boardhead{grid-template-columns:48px 1fr 64px;gap:0 10px}.st{min-width:0}.meter{width:100%}.train .fl{width:36px;height:40px;font-size:21px}.train b{font-size:17px}}
 .keep{color:var(--muted);font-size:14px;margin:0 0 10px}
 .reset{margin-left:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.reset:hover{border-color:var(--accent)}.reset.confirm{border-color:var(--bad);color:var(--bad)}
+/* two topic blocks (2026-12-24) */
+.rule{margin:6px 2px 16px;color:var(--muted);font-size:15px;line-height:1.5}.rule b{color:var(--ink)}
+.topic-h{font-size:clamp(22px,6vw,28px)!important;margin:0 4px 12px!important}
+.board h3.or{font-family:var(--f-display);font-size:16px;color:var(--ink);margin:6px 4px 10px}
+.board h3.what{font-family:var(--f-display);font-size:16px;color:var(--ink);margin:22px 4px 10px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.jump a{flex:1 1 140px;text-align:center;padding:10px 12px;border-radius:10px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none}.jump a:hover{border-color:var(--accent)}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style>
 </head>
@@ -666,62 +673,82 @@ const bases = g => g === 'num' ? [...new Set(nums().map(numBase))] : Object.keys
 // A track's progress: every number or word needs 3 good days, not necessarily in a row
 function progress(k) { const b = bases(MODES[k].g).filter(q => !me.off[q]);
   const sum = b.reduce((a, q) => a + level(k + ':' + q), 0); return { pct: b.length ? Math.floor(sum / (GOAL * b.length) * 100) : 0, done: b.length && sum === GOAL * b.length }; }
+const GNAME = { num: 'Числа', wh: 'Вопросительные слова' };
+const tnum = k => tracksOf(MODES[k].g).indexOf(k) + 1;           // track number inside its block: 1–3
+// old single record and «done today» from before the split (2026-12-24)
+if (me.best !== undefined) delete me.best;
+me.bestG = me.bestG || {}; me.gdays = me.gdays || {};
+const doneToday = g => (me.gdays[g] || []).includes(dayKey());
+function backTo(g) { home(); const b = document.getElementById('blk-' + g); if (b) b.scrollIntoView({ block: 'start' }); }
+
 home = function (tip) {
   stop();
-  const n = streak(), today = me.days.includes(dayKey()), msg = typeof tip === 'string' ? tip : '';
-  const rows = Object.keys(MODES).map((k, i) => { const m = MODES[k], p = progress(k);
-    return `<button class="train" data-mode="${k}">${flap(i + 1)}<span><b>${m.t.replace('→', '–')}</b><small>${m.d}</small></span><span class="st${p.done ? ' done' : ''}">${p.done ? '⚑ пройдена' : p.pct + '%'}<span class="meter"><i style="width:${p.pct}%"></i></span>${m.g === 'num' ? `<span class="lv">уровень ${me.lvl}</span>` : ''}</span></button>`; }).join('');
+  const n = streak(), tipG = tip && tip.g, msg = tip && tip.t;
   const chip = (b, g) => { const tr = tracksOf(g), lv = tr.map(k => level(k + ':' + b)), all = lv.every(l => l >= GOAL), weak = tr.some(k => (me.st[k + ':' + b] || {}).bad);
     return `<button class="w${all ? ' done' : weak ? ' weak' : ''}" data-w="${esc(b)}" aria-pressed="${!me.off[b]}">${esc(groupName(b))}<i class="dots" aria-label="пройдено в ${lv.filter(l => l >= GOAL).length} трассах из 3">${lv.map(l => `<b class="${l >= GOAL ? 'on' : l ? 'half' : ''}"></b>`).join('')}</i></button>`; };
+  const block = g => {
+    const today = doneToday(g), best = me.bestG[g], what = g === 'num' ? 'числа' : 'слова';
+    const rows = tracksOf(g).map(k => { const m = MODES[k], p = progress(k);
+      return `<button class="train" data-mode="${k}">${flap(tnum(k))}<span><b>${m.t.replace('→', '–')}</b><small>${m.d}</small></span><span class="st${p.done ? ' done' : ''}">${p.done ? '⚑ пройдена' : p.pct + '%'}<span class="meter"><i style="width:${p.pct}%"></i></span>${g === 'num' ? `<span class="lv">уровень ${me.lvl}</span>` : ''}</span></button>`; }).join('');
+    const choose = g === 'num'
+      ? `<div class="lvls" role="group" aria-label="Уровень чисел">${[1, 2, 3].map(l => `<button class="lvl" data-l="${l}" aria-pressed="${me.lvl === l}"><b>${l}</b>${LVL_NAME[l]}</button>`).join('')}</div>
+         <div class="words-list">${bases('num').map(b => chip(b, 'num')).join('')}</div>`
+      : `<div class="words-list">${bases('wh').map(b => chip(b, 'wh')).join('')}</div>`;
+    const offHere = Object.keys(me.off).some(k => (k[0] === 'w') === (g === 'wh'));
+    return `<section class="board topic" id="blk-${g}"><h2 class="topic-h">${GNAME[g]}</h2>
+      <div class="today"><div><h2>${today ? 'На сегодня готово' : 'Тренировка на сегодня'}</h2><p>Три трассы понемногу, 18 заданий, около трёх минут.${best ? `<br>Рекорд: ${s1(best)} с на ответ` : ''}</p></div><button class="btn primary big" data-daily="${g}">${today ? 'Ещё раз' : 'Начать'}</button></div>
+      <h3 class="or">Или потренируйте одну трассу</h3>
+      <div class="boardhead"><span>Трасса</span><span>Что делать</span><span>Пройдено</span></div>${rows}
+      <h3 class="what">Что тренируем</h3>${choose}
+      <p class="tipline" aria-live="polite">${tipG === g && msg ? msg : `Нажмите на ${g === 'num' ? 'число' : 'слово'}, чтобы убрать его из тренировки или вернуть.`}${offHere ? ` <button data-all="${g}">Вернуть все</button>` : ''}</p>
+      <p class="key">Три точки под ${g === 'num' ? 'числом' : 'словом'} — это три трассы. <b class="g">Зелёная</b>: в этой трассе пройдено, полузелёная: начато. <b class="r">Красная рамка</b>: пока путается и попадается чаще.</p></section>`;
+  };
   app.innerHTML = `<header class="peak"><h1>Скалодром</h1><p class="sub">Тренажёр чисел и вопросительных слов</p><p class="lead">Часть маршрута <a class="home" href="https://englishmanjaro.github.io/" target="_blank" rel="noopener">Englishmanjaro</a>. Здесь тренируются перед горой: короткие трассы на время, пока ответ не начнёт приходить сам.</p>${RANGE}</header>
-   <section class="board"><div class="today"><div><h2>${today ? 'На сегодня готово' : 'Тренировка на каждый день'}</h2><p>Все шесть трасс понемногу, 18 заданий, около трёх минут.${n ? `<br><b>${n} ${plural(n, 'день', 'дня', 'дней')} подряд</b>` : ''}${me.best ? `<br>Рекорд: ${s1(me.best)} с на ответ` : ''}</p></div><button class="btn primary big" id="daily">${today ? 'Ещё раз' : 'Начать'}</button></div>
-    <h2 class="or">Или потренируйте одну трассу</h2>
-    <div class="boardhead"><span>Трасса</span><span>Что делать</span><span>Пройдено</span></div>${rows}
-    <p class="key">Трасса растёт, когда вы отвечаете быстро и без ошибок. Каждое число и слово нужно пройти в три разных дня, подряд не обязательно.</p></section>
-   <section class="board"><h2>Что тренируем</h2>
-    <h3>Числа</h3><div class="lvls" role="group" aria-label="Уровень чисел">${[1, 2, 3].map(l => `<button class="lvl" data-l="${l}" aria-pressed="${me.lvl === l}"><b>${l}</b>${LVL_NAME[l]}</button>`).join('')}</div>
-    <div class="words-list">${bases('num').map(b => chip(b, 'num')).join('')}</div>
-    <h3>Вопросительные слова</h3><div class="words-list">${bases('wh').map(b => chip(b, 'wh')).join('')}</div>
-    <p class="tipline" aria-live="polite">${msg || 'Нажмите на число или слово, чтобы убрать его из тренировки или вернуть.'}${Object.keys(me.off).length ? ' <button id="all">Вернуть все</button>' : ''}</p>
-    <p class="key">Три точки под числом или словом — это три его трассы. <b class="g">Зелёная</b>: в этой трассе пройдено, полузелёная: начато. <b class="r">Красная рамка</b>: пока путается и попадается чаще.</p></section>
+   <p class="rule">Тренируйте числа, вопросительные слова или и то и другое. Число или слово засчитывается, если вы ответили на него быстро и без ошибок в три разных дня, в любой трассе. Подряд не обязательно.${n ? ` <b>${n} ${plural(n, 'день', 'дня', 'дней')} подряд</b> вы занимаетесь.` : ''}</p>
+   <nav class="jump" aria-label="Блоки"><a href="#blk-num">Числа</a><a href="#blk-wh">Вопросительные слова</a></nav>
+   ${block('num')}${block('wh')}
    <p class="keep">Ваш прогресс хранится только в этом браузере. <button class="reset" id="reset" type="button">Начать заново</button></p>`;
   const again = t => { save(); const y = scrollY; home(t); scrollTo(0, y); };
-  $('#daily').onclick = () => start(Object.keys(MODES).flatMap(m => tasks(m, 3)), true);
+  app.querySelectorAll('[data-daily]').forEach(b => b.onclick = () => start(tracksOf(b.dataset.daily).flatMap(m => tasks(m, 6)), true));
   app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { me.lvl = +b.dataset.l; if (bases('num').filter(q => !me.off[q]).length < MIN) bases('num').forEach(q => delete me.off[q]); again(); });
+  app.querySelectorAll('[data-all]').forEach(b => b.onclick = () => { const g = b.dataset.all; Object.keys(me.off).forEach(k => { if ((k[0] === 'w') === (g === 'wh')) delete me.off[k]; }); again(); });
   // Two taps, like in the museum and the sound village: the first one only asks
   let arm = 0; $('#reset').onclick = () => { const b = $('#reset'), idle = () => { arm = 0; b.classList.remove('confirm'); b.textContent = 'Начать заново'; };
     if (!arm) { arm = setTimeout(idle, 4000); b.classList.add('confirm'); b.textContent = 'Нажмите ещё раз: всё пройденное сотрётся'; return; }
-    clearTimeout(arm); Object.assign(me, { name: '', lvl: 1, days: [], st: {}, off: {} }); delete me.best; save(); home(); scrollTo(0, 0); };
-  if ($('#all')) $('#all').onclick = () => { me.off = {}; again(); };
+    clearTimeout(arm); Object.assign(me, { name: '', lvl: 1, days: [], gdays: {}, bestG: {}, st: {}, off: {} }); save(); home(); scrollTo(0, 0); };
   app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => start(tasks(b.dataset.mode, 8), false));
-  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const k = b.dataset.w; let t;
+  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const k = b.dataset.w, g = k[0] === 'w' ? 'wh' : 'num'; let t;
     if (me.off[k]) delete me.off[k];
-    else if (bases(k[0] === 'w' ? 'wh' : 'num').filter(q => !me.off[q]).length <= MIN) t = `Оставьте хотя бы ${MIN}, иначе нечего будет сравнивать.`; else me.off[k] = 1;
-    again(t); const same = [...app.querySelectorAll('[data-w]')].find(q => q.dataset.w === k); if (same) same.focus({ preventScroll: true }); });
+    else if (bases(g).filter(q => !me.off[q]).length <= MIN) t = `Оставьте хотя бы ${MIN}, иначе нечего будет сравнивать.`; else me.off[k] = 1;
+    again({ g, t }); const same = [...app.querySelectorAll('[data-w]')].find(q => q.dataset.w === k); if (same) same.focus({ preventScroll: true }); });
 };
 result = function () {
-  if (R.daily && !me.days.includes(dayKey())) me.days.push(dayKey());
+  const g = R.group;
+  if (R.daily) { if (!me.days.includes(dayKey())) me.days.push(dayKey()); me.gdays[g] = [...new Set([...(me.gdays[g] || []), dayKey()])].slice(-60); }
   const avg = R.times.length ? R.times.reduce((a, b) => a + b, 0) / R.times.length : 0, n = streak();
   // A record needs a full daily run with at least 80% right, otherwise fast guessing would win
-  const old = me.best, need = Math.ceil(R.total * .8), rec = R.daily && R.first >= need && (!old || avg < old);
-  if (rec) me.best = avg; save();
+  const old = me.bestG[g], need = Math.ceil(R.total * .8), rec = R.daily && R.first >= need && (!old || avg < old);
+  if (rec) me.bestG[g] = avg; save();
   const weak = [...R.missed].map(k => k[0] === 'n' ? [nice(+k.slice(1)), numOf(+k.slice(1))[1]] : k[0] === 'g' ? [groupName(k), TENS_W[+k[1]] + '-…'] : [k.slice(1), WH[k.slice(1)]]);
-  app.innerHTML = `<section class="sheet"><p class="from">Скалодром Englishmanjaro</p><h1>${R.daily ? 'Тренировка закончена' : `Трасса ${R.track}: подход закончен`}</h1><div class="fields">
+  app.innerHTML = `<section class="sheet"><p class="from">Скалодром Englishmanjaro · ${GNAME[g]}</p><h1>${R.daily ? 'Тренировка закончена' : `Трасса ${R.track}: подход закончен`}</h1><div class="fields">
     <label><span>Имя</span><input id="name" maxlength="40" autocomplete="given-name" placeholder="Ваше имя"></label><div><span>Дата</span><b>${new Date().toLocaleDateString('ru-RU')}</b></div>
     <div><span>Верно с первого раза</span><b>${R.first} из ${R.total}</b></div><div><span>Успели вовремя</span><b>${R.fast} из ${R.total}</b></div>
     <div><span>В среднем на ответ</span><b>${avg ? s1(avg) + ' с' : '–'}</b></div><div><span>Дней подряд</span><b>${n}</b></div></div>
-    ${!R.daily ? `<p class="rec">Трасса ${R.track}: пройдено ${progress(Object.keys(MODES)[R.track - 1]).pct}%. Каждое число и слово нужно пройти в три разных дня, тогда трасса будет пройдена полностью.</p>` : ''}${rec ? `<p class="rec">${old ? `Новый рекорд скалодрома! Раньше было ${s1(old)} с` : 'Это ваш первый рекорд. Завтра попробуйте быстрее'}</p>` : R.daily && R.first < need ? `<p class="rec">Для рекорда нужно хотя бы ${need} верных ответов из ${R.total}</p>` : ''}
+    ${!R.daily ? `<p class="rec">Трасса ${R.track}: пройдено ${progress(R.mode).pct}%. Каждое ${g === 'num' ? 'число' : 'слово'} нужно пройти в три разных дня, тогда трасса будет пройдена полностью.</p>` : ''}${rec ? `<p class="rec">${old ? `Новый рекорд: ${g === 'num' ? 'числа' : 'вопросительные слова'}! Раньше было ${s1(old)} с` : 'Это ваш первый рекорд в этом блоке. Завтра попробуйте быстрее'}</p>` : R.daily && R.first < need ? `<p class="rec">Для рекорда нужно хотя бы ${need} верных ответов из ${R.total}</p>` : ''}
     <div class="weaklist">${weak.length ? `Повторить:<ul>${weak.map(([a, b]) => `<li><b>${esc(a)}</b> – ${esc(b)}</li>`).join('')}</ul>` : 'Ни одной ошибки.'}</div></section>
    <p>Сделайте скриншот и отправьте преподавателю.</p><button class="btn primary big" id="home">На главную</button>`;
   $('#name').value = me.name; $('#name').oninput = e => { me.name = e.target.value.trim(); save(); };
-  $('#home').onclick = () => home(); scrollTo(0, 0);
+  $('#home').onclick = () => backTo(g); scrollTo(0, 0);
 };
 
-// Task screens are «Трасса N»; a single track remembers its number for the result
+// Task screens: «Числа · Трасса 1. …»; × goes back to the block; a round remembers its block and track
 const _step = step;
-step = function () { _step(); const T = R && R.q[R.i]; if (T && $('.stepname')) $('.stepname').textContent = `Трасса ${Object.keys(MODES).indexOf(T.mode) + 1}. ${MODES[T.mode].t}`; };
+step = function () { _step(); const T = R && R.q[R.i]; if (!T) return;
+  const g = MODES[T.mode].g;   // the round's block is known from its task, even on the very first step
+  if ($('.stepname')) $('.stepname').textContent = `${GNAME[g]} · Трасса ${tnum(T.mode)}. ${MODES[T.mode].t}`;
+  if ($('.x')) $('.x').onclick = () => backTo(g); };
 const _start = start;
-start = function (list, daily) { _start(list, daily); R.track = Object.keys(MODES).indexOf(list[0].mode) + 1; };
+start = function (list, daily) { const m = list[0].mode; _start(list, daily); R.group = MODES[m].g; R.mode = m; R.track = tnum(m); };
 
 home();
 </script>
