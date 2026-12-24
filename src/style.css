@@ -395,6 +395,8 @@ body.map-mini .topics{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .chest .lock path:first-child{fill:#E8B12A;stroke:#9A6A10;stroke-width:1.4}.chest .keyhole{fill:#3A2600}
 .chest .coins circle{fill:#F6C94C;stroke:#C9961A;stroke-width:1.2}.chest .jewel{fill:#7FD3E8;stroke:#3C9AB4;stroke-width:1.2}.chest .pearls{stroke:#F3EEE6;stroke-width:3;stroke-dasharray:.1 5;stroke-linecap:round}
 .chest .glow{fill:#FFD66B;opacity:0}
+.chest-img{position:relative;display:block}.chest-img img{position:relative;display:block;width:100%;height:100%;object-fit:contain}.chest-img .glow{position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(closest-side,#FFD66B,rgba(255,214,107,0));transition:opacity .6s}
+.won .chest-img .glow,.chest-open .chest-img .glow{opacity:.75}.chest-open .chest-img img{animation:chestpop .9s cubic-bezier(.22,1,.36,1) both}@keyframes chestpop{0%{transform:scale(.7)}60%{transform:scale(1.08) rotate(-2deg)}100%{transform:none}}
 .chest .coins{opacity:0}
 .chest .lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .8s cubic-bezier(.22,1,.36,1)}
 .won .chest .lid,.chest-open .chest .lid{transform:rotate(-24deg) translate(-4px,-8px)}
