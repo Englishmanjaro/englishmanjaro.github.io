@@ -109,6 +109,15 @@ const ART_POS = { a1: [331, 517, [42, 0, 'start']], a2: [661, 409, [-42, 0, 'end
   b2: [631, 228, [42, 0, 'start']], c1: [493, 166, [-42, 0, 'end']], c2: [527, 68, [42, 2, 'start']] };
 LEVELS.forEach(l => { l.home = [l.x, l.y, l.lab]; });
 const artMap = () => typeof MAP_ART !== 'undefined' && !PHONE.matches;
+// a soft line through the points (Catmull-Rom turned into Bézier curves)
+function smoothPath(p) {
+  let d = `M${p[0][0]},${p[0][1]}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+    d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)},${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)},${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0]},${c[1]}`;
+  }
+  return d;
+}
 function placeCamps() {
   const art = artMap(); $('#map').classList.toggle('art', art);
   if (art && !$('#mapArt').getAttribute('href')) $('#mapArt').setAttribute('href', MAP_ART);
@@ -123,7 +132,9 @@ const PIN_SHIFT_PHONE = { a1: 22 }; // A1 sits at the left edge of the cropped m
 function renderCamps() {
   placeCamps();
   const s = S();
-  $('#walked').innerHTML = SEGMENTS.map((d, i) => i < s.unlocked && (!TEACHER || ro()) ? `<path d="${d}"/>` : '').join('');
+  const showWalk = s.unlocked > 0 && (!TEACHER || ro());
+  $('#walked').innerHTML = !showWalk ? '' : artMap() ? `<path d="${smoothPath(ART_TRAIL.slice(0, ART_TRAIL_AT[s.unlocked] + 1))}"/>`
+    : SEGMENTS.map((d, i) => i < s.unlocked ? `<path d="${d}"/>` : '').join('');
   const g = $('#camps'); g.innerHTML = '';
   const labels = [];
   LEVELS.forEach(l => {

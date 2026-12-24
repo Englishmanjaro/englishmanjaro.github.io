@@ -67,8 +67,9 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,4.4vw,44px)
 .flagpole{stroke:var(--trail);stroke-width:2.5}
 .flag{fill:var(--accent)}
 #map .map-art{display:none}
-@media (min-width:641px){#map.art .map-art{display:inline}#map.art .ridge-back,#map.art .ridge,#map.art .ridge-shade,#map.art .snow,#map.art .trail,#map.art .walked,#map.art .flagpole,#map.art .flag{display:none}
-  #map.art .camp .base{stroke:#fff;stroke-width:3}#map.art .camp .ring-bg{stroke:rgba(255,255,255,.85)}#map.art .camp .lab rect{opacity:.96}}
+@media (min-width:641px){#map.art .map-art{display:inline}#map.art .ridge-back,#map.art .ridge,#map.art .ridge-shade,#map.art .snow,#map.art .trail,#map.art .flagpole,#map.art .flag{display:none}
+  #map.art .camp .base{stroke:#fff;stroke-width:3}#map.art .camp .ring-bg{stroke:rgba(255,255,255,.85)}#map.art .camp .lab rect{opacity:.96}
+  #map.art .walked path{stroke-width:5;stroke-dasharray:none;opacity:.9;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9))}}
 .camp{cursor:pointer}
 .camp .base{fill:var(--surface);stroke:var(--line);stroke-width:2}
 .camp .ring-bg{fill:none;stroke:var(--line);stroke-width:5}

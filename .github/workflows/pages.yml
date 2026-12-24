@@ -42,10 +42,6 @@ jobs:
         run: |
           mkdir -p _site/verbs
           cp -r static/verbs/. _site/verbs/
-      - name: Add the trial page with the painted mountain (teacher only, not linked anywhere)
-        run: |
-          mkdir -p _site/mountain-preview
-          cp -r static/mountain-preview/. _site/mountain-preview/
       - name: Check that no teacher build slipped in
         run: |
           grep -q "const TEACHER = false;" _site/index.html
