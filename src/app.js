@@ -108,7 +108,13 @@ let current = null;
 const ART_POS = { a1: [331, 517, [42, 0, 'start']], a2: [661, 409, [-42, 0, 'end']], b1: [405, 323, [-42, 0, 'end']],
   b2: [631, 228, [42, 0, 'start']], c1: [493, 166, [-42, 0, 'end']], c2: [527, 68, [42, 2, 'start']] };
 LEVELS.forEach(l => { l.home = [l.x, l.y, l.lab]; });
-const artMap = () => typeof MAP_ART !== 'undefined' && !PHONE.matches;
+// Phone: camps on the trail of the tall painted mountain (map units: picture px × 610/941, sky above y=400 cropped).
+const ART_POS_PHONE = { a1: [367, 761, [40, 0, 'start']], a2: [103, 657, [40, 6, 'start']], b1: [494, 527, [-40, 0, 'end']],
+  b2: [199, 405, [40, 0, 'start']], c1: [437, 291, [-40, 0, 'end']], c2: [295, 201, [40, -4, 'start']] };
+const artMap = () => PHONE.matches ? typeof MAP_ART_PHONE !== 'undefined' : typeof MAP_ART !== 'undefined';
+const artPhone = () => PHONE.matches && artMap();
+const ART = () => artPhone() ? { pos: ART_POS_PHONE, trail: ART_TRAIL_PHONE, at: ART_TRAIL_AT_PHONE, img: MAP_ART_PHONE, box: [610, 825] }
+  : { pos: ART_POS, trail: ART_TRAIL, at: ART_TRAIL_AT, img: MAP_ART, box: [1000, 560] };
 // a soft line through the points (Catmull-Rom turned into Bézier curves)
 function smoothPath(p) {
   let d = `M${p[0][0]},${p[0][1]}`;
@@ -120,20 +126,24 @@ function smoothPath(p) {
 }
 function placeCamps() {
   const art = artMap(); $('#map').classList.toggle('art', art);
-  if (art && !$('#mapArt').getAttribute('href')) $('#mapArt').setAttribute('href', MAP_ART);
-  LEVELS.forEach(l => { [l.x, l.y, l.lab] = art ? ART_POS[l.id] : l.home; });
+  if (art) {
+    const a = ART(), im = $('#mapArt');
+    if (im.getAttribute('href') !== a.img) { im.setAttribute('href', a.img); im.setAttribute('width', a.box[0]); im.setAttribute('height', a.box[1]); }
+  }
+  LEVELS.forEach(l => { [l.x, l.y, l.lab] = art ? ART().pos[l.id] : l.home; });
 }
 
 // Phone layout of camp labels: bigger text needs its own places so labels never overlap.
 const LAB_PHONE = { a1: [42, 14, 'start'], a2: [-42, 0, 'end'], b1: [42, 0, 'start'], b2: [-42, 0, 'end'], c1: [-42, 0, 'end'], c2: [42, 4, 'start'] };
 // …and the «… здесь» pin goes above or below the camp, wherever no label stands.
 const PIN_ABOVE_PHONE = { a1: true, b1: true, c1: true };
+const PIN_ABOVE_ART_PHONE = { a2: true, b2: true, c2: true };
 const PIN_SHIFT_PHONE = { a1: 22 }; // A1 sits at the left edge of the cropped map: move its pin right
 function renderCamps() {
   placeCamps();
   const s = S();
   const showWalk = s.unlocked > 0 && (!TEACHER || ro());
-  $('#walked').innerHTML = !showWalk ? '' : artMap() ? `<path d="${smoothPath(ART_TRAIL.slice(0, ART_TRAIL_AT[s.unlocked] + 1))}"/>`
+  $('#walked').innerHTML = !showWalk ? '' : artMap() ? `<path d="${smoothPath(ART().trail.slice(0, ART().at[s.unlocked] + 1))}"/>`
     : SEGMENTS.map((d, i) => i < s.unlocked ? `<path d="${d}"/>` : '').join('');
   const g = $('#camps'); g.innerHTML = '';
   const labels = [];
@@ -148,7 +158,7 @@ function renderCamps() {
       ? `<g class="campflag ${st}"><line x1="${l.x + 16}" y1="${l.y - 18}" x2="${l.x + 16}" y2="${l.y - 50}"/><polygon points="${l.x + 16},${l.y - 50} ${l.x + 40},${l.y - 43} ${l.x + 16},${l.y - 36}"/></g>` : '';
     const lock = st === 'locked'
       ? `<g class="lock"><rect x="${l.x - 8}" y="${l.y - 3}" width="16" height="12" rx="2"/><path d="M${l.x - 5} ${l.y - 3} v-4 a5 5 0 0 1 10 0 v4" /></g>` : '';
-    const phone = PHONE.matches, [dx, dy, anchor] = phone ? LAB_PHONE[l.id] : l.lab, lx = l.x + dx, ly = l.y + dy;
+    const phone = PHONE.matches, [dx, dy, anchor] = phone && !artPhone() ? LAB_PHONE[l.id] : l.lab, lx = l.x + dx, ly = l.y + dy;
     el.innerHTML = `<circle class="ring-bg" cx="${l.x}" cy="${l.y}" r="30"/>
       ${st === 'locked' ? '' : `<circle class="ring" cx="${l.x}" cy="${l.y}" r="30" stroke="${bandColor(l.band)}" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p)}" transform="rotate(-90 ${l.x} ${l.y})" style="opacity:${p ? 1 : 0}"/>`}
       <circle class="base" cx="${l.x}" cy="${l.y}" r="24"/>
@@ -168,10 +178,10 @@ function renderCamps() {
   if (PHONE.matches && label.length > 11) label = ro() ? 'здесь' : 'Вы здесь'; // long names don't fit the phone map
   const c = LEVELS[s.unlocked];
   const w = Math.max(70, label.length * 7.6 + 22);
-  const up = PHONE.matches ? PIN_ABOVE_PHONE[c.id] : artMap() ? c.id === 'c2' || c.id === 'a1' : c.id === 'b1'; // on desktop B1's pin would touch the A1 label
-  const sh = up ? (PIN_SHIFT_PHONE[c.id] || 0) : 0;
+  const up = artPhone() ? PIN_ABOVE_ART_PHONE[c.id] : PHONE.matches ? PIN_ABOVE_PHONE[c.id] : artMap() ? c.id === 'c2' || c.id === 'a1' : c.id === 'b1'; // on desktop B1's pin would touch the A1 label
+  const sh = up && !artPhone() ? (PIN_SHIFT_PHONE[c.id] || 0) : 0;
   const k = PHONE.matches ? 1.4 : 1;
-  const at = up ? `translate(${c.x + sh * k},${c.y - (PHONE.matches ? 44 : 38)}) scale(${k})` : `translate(${c.x},${Math.min(c.y + 42, 534)})${PHONE.matches ? ' scale(1.4)' : ''}`;
+  const at = up ? `translate(${c.x + sh * k},${c.y - (PHONE.matches ? 44 : 38)}) scale(${k})` : `translate(${c.x},${Math.min(c.y + 42, artPhone() ? 790 : 534)})${PHONE.matches ? ' scale(1.4)' : ''}`;
   $('#climber').innerHTML = `<g transform="${at}">
     ${up ? `<polygon points="${-sh - 7},0 ${-sh + 7},0 ${-sh},8" class="pin"/><rect x="${-w / 2}" y="-24" width="${w}" height="24" rx="12" class="pin"/>
     <text x="0" y="-7.5" text-anchor="middle">${esc(label)}</text>`
@@ -309,7 +319,7 @@ function meetGuide(l) {
 
 /* ── Map sizing: on a phone the mountain is cropped to the camps, so it is taller and its labels readable ── */
 const PHONE = matchMedia('(max-width:640px)');
-function fitMapBox() { $('#map').setAttribute('viewBox', PHONE.matches ? '125 -40 610 600' : '0 0 1000 560'); }
+function fitMapBox() { $('#map').setAttribute('viewBox', artPhone() ? '0 0 610 825' : PHONE.matches ? '125 -40 610 600' : '0 0 1000 560'); }
 PHONE.addEventListener?.('change', () => { fitMapBox(); renderCamps(); });
 function campClick(id) {
   select(id);
@@ -558,7 +568,7 @@ function openCave(l) {
   const c = caveOf(l), s = S(), chest = !!s.vocab[l.id], vt = s.vt[l.id], words = vocabSize(l);
   openSheet(`<div class="lantern-in" aria-hidden="true"></div>
     <div class="crumb">Лагерь ${l.code} · ${l.camp}</div>
-    <div class="cave-top"><span class="lantern" aria-hidden="true">${LANTERN_SVG}</span>
+    <div class="cave-top"><span class="lantern" aria-hidden="true">${CAVE_ICON}</span>
       <div><h3 id="sheetTitle">Пещера ${l.code}</h3>
       <p class="cave-lead">В каждой пещере лежат сокровища: слова, идиомы и устойчивые выражения.</p></div></div>
     <h4>Сокровища: темы слов</h4>

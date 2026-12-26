@@ -67,7 +67,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,4.4vw,44px)
 .flagpole{stroke:var(--trail);stroke-width:2.5}
 .flag{fill:var(--accent)}
 #map .map-art{display:none}
-@media (min-width:641px){#map.art .map-art{display:inline}#map.art .ridge-back,#map.art .ridge,#map.art .ridge-shade,#map.art .snow,#map.art .trail,#map.art .flagpole,#map.art .flag{display:none}
+@media all{#map.art .map-art{display:inline}#map.art .ridge-back,#map.art .ridge,#map.art .ridge-shade,#map.art .snow,#map.art .trail,#map.art .flagpole,#map.art .flag{display:none}
   #map.art .camp .base{stroke:#fff;stroke-width:3}#map.art .camp .ring-bg{stroke:rgba(255,255,255,.85)}#map.art .camp .lab rect{opacity:.96}
   #map.art .walked path{stroke-width:5;stroke-dasharray:none;opacity:.9;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9))}}
 .camp{cursor:pointer}
@@ -421,35 +421,35 @@ body.map-mini .topics{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .cave-card .btn{grid-column:1/-1;justify-self:start;margin-top:6px}
 .cave-card .btn.ghost{background:transparent;color:#E5ECF4;border-color:#4A5D78}
 
-/* ── Cave sheet: dark, lit by a lantern ── */
-.sheet.cave{--surface:#121B27;--bg:#1B2737;--ink:#E5ECF4;--muted:#9FB0C4;--line:#2E3F56;--accent:#F2B245;--accent-ink:#2A1A00;--accent-soft:#3A2B12;
-  background:radial-gradient(90% 60% at 50% 0%,rgba(242,178,69,.16),transparent 70%),#0F1722;color:var(--ink);max-width:900px;color-scheme:dark}
+/* ── Cave sheet: light stone, like the sky and snow of the mountain (chosen by the teacher, 2026-12-26) ── */
+.sheet.cave{--surface:#FFFFFF;--bg:#E9EFF5;--ink:#14233A;--muted:#566880;--line:#B4C3D3;--accent:#E0951C;--accent-ink:#3A2600;--accent-soft:#FBEBD0;
+  background:radial-gradient(90% 60% at 50% 0%,rgba(224,164,28,.16),transparent 70%),#DCE7F1;color:var(--ink);max-width:900px;color-scheme:light}
 @property --r{syntax:'<length>';inherits:false;initial-value:0px}
 .lantern-in{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;
-  background:radial-gradient(circle at 60px 90px,transparent var(--r),#04070B calc(var(--r) + 120px));animation:lantern 1.6s ease-out .15s forwards}
+  background:radial-gradient(circle at 60px 90px,transparent var(--r),#F4F8FC calc(var(--r) + 120px));animation:lantern 1.6s ease-out .15s forwards}
 @keyframes lantern{to{--r:1400px;opacity:0}}
-.cave-top{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;margin-top:6px}
-.lantern svg{width:48px;height:64px}
+.cave-top{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin-top:6px}
+.lantern svg{width:48px;height:64px}.lantern .cave-pic{display:block;width:96px;height:72px;object-fit:contain}
 .lantern .lh{stroke:#8A97A8;stroke-width:3}.lantern .lf{fill:#4A5568}.lantern .lg{fill:rgba(255,214,107,.22);stroke:#8A97A8;stroke-width:2}
 .lantern .flame{fill:#FFC94A;filter:drop-shadow(0 0 8px #FFB020);animation:flicker 2.4s ease-in-out infinite}
 @keyframes flicker{0%,100%{transform:scale(1)}40%{transform:scale(.92,1.06)}70%{transform:scale(1.05,.95)}}
 .lantern .flame{transform-box:fill-box;transform-origin:50% 100%}
 .gems{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.gems li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#18222F;border:1px solid var(--line);font-size:15px}
+.gems li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#FFFFFF;border:1px solid var(--line);font-size:15px}
 .gems li::before{content:"";flex:none;width:12px;height:12px;transform:rotate(45deg);border-radius:2px;background:linear-gradient(135deg,#9BE3F2,#3C9AB4)}
 .gems li:nth-child(3n+2)::before{background:linear-gradient(135deg,#FFE08A,#E0A41C)}
 .gems li:nth-child(3n)::before{background:linear-gradient(135deg,#F5B3C8,#C2577B)}
 .expr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 16px}
 .expr li{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px dashed var(--line)}
 .expr b{font-weight:600}.expr span{color:var(--muted);font-size:14px}
-.platform{margin:20px 0 0;padding:14px 16px;border-radius:12px;background:#1E2A1F;border:1px solid #3B6B47;font-size:15px;line-height:1.5}
-.chest-box{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;margin-top:20px;padding:16px;border-radius:12px;background:#18222F;border:1.5px solid #4A3B1C}
+.platform{margin:20px 0 0;padding:14px 16px;border-radius:12px;background:#E3F1E8;border:1px solid #3B9567;font-size:15px;line-height:1.5}
+.chest-box{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;margin-top:20px;padding:16px;border-radius:12px;background:#FFFFFF;border:1.5px solid #E0A41C}
 .chest-box.won{border-color:var(--gold)}
 .chest-box .chest{width:140px;height:124px}
 .chest-box h4{margin:0 0 6px}
 .chest-box p{margin:0 0 10px}
 .chest-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.sheet.cave .codeform input{background:#0F1722}
+.sheet.cave .codeform input{background:#FFFFFF;color:#14233A;border-color:#B4C3D3}
 @media (max-width:640px){.chest-box{grid-template-columns:1fr}.chest-box .chest-art{justify-self:center}.cave-card{grid-template-columns:1fr}.cave-card .cave-art{display:none}}
 @media (prefers-reduced-motion:reduce){.lantern-in{display:none}.lantern .flame,.chest-open .chest .lid,.chest-open .chest .coins,.chest-open .chest .glow{animation:none}}
 
