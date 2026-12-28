@@ -8,7 +8,7 @@ const STEPS = {
        ['Вещи и количество', 'a2-count a2-zeroart a2-somebody a2-objpr'], ['Сравниваем и описываем', 'a2-comp a2-tooenough a2-intens a2-adv'],
        ['Планы и правила', 'a2-goingto a2-will a2-must a2-should'], ['Мой опыт', 'a2-ppintro a2-ppjust']],
   b1: [['Опыт и прошлое', 'b1-ppps b1-ppc b1-pastperf b1-usedto'], ['Будущее и условия', 'b1-future b1-timecl b1-1cond b1-2cond'],
-       ['Модальные глаголы', 'b1-modals b1-modposs b1-qtags'], ['Слова и формы', 'b1-quant b1-edings b1-sosuch b1-gerinf'],
+       ['Модальные глаголы', 'b1-modals b1-modposs b1-qtags'], ['Слова и формы', 'b1-quant b1-geoart b1-edings b1-sosuch b1-gerinf'],
        ['Сложные предложения', 'b1-rel b1-passive b1-reported']],
   b2: [['Времена глубже', 'b2-narr b2-ppsvsc b2-future b2-usedto'], ['Если бы и наверное', 'b2-3cond b2-wish b2-deduction b2-likely'],
        ['Пассив и пересказ', 'b2-passive b2-causative b2-reported b2-whether'], ['Строим предложение', 'b2-nondef b2-contrast b2-purpose b2-compadv'],

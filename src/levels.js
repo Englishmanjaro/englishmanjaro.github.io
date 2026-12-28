@@ -731,16 +731,8 @@ const LEVELS = [
      {p:'Are you used to ___ (wake) up early?',gap:['waking'],w:'После <i>be used to</i> — V-ing.'},
      {p:'I’ll never ___ to this cold weather.',o:['get used','used','be use'],a:0,w:'<i>get used to</i> + существительное.'}
     ]},
-   {id:'b2-articles',t:'Articles: advanced',d:'Артикли с географией, учреждениями, абстракциями',
-    rule:`<p>На A1 мы разобрали основу: <i>a / an</i> — «какой-то, один из», <i>the</i> — «тот самый», без артикля — «вообще». На B2 добавляются случаи, где артикль зависит от <b>типа названия</b> или от <b>смысла</b> слова. Их проще всего запомнить группами.</p>
-<h5>География</h5>
-<div class="tbl"><table><tr><th>Без артикля</th><th>С the</th></tr>
-<tr><td>континенты, большинство стран, города: <i>Europe, France, Paris</i></td><td>страны со словами <i>States, Kingdom, Republic, Emirates</i> и во мн. ч.: <i>the USA, the UK, the Czech Republic, the Netherlands, the Philippines</i></td></tr>
-<tr><td>отдельные горы: <i>Everest, Mount Elbrus</i></td><td>горные цепи: <i>the Alps, the Urals, the Himalayas</i></td></tr>
-<tr><td>отдельные острова: <i>Sicily, Cyprus</i></td><td>группы островов: <i>the Canaries, the Maldives</i></td></tr>
-<tr><td>озёра: <i>Lake Baikal, Lake Geneva</i></td><td>реки, моря, океаны, каналы: <i>the Volga, the Black Sea, the Pacific, the Suez Canal</i></td></tr>
-<tr><td>улицы, площади, парки: <i>Oxford Street, Red Square, Hyde Park</i></td><td>пустыни, полюса, регионы: <i>the Sahara, the North Pole, the Middle East</i></td></tr></table></div>
-<p>Названия с <b>of</b> обычно с <i>the</i>: <i>the Gulf of Mexico, the Isle of Wight, the Tower of London</i>.</p>
+   {id:'b2-articles',t:'Articles: advanced',d:'Артикли с учреждениями, обобщениями, названиями',
+    rule:`<p>На A1 мы разобрали основу: <i>a / an</i> — «какой-то, один из», <i>the</i> — «тот самый», без артикля — «вообще». На B1 — артикли с географическими названиями. На B2 добавляются случаи, где артикль зависит от <b>смысла</b> слова или от <b>типа названия</b>. Их проще всего запомнить группами.</p>
 <h5>Учреждения: по назначению или здание</h5>
 <p><i>school, university, hospital, prison, church, court</i> — <b>без артикля</b>, когда человек там по прямому назначению: учится, лечится, отбывает срок, молится. С <b>the</b> — когда речь о здании или конкретном месте.</p>
 <ul>
@@ -764,13 +756,12 @@ const LEVELS = [
 <li>транспорт с <b>by</b> — без артикля: <i>by bus, by car, by train</i>, а также <i>on foot</i>; но <i>in <b>my</b> car, on <b>the</b> 8.15 train</i>.</li>
 </ul>
 <div class="note"><p><b>Главный вопрос:</b> говорим о <b>функции или явлении вообще</b> — артикля нет; о <b>конкретном</b> месте, предмете, группе — <i>the</i>.</p></div>`,
-    ex:[['Money doesn’t buy happiness.','Абстракции в общем смысле — без артикля.'],['We climbed Mount Elbrus and swam in the Black Sea.','Гора — без, море — с the.'],['He’s in hospital. / I went to the hospital to visit him.','Лечится — без; пришла как посетитель — the.'],['The government should do more to help the poor.','the + прилагательное — группа людей.'],['We stayed at the Ritz and went to work by taxi.','Гостиница — с the; by + транспорт — без артикля.']],
+    ex:[['Money doesn’t buy happiness.','Абстракции в общем смысле — без артикля.'],['We had lunch and then went to the Bolshoi.','Приём пищи — без артикля, театр — с the.'],['He’s in hospital. / I went to the hospital to visit him.','Лечится — без; пришла как посетитель — the.'],['The government should do more to help the poor.','the + прилагательное — группа людей.'],['We stayed at the Ritz and went to work by taxi.','Гостиница — с the; by + транспорт — без артикля.']],
     q:[
-     {p:'___ Volga is the longest river in Europe.',o:['The','—','A'],a:0,w:'Реки — с <i>the</i>.'},
      {p:'I’m really interested in ___ history.',o:['—','the','a'],a:0,w:'В общем смысле — без артикля.'},
      {p:'My grandmother is in ___ hospital. She broke her leg.',o:['—','the','a'],a:0,w:'Лечится, то есть по назначению — без артикля.'},
-     {p:'Which is correct?',o:['I’ve never been to the USA.','I’ve never been to USA.'],a:0,w:'<i>The</i> USA — из-за слова States.'},
-     {p:'We spent a week skiing in ___ Alps.',o:['the','—','a'],a:0,w:'Горные цепи — с <i>the</i>.'},
+     {p:'Let’s meet outside ___ Bolshoi Theatre.',o:['the','—','a'],a:0,w:'Театры — с <i>the</i>.'},
+     {p:'We had ___ lunch in a small café.',o:['—','the','a'],a:0,w:'Приём пищи в общем смысле — без артикля.'},
      {p:'Life is often hard for ___ unemployed.',o:['the','—','an'],a:0,w:'<i>the</i> + прилагательное — группа людей.'},
      {p:'I usually go to work by ___ (bus).',gap:['bus'],w:'<i>by</i> + транспорт — без артикля.'}
     ]},

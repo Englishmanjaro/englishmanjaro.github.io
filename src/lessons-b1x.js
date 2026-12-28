@@ -30,6 +30,33 @@ const B1_LESSONS_X = {
    { p: '— When ___ back? — I don’t know yet.', o: ['will you be', 'are you', 'you will be'], a: 0, w: 'Это обычный вопрос, а не придаточное времени, поэтому <i>will</i> нужен.' }
   ]
  },
+ 'b1-geoart': {
+  rule: `<p>С географическими названиями артикль зависит от того, <b>что это за место</b>. Логика простая: <b>одиночное</b> место (одна гора, один остров, одно озеро, город) — обычно без артикля; <b>группа, цепь, водный поток или «название-описание»</b> (горы, острова, реки, моря, страны со словом States) — с <i>the</i>.</p>
+<span class="formula">одно место — без артикля · цепь, группа, вода — the</span>
+<h5>Без артикля и с the</h5>
+<div class="tbl"><table><tr><th>Без артикля</th><th>С the</th></tr>
+<tr><td>континенты, большинство стран, города: <i>Europe, Asia, France, Russia, Paris</i></td><td>страны со словами <i>States, Kingdom, Republic, Emirates</i> и во мн. ч.: <i>the USA, the UK, the Czech Republic, the UAE, the Netherlands, the Philippines</i></td></tr>
+<tr><td>отдельные горы: <i>Everest, Mount Elbrus, Kilimanjaro</i></td><td>горные цепи: <i>the Alps, the Urals, the Himalayas, the Caucasus</i></td></tr>
+<tr><td>отдельные острова: <i>Sicily, Cyprus, Bali</i></td><td>группы островов: <i>the Canaries, the Maldives, the Kuril Islands</i></td></tr>
+<tr><td>озёра: <i>Lake Baikal, Lake Geneva</i></td><td>реки, моря, океаны, каналы: <i>the Volga, the Thames, the Black Sea, the Pacific (Ocean), the Suez Canal</i></td></tr>
+<tr><td>улицы, площади, парки: <i>Oxford Street, Red Square, Hyde Park</i></td><td>пустыни, полюса, регионы: <i>the Sahara, the North Pole, the Arctic, the Middle East</i></td></tr></table></div>
+<h5>Ещё три подсказки</h5>
+<ul>
+<li>Названия с <b>of</b> — с <i>the</i>: <i>the Gulf of Mexico, the Isle of Wight, the Republic of Korea</i>.</li>
+<li><b>Части света и страны</b>: <i>in <b>the</b> north of Russia, in <b>the</b> south</i>, но с прилагательным без артикля: <i>in northern Russia, in western Europe</i>.</li>
+<li>Слово <b>Lake / Mount</b> впереди — артикля нет: <i>Lake Baikal, Mount Everest</i>. Слово <b>River / Sea / Ocean</b> — the остаётся: <i>the River Volga, the Black Sea</i>.</li>
+</ul>
+<div class="note"><p><b>Частая ошибка:</b> <s>the Russia</s>, <s>the Moscow</s>, <s>the Lake Baikal</s> — тут артикль не нужен. А <s>USA</s> и <s>Alps</s> без the звучат неправильно: <i>the USA, the Alps</i>.</p></div>`,
+  ex: [['We spent our holiday in the Alps.', 'Мы провели отпуск в Альпах.'], ['Lake Baikal is the deepest lake in the world.', 'Байкал — самое глубокое озеро в мире.'], ['My cousin lives in the USA, in New York.', 'Мой двоюродный брат живёт в США, в Нью-Йорке.'], ['The Volga flows into the Caspian Sea.', 'Волга впадает в Каспийское море.'], ['They climbed Mount Elbrus last summer.', 'Прошлым летом они поднялись на Эльбрус.']],
+  q: [
+   { p: '___ Volga is the longest river in Europe.', o: ['The', '—', 'A'], a: 0, w: 'Реки — с <i>the</i>.' },
+   { p: 'Have you ever been to ___ Italy?', o: ['—', 'the', 'an'], a: 0, w: 'Большинство стран — без артикля.' },
+   { p: 'I’ve never been to ___ USA.', o: ['the', '—', 'a'], a: 0, w: '<i>The</i> USA — из-за слова States.' },
+   { p: 'We went skiing in ___ Alps.', o: ['the', '—', 'a'], a: 0, w: 'Горные цепи — с <i>the</i>.' },
+   { p: '___ Lake Baikal is in Siberia.', o: ['—', 'The', 'A'], a: 0, w: 'Слово <i>Lake</i> впереди — без артикля.' },
+   { p: 'They spent a week on ___ Maldives.', gap: ['the'], w: 'Группа островов — с <i>the</i>.' }
+  ]
+ },
  'b1-quant': {
   rule: `<p><b>Слова количества</b> показывают, сколько чего-то есть. В этой теме — <i>a few / a little, few / little</i> и слова для пары: <i>both, either, neither</i>.</p>
 <h5>A few / a little и few / little</h5>
@@ -198,6 +225,7 @@ const u = LEVELS.find(l => l.id === 'b1').topics.find(t => t.id === 'b1-usedto')
 u.ex.push(['When I was a student, I would read until three in the morning.', 'Когда я был студентом, я, бывало, читал до трёх ночи.']);
 
 PASSES.b1.push(
+  {k:'c',t:'b1-geoart',p:'We spent our holiday in ___ Alps.',o:['the','—','an'],a:0,w:'Горные цепи — с <i>the</i>.'},
   {k:'e',t:'b1-timecl',parts:['I’ll text you','as soon as','I will land','in Rome.'],a:2,fix:'I land',w:'После <i>as soon as</i> — Present Simple, без <i>will</i>.'},
   {k:'c',t:'b1-quant',p:'Hurry up! We have very ___ time.',o:['little','few','a few'],a:0,w:'Мало, неисчисляемое — <i>little</i>.'},
   {k:'t',t:'b1-modposs',ru:'Возможно, она не знает об этом.',o:['She might not know about it.','She mightn’t to know about it.','She doesn’t might know about it.'],a:0,w:'<i>Might not</i> + глагол без <i>to</i>.'},

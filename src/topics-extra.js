@@ -27,6 +27,7 @@ const EXTRA_TOPICS = [
  ['b1', 'b1-gerinf', { id: 'b1-edings', t: '-ed / -ing adjectives', d: 'bored или boring, interested или interesting' }],
  ['b1', 'b1-edings', { id: 'b1-sosuch', t: 'So / such / too / enough', d: 'Усиление: so tired, such a good day' }],
  ['b1', 'b1-rel', { id: 'b1-quant', t: 'Quantifiers', d: 'a few / a little, few / little, both, either, neither' }],
+ ['b1', 'b1-quant', { id: 'b1-geoart', t: 'Articles with place names', d: 'Артикли с географией: the Volga, the Alps, но Lake Baikal, Everest' }],
  ['b1', 'b1-reported', { id: 'b1-qtags', t: 'Question tags', d: 'It’s cold, isn’t it? You don’t smoke, do you?' }],
  // B2
  ['b2', 'b2-future', { id: 'b2-ppsvsc', t: 'Present Perfect Simple vs Continuous', d: 'I’ve read / I’ve been reading: результат или процесс' }],

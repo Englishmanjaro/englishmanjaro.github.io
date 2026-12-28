@@ -51,7 +51,7 @@ PASSES.b2.push(
   {k:'t',t:'b2-future',ru:'К утру я уже закончу отчёт.',o:['I’ll have finished the report by the morning.','I’ll be finishing the report till the morning.','I finish the report by the morning.'],a:0,w:'К моменту — Future Perfect.'},
   {k:'c',t:'b2-narr',p:'When we got to the cinema, the film ___.',o:['had already started','already started','has already started'],a:0,w:'Случилось раньше — Past Perfect.'},
   {k:'c',t:'b2-usedto',p:'Living in a big city was hard at first, but I ___ it.',o:['got used to','used to','was use to'],a:0,w:'Процесс привыкания — <i>get used to</i>.'},
-  {k:'c',t:'b2-articles',p:'We spent our holiday in ___ Alps.',o:['the','—','an'],a:0,w:'Горные цепи — с <i>the</i>.'},
+  {k:'c',t:'b2-articles',p:'The kids are at ___ school until three.',o:['—','the','a'],a:0,w:'Учатся, то есть по назначению — без артикля.'},
   {k:'e',t:'b2-contrast',parts:['Despite of','the rain,','we','went out.'],a:0,fix:'Despite',w:'<i>despite</i> без <i>of</i>.'},
   {k:'c',t:'b2-causative',p:'My parents didn’t let me ___ out late.',o:['stay','to stay','staying'],a:0,w:'<i>let</i> + V без <i>to</i>.'}
 );
