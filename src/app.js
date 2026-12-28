@@ -333,7 +333,7 @@ function openTopic(id) {
   const l = t.level;
   let body = '';
   if (t.rule) {
-    body += `<h4>Правило</h4><div class="rule">${t.rule}</div>`;
+    body += `<h4>Правило</h4><div class="rule">${typeof VISUALS !== 'undefined' && VISUALS[id] || ''}${t.rule}</div>`;
     body += `<h4>Примеры</h4><ul class="examples">${t.ex.map(e => `<li><span class="en">${e[0]}</span><span class="ru">${e[1]}</span></li>`).join('')}</ul>`;
     body += `<h4>Проверь себя</h4><div id="quiz">${t.q.map((q, i) => `<div class="q" data-i="${i}">
         <div class="p">${i + 1}. ${blankify(q.p)}</div>
