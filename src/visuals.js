@@ -40,7 +40,104 @@ const VZ_ZERO = `<section class="vz vz-zero"><div class="vz-head"><b>zero</b><sp
 const VZ_STORY = `<div class="vz-story"><div class="lbl">Одна кошка — два артикля</div>
   <div class="st">${vzPic('sketch')}<p>I saw <em class="ea">a</em> cat in the garden.<small>Впервые: какая-то кошка</small></p></div>
   <div class="st">${vzPic('blackcat', '★')}<p><em class="et">The</em> cat was black.<small>Второй раз: та самая кошка</small></p></div></div>`;
+// To be: pure blocks, no photos (icons drawn in code).
+const VZ_TOBE = `<div class="vz-wrap tb">
+
+  <!-- 1. what it is -->
+  <section class="vz vz-a hero">
+    <div class="vz-head"><b>to be</b><span>быть · находиться · являться</span></div>
+    <div class="hero-in">
+      <div class="ru-en">
+        <div class="lang"><span class="flag">RU</span><p>Я <span class="gap">—</span> студент.</p><small>глагол пропускаем</small></div>
+        <div class="arrow">→</div>
+        <div class="lang"><span class="flag">EN</span><p>I <em>am</em> a student.</p><small>глагол обязателен</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. three forms -->
+  <div class="forms">
+    <section class="form f-am">
+      <div class="who"><span>I</span></div>
+      <div class="big">am</div>
+      <div class="row"><b>I’m</b><s>сокращение</s></div>
+      <div class="row neg"><b>I’m not</b><s>отрицание</s></div>
+    </section>
+    <section class="form f-is">
+      <div class="who"><span>he</span><span>she</span><span>it</span></div>
+      <div class="big">is</div>
+      <div class="row"><b>he’s · she’s · it’s</b><s>сокращение</s></div>
+      <div class="row neg"><b>isn’t</b><s>отрицание</s></div>
+    </section>
+    <section class="form f-are">
+      <div class="who"><span>you</span><span>we</span><span>they</span></div>
+      <div class="big">are</div>
+      <div class="row"><b>you’re · we’re · they’re</b><s>сокращение</s></div>
+      <div class="row neg"><b>aren’t</b><s>отрицание</s></div>
+    </section>
+  </div>
+
+  <!-- 3. when -->
+  <section class="vz vz-blue">
+    <div class="vz-head"><b>Когда</b><span>шесть случаев</span></div>
+    <ul class="uses">
+      <li><span class="ic"><svg viewBox="0 0 64 64"><defs><linearGradient id="g1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A7A"/><stop offset="1" stop-color="#E8554F"/></linearGradient></defs><ellipse cx="32" cy="58" rx="17" ry="3.5" fill="#14233A" opacity=".13"/>
+<g class="bob"><path d="M27 6h10v9H27z" fill="#B9C6D6" stroke="#6B7F99" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="8" y="12" width="48" height="40" rx="9" fill="url(#g1a)" stroke="#A8322F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="32" y="25" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="8.5" fill="#fff">HELLO</text>
+<rect x="13" y="29" width="38" height="18" rx="5" fill="#fff"/><path d="M19 41c2-6 4-6 5 0s3-7 5-2 3-5 5-1 3-3 5-1 3 1 6-1" fill="none" stroke="#2D6FB5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 19c0-2 1-3 3-3h10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></g></svg></span><h6>Кто, имя, профессия</h6><p><em>I’m</em> Anna. <em>He’s</em> a doctor.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 64 64"><defs><radialGradient id="g2a" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#A9E4FF"/><stop offset="1" stop-color="#3E9BDD"/></radialGradient><clipPath id="g2c"><circle cx="32" cy="29" r="21"/></clipPath></defs><ellipse cx="32" cy="58" rx="17" ry="3.5" fill="#14233A" opacity=".13"/>
+<g class="bob"><circle cx="32" cy="29" r="21" fill="url(#g2a)"/><g clip-path="url(#g2c)" fill="#7CCB6B"><path d="M14 16c6-4 12-3 15 1s-2 6-1 10 6 3 5 8-7 9-11 8-4-7-8-10-4-12 0-17z"/><path d="M40 12c5 0 12 4 14 10s-3 6-6 4-3-5-7-6-4-8-1-8z"/><path d="M42 36c4-2 9 0 9 4s-5 9-8 8-4-10-1-12z"/></g>
+<g clip-path="url(#g2c)" fill="#5DB356" opacity=".7"><path d="M20 30c3 1 5 3 5 6s-3 5-5 4z"/></g>
+<circle cx="32" cy="29" r="21" fill="none" stroke="#1F6FAE" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 20c3-6 8-9 13-10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></g></svg></span><h6>Откуда</h6><p><em>We’re</em> from Russia.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 64 64"><defs><linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FA6"/><stop offset="1" stop-color="#E0456B"/></linearGradient><linearGradient id="g3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9EFB0"/><stop offset="1" stop-color="#8FD08A"/></linearGradient></defs>
+<path d="M6 42l16-5 20 6 16-5v16l-16 5-20-6-16 5z" fill="url(#g3b)" stroke="#4E9A57" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 37v16M42 43v16" stroke="#4E9A57" stroke-width="1.6" opacity=".6"/><path d="M10 50c6-4 10 2 16-1s8 3 14 2 10-5 14-3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+<g class="bob"><path d="M32 46S17 31 17 20a15 15 0 0 1 30 0c0 11-15 26-15 26z" fill="url(#g3a)" stroke="#A82A4C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="20" r="6" fill="#fff"/><path d="M23 15c1-4 4-6 7-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".65"/></g></svg></span><h6>Где находится</h6><p>The keys <em>are</em> on the table.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 64 64"><defs><radialGradient id="g4a" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFE98A"/><stop offset="1" stop-color="#FFB93B"/></radialGradient></defs><ellipse cx="32" cy="58" rx="17" ry="3.5" fill="#14233A" opacity=".13"/>
+<g class="bob"><circle cx="32" cy="30" r="22" fill="url(#g4a)" stroke="#C97B0E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="18.5" cy="35" rx="4.5" ry="3" fill="#FF8FA6" opacity=".75"/><ellipse cx="45.5" cy="35" rx="4.5" ry="3" fill="#FF8FA6" opacity=".75"/>
+<path d="M20 27c1.5-4 6.5-4 8 0M36 27c1.5-4 6.5-4 8 0" fill="none" stroke="#5B3A12" stroke-width="2.8" stroke-linecap="round"/><path d="M23 35c2 9 16 9 18 0z" fill="#7A3B1B" stroke="#5B3A12" stroke-width="2" stroke-linejoin="round"/><path d="M27 41c3-2.5 7-2.5 10 0-2.5 2.5-7.5 2.5-10 0z" fill="#FF7B8E"/>
+<path d="M17 20c2-5 6-8 10-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/></g>
+<path class="tw" d="M54 6l1.6 4.400L60 12l-4.4 1.600L54 18l-1.6-4.400L48 12l4.4-1.600z" fill="#fff" stroke="#F2B245" stroke-width="1.4" stroke-linejoin="round"/></svg></span><h6>Какой, чувства</h6><p><em>I’m</em> tired. The room <em>is</em> small.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 64 64"><defs><linearGradient id="g5a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9E4"/><stop offset="1" stop-color="#F7A8C0"/></linearGradient><linearGradient id="g5b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6DC"/><stop offset="1" stop-color="#F6D99A"/></linearGradient></defs><ellipse cx="32" cy="58" rx="17" ry="3.5" fill="#14233A" opacity=".13"/>
+<rect x="9" y="36" width="46" height="20" rx="6" fill="url(#g5b)" stroke="#B98632" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="22" width="36" height="17" rx="6" fill="url(#g5a)" stroke="#C4587C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14 29c3 5 6 5 9 0s6 5 9 0 6 5 9 0 6 4 9 0v-3a6 6 0 0 0-6-6H20a6 6 0 0 0-6 6z" fill="#fff" stroke="#C4587C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M11 45c4 3 7 3 10.5 0s7 3 10.5 0 7 3 10.5 0 7 3 10.5 0" fill="none" stroke="#F28BA8" stroke-width="2.4" stroke-linecap="round"/>
+<g stroke-linecap="round"><path d="M23 20v-7" stroke="#4DA3E0" stroke-width="3.2"/><path d="M32 20v-8" stroke="#7BC96F" stroke-width="3.2"/><path d="M41 20v-7" stroke="#A58BEA" stroke-width="3.2"/></g>
+<g class="fl" fill="#FFC53D" stroke="#E8851B" stroke-width="1.3" stroke-linejoin="round"><path d="M23 12c-3-3 0-7 0-7s3 4 0 7z"/><path d="M32 11c-3-3 0-7 0-7s3 4 0 7z"/><path d="M41 12c-3-3 0-7 0-7s3 4 0 7z"/></g></svg></span><h6>Возраст</h6><p><em>She’s</em> 30.<small>не <s>She has 30</s></small></p></li>
+      <li><span class="ic"><svg viewBox="0 0 64 64"><defs><radialGradient id="g6a" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFF08A"/><stop offset="1" stop-color="#FFB52E"/></radialGradient><linearGradient id="g6b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBFA"/></linearGradient></defs>
+<g class="spin" stroke="#FFB52E" stroke-width="3.4" stroke-linecap="round"><path d="M24 3v5M24 38v5M4 23h5M39 23h5M10 9l3.5 3.500M34.5 33.500L38 37M38 9l-3.5 3.500M13.5 33.500L10 37"/></g>
+<circle cx="24" cy="23" r="11.5" fill="url(#g6a)" stroke="#E08A12" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 19c1-3 3-4.5 5.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+<path d="M8 50a8 8 0 0 1 2-15.5 11 11 0 0 1 20-2 8.5 8.5 0 0 1 4 17.500z" fill="url(#g6b)" stroke="#8FB0D2" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<g class="bob"><circle cx="46" cy="44" r="14" fill="#fff" stroke="#2D6FB5" stroke-width="3.2"/><circle cx="46" cy="44" r="14" fill="none" stroke="#7FB2E8" stroke-width="1" opacity=".0"/><path d="M46 36v8.500l6 3.5" fill="none" stroke="#14233A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="44" r="1.8" fill="#E0456B"/><g fill="#9DB4CC"><circle cx="46" cy="33.5" r="1.1"/><circle cx="46" cy="54.5" r="1.1"/><circle cx="35.5" cy="44" r="1.1"/><circle cx="56.5" cy="44" r="1.1"/></g></g></svg></span><h6>Погода и время</h6><p><em>It’s</em> sunny. <em>It’s</em> 5 o’clock.</p></li>
+    </ul>
+  </section>
+
+  <!-- 4. bricks: + - ? -->
+  <section class="vz vz-violet">
+    <div class="vz-head"><b>+ − ?</b><span>собираем предложение из кубиков</span></div>
+    <div class="bricks">
+      <div class="line"><span class="sign plus">+</span><span class="b who">She</span><span class="b v">is</span><span class="b">at home</span><span class="b dot">.</span></div>
+      <div class="line"><span class="sign minus">−</span><span class="b who">She</span><span class="b v">is</span><span class="b not">not</span><span class="b">at home</span><span class="b dot">.</span><small>после am / is / are ставим <b>not</b></small></div>
+      <div class="line q"><span class="sign ques">?</span><span class="b v swap">Is</span><span class="b who swap">she</span><span class="b">at home</span><span class="b dot">?</span><small>просто меняем местами, <b>do</b> не нужен</small></div>
+    </div>
+  </section>
+
+  <!-- 5. short answers -->
+  <section class="vz vz-the">
+    <div class="vz-head"><b>Yes / No</b><span>краткие ответы</span></div>
+    <div class="answers">
+      <div class="qa"><p class="qq">Are you tired?</p><p class="yes">Yes, I am.</p><p class="no">No, I’m not.</p></div>
+      <div class="qa"><p class="qq">Is he at work?</p><p class="yes">Yes, he is.</p><p class="no">No, he isn’t.</p></div>
+      <div class="qa"><p class="qq">Are they friends?</p><p class="yes">Yes, they are.</p><p class="no">No, they aren’t.</p></div>
+    </div>
+    <p class="warn">В «да» не сокращаем: <s>Yes, I’m.</s> <s>Yes, she’s.</s></p>
+  </section>
+
+  <!-- 6. mascot: main mistake -->
+  <div class="vz-tip trap"><p><b>Главная ловушка — пропустить глагол, как в русском.</b><br><s>I student</s> → I <em class="ok">am</em> a student. &nbsp; <s>She at home</s> → She <em class="ok">is</em> at home.<br>И не путай с обычными глаголами: <s>I am work</s> → I work.</p></div>
+</div>`;
 const VISUALS = {
+  'a1-be': VZ_TOBE,
   'a1-a': `<div class="vz-wrap">${VZ_A}${vzTip('surik', '<b>a / an</b> произошёл от слова <i>one</i> — «один». Поэтому он только с тем, что можно посчитать по одной штуке.')}</div>`,
   'a1-the': `<div class="vz-wrap">${VZ_STORY}${VZ_THE}${VZ_ZERO}</div>`
 };
