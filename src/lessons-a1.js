@@ -507,22 +507,16 @@ const A1_LESSONS = {
 };
 Object.assign(A1_LESSONS, {
  'a1-pron': {
-  rule: `<p><b>Личные местоимения</b> заменяют имя человека или название предмета, чтобы не повторять его: <i>Tom is my friend. <b>He</b> lives in Kazan.</i> У каждого местоимения две формы: <b>кто?</b> (подлежащее — стоит перед глаголом) и <b>кого? кому?</b> (дополнение — после глагола или предлога). Похоже на русское «я — меня, мне».</p>
+  rule: `<p><b>Личные местоимения</b> — это слова <i>я, ты, он, она, оно, мы, они</i>. Они заменяют имя человека или название предмета, чтобы не повторять его: <i>Tom is my friend. <b>He</b> is from Kazan.</i> Местоимение стоит в начале предложения, перед глаголом: это тот, кто действует или о ком мы говорим.</p>
 <h5>Формы</h5>
-<div class="tbl"><table><tr><th>Кто?</th><th>Кого? Кому?</th><th>Пример</th></tr>
-<tr><td><i>I</i> — я</td><td><i>me</i> — меня, мне</td><td><i>Call <b>me</b>.</i></td></tr>
-<tr><td><i>you</i> — ты, вы</td><td><i>you</i> — тебя, вас</td><td><i>I love <b>you</b>.</i></td></tr>
-<tr><td><i>he</i> — он</td><td><i>him</i> — его, ему</td><td><i>I know <b>him</b>.</i></td></tr>
-<tr><td><i>she</i> — она</td><td><i>her</i> — её, ей</td><td><i>Ask <b>her</b>.</i></td></tr>
-<tr><td><i>it</i> — он, она, оно (предмет)</td><td><i>it</i></td><td><i>I like <b>it</b>.</i></td></tr>
-<tr><td><i>we</i> — мы</td><td><i>us</i> — нас, нам</td><td><i>Help <b>us</b>!</i></td></tr>
-<tr><td><i>they</i> — они</td><td><i>them</i> — их, им</td><td><i>Look at <b>them</b>.</i></td></tr></table></div>
-<h5>Как выбрать форму</h5>
-<ul>
-<li>перед глаголом (кто действует) — первая колонка: <i><b>She</b> likes coffee.</i></li>
-<li>после глагола и после предлогов <i>with, for, to, at</i> — вторая: <i>I like <b>her</b>. Come with <b>us</b>. This is for <b>them</b>.</i></li>
-<li>в коротких ответах без глагола — тоже вторая: <i>Who’s there? — <b>Me</b>!</i> — Кто там? — Я!</li>
-</ul>
+<div class="tbl"><table><tr><th>Местоимение</th><th>Перевод</th><th>Пример</th></tr>
+<tr><td><i>I</i></td><td>я</td><td><i><b>I</b>’m Anna.</i></td></tr>
+<tr><td><i>you</i></td><td>ты, вы</td><td><i><b>You</b> are my friend.</i></td></tr>
+<tr><td><i>he</i></td><td>он</td><td><i><b>He</b> is a doctor.</i></td></tr>
+<tr><td><i>she</i></td><td>она</td><td><i><b>She</b> is at home.</i></td></tr>
+<tr><td><i>it</i></td><td>он, она, оно (предмет, животное)</td><td><i><b>It</b> is my bag.</i></td></tr>
+<tr><td><i>we</i></td><td>мы</td><td><i><b>We</b> are students.</i></td></tr>
+<tr><td><i>they</i></td><td>они</td><td><i><b>They</b> are in the car.</i></td></tr></table></div>
 <h5>Важные особенности</h5>
 <ul>
 <li><i>I</i> всегда пишется с большой буквы, даже в середине предложения. Себя называем вторым: <i>Anna and <b>I</b></i> (не <s>I and Anna</s>).</li>
@@ -531,14 +525,15 @@ Object.assign(A1_LESSONS, {
 <li>Несколько людей или предметов — <i>they</i>: <i>Where are my keys? — <b>They</b>’re in the car.</i></li>
 <li><i>It</i> — «пустое» подлежащее для погоды, времени, расстояния: <i><b>It</b>’s cold. <b>It</b>’s 6 o’clock.</i></li>
 </ul>
-<div class="note"><p><b>Подлежащее пропускать нельзя.</b> По-русски можно сказать «Устал» или «Холодно», а в английском местоимение обязательно: <s>Am tired</s> → <i>I’m tired</i>; <s>Is cold</s> → <i>It’s cold</i>. И не путайте формы: <s>Me like it</s> → <i>I like it</i>; <s>Help I</s> → <i>Help me</i>.</p></div>`,
-  ex: [['This is Tom. He is my neighbour.', 'Это Том. Он мой сосед.'], ['I like this film. It’s funny.', 'Мне нравится этот фильм. Он смешной.'], ['Anna and I are friends. We work together.', 'Мы с Анной подруги. Мы работаем вместе.'], ['Where are my glasses? — They’re on the table.', 'Где мои очки? — На столе.'], ['Can you help us?', 'Можешь нам помочь?']],
+<div class="note"><p><b>Подлежащее пропускать нельзя.</b> По-русски можно сказать «Устал» или «Холодно», а в английском местоимение обязательно: <s>Am tired</s> → <i>I’m tired</i>; <s>Is cold</s> → <i>It’s cold</i>.</p></div>
+<p>Формы «меня, его, её, нас, их» (<i>me, him, her, us, them</i>) пройдём позже, в лагере A2, в теме «Object pronouns».</p>`,
+  ex: [['This is Tom. He is my neighbour.', 'Это Том. Он мой сосед.'], ['This is my new phone. It’s very small.', 'Это мой новый телефон. Он очень маленький.'], ['Anna and I are friends. We are in the same class.', 'Мы с Анной подруги. Мы в одной группе.'], ['Where are my glasses? — They’re on the table.', 'Где мои очки? — На столе.'], ['Is your sister at home? — No, she’s at work.', 'Твоя сестра дома? — Нет, она на работе.']],
   q: [
-   { p: 'My mum is a nurse. ___ works in a hospital.', o: ['He', 'She', 'It'], a: 1, w: 'Мама — она: <i>she</i>.' },
+   { p: 'This is my mum. ___ is a nurse.', o: ['He', 'She', 'It'], a: 1, w: 'Мама — она: <i>she</i>.' },
    { p: 'Where is the cat? ___ is in the garden.', o: ['He', 'She', 'It'], a: 2, w: 'Животное без имени — <i>it</i>.' },
-   { p: 'Max and Kate are at home. ___ are watching TV.', o: ['We', 'They', 'You'], a: 1, w: 'Макс и Кейт — они: <i>they</i>.' },
-   { p: 'Can you help ___, please?', o: ['I', 'me', 'my'], a: 1, w: 'После глагола — форма «кого?»: <i>me</i>.' },
-   { p: 'Who is that man? I don’t know ___.', o: ['he', 'him', 'his'], a: 1, w: 'После глагола <i>know</i> — <i>him</i>.' },
+   { p: 'Max and Kate are my friends. ___ are from London.', o: ['We', 'They', 'You'], a: 1, w: 'Макс и Кейт — они: <i>they</i>.' },
+   { p: 'This is my bag. ___ is new.', o: ['He', 'She', 'It'], a: 2, w: 'Предмет — <i>it</i>, хотя по-русски сумка «она».' },
+   { p: 'You and I are in the same group. ___ are classmates.', o: ['They', 'We', 'You'], a: 1, w: '«Ты и я» — это мы: <i>we</i>.' },
    { p: 'My brother and ___ go to the gym. (я)', gap: ['I'], w: '«Я» в роли подлежащего — <i>I</i>, всегда с большой буквы.' }
   ]
  },
