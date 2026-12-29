@@ -1,4 +1,36 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* Practice («Тренировка») */
+.pr{--c:#3B9567}
+.pr-box{border:2px solid var(--accent);border-radius:14px;padding:14px 16px;background:var(--accent-soft,#FBEBD0);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,transparent)}
+.pr-box p{margin:0;flex:1 1 240px;font-size:14.5px;color:var(--accent-ink,#3A2600)}.pr-box b{font-size:16px}
+.pr-prog{display:flex;gap:4px;margin:10px 0 10px}.pr-prog i{flex:1;height:8px;border-radius:99px;background:var(--line)}.pr-prog i.done{background:var(--c)}.pr-prog i.now{background:var(--accent)}
+.pr-meta{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.pr-kind{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--c);border-radius:99px;padding:3px 10px}
+.sheet h3.pr-task{font-family:var(--f-body);font-weight:600;font-size:18px;margin:8px 0 12px;padding-right:0}
+.pr-hint{color:var(--muted);font-size:14px;margin:-6px 0 12px}
+.pr-play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));color:var(--ink);border-radius:16px;padding:13px;font:600 17px var(--f-body);cursor:pointer;box-shadow:0 5px 0 var(--c);margin:0 0 18px}
+.pr-play:active,.pr-opt:active,.pr-piece:active{transform:translateY(3px);box-shadow:none}
+.pr-play svg{width:24px;height:24px;color:var(--c)}
+.pr-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pr-opts.four{grid-template-columns:repeat(2,1fr)}
+.pr-opt{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 6px;font:600 20px var(--f-body);cursor:pointer;box-shadow:0 5px 0 var(--line);color:var(--ink);overflow-wrap:anywhere}
+.pr-opt.right{border-color:var(--ok);background:var(--ok-soft);box-shadow:0 5px 0 var(--ok)}.pr-opt.wrong{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 5px 0 var(--bad)}
+.pr mark{background:none;color:inherit;border-bottom:3px solid var(--c);padding:0 1px}
+.pr-big{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,9vw,52px);text-align:center;margin:14px 0 6px;overflow-wrap:anywhere}
+.pr-big.sent{font-family:var(--f-body);font-weight:600;font-size:clamp(22px,5.5vw,28px);line-height:1.35}
+.pr-rev{text-align:center;color:var(--muted);font-family:var(--f-mono);font-size:15.5px;min-height:24px;margin:0 0 14px}
+.pr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pr-two .btn{padding:13px 8px;font-size:16px}
+.pr-next{width:100%;margin-top:14px;padding:13px;font-size:16px}
+.pr-fb{margin:14px 0 0;padding:10px 14px;border-radius:12px;font-size:15px}.pr-fb.ok{background:var(--ok-soft)}.pr-fb.bad{background:var(--bad-soft)}
+.pr-slots{display:flex;justify-content:center;gap:6px;min-height:62px;margin:0 0 16px;flex-wrap:wrap}
+.pr-slot{min-width:52px;height:56px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font:700 25px var(--f-body);padding:0 8px}
+.pr-slot.full{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));box-shadow:0 4px 0 var(--c)}
+.pr-pieces{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pr-piece{border:2px solid var(--c);background:var(--surface);border-radius:12px;padding:9px 17px;font:700 23px var(--f-body);cursor:pointer;box-shadow:0 5px 0 var(--c);color:var(--ink)}
+.pr-piece.used{opacity:.25;pointer-events:none}
+.pr-link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;display:block;margin:12px auto 0}
+.pr-res{text-align:center}.pr-res h3{padding-right:0}.pr-num{font-family:var(--f-display);font-weight:700;font-size:46px;color:var(--c)}
+.pr-miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 6px}
+.pr-chip{display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font:600 15px var(--f-body);cursor:pointer;color:var(--ink)}.pr-chip svg{width:16px;height:16px}
+</style></head><body>
 <title>Деревня звуков</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -533,6 +565,72 @@ const ST = [
   quiz:[['about',['АБаут','эБАУТ'],1],['begin',['БИгин','биГИН'],1],['table',['ТЭЙбл','тэЙБЛ'],0],['chocolate',['чоколэйт','чоклэт','чокалат'],1]]}
 ];
 const LET=[['A','ay','эй'],['B','bee','би'],['C','sea','си'],['D','dee','ди'],['E','ee','и'],['F','eff','эф'],['G','jee','джи'],['H','aitch','эйч'],['I','eye','ай'],['J','jay','джей'],['K','kay','кей'],['L','el','эл'],['M','em','эм'],['N','en','эн'],['O','oh','оу'],['P','pee','пи'],['Q','cue','кью'],['R','ar','а'],['S','ess','эс'],['T','tee','ти'],['U','you','ю'],['V','vee','ви'],['W','double you','дабл-ю'],['X','ex','экс'],['Y','why','уай'],['Z','zed','зэд']];
+/* Practice («Тренировка») of every house: five kinds of tasks instead of the old 4-question check (agreed with the teacher 2026-12-29).
+   hear 'word: wrong wrong; …' · odd [letters, 'four words', the odd one, why, question?] · read 'word|letters|ipa|ru|meaning; …'
+   build 'word=pi+e+ces|extra pieces|meaning; …' · sent [English, Russian] */
+const PR_ODD_ABC='Какая буква не рифмуется с остальными?', PR_ODD_STRESS='В каком слове ударение не там, где в остальных?';
+const PR={
+ s0:{hear:'E: A I; G: J H; I: E Y; R: A Y; W: U V; C: S K',
+  odd:[['','B C D K','K','B, C, D рифмуются: би, си, ди. А K — «кей».',PR_ODD_ABC],['','A J K E','E','A, J, K звучат с «эй»: эй, джей, кей. А E — «и».',PR_ODD_ABC],['','Q U W O','O','Q, U, W заканчиваются на «ю»: кью, ю, дабл-ю. А O — «оу».',PR_ODD_ABC]],
+  sent:[['USA','ю-эс-эй · США'],['BBC','би-би-си'],['DVD','ди-ви-ди'],['VIP','ви-ай-пи'],['UK','ю-кей · Великобритания'],['PC','пи-си · компьютер']]},
+ s1:{hear:'cat: cut cot; pen: pan pin; big: bag bug; hot: hat hit; cup: cap cop; bed: bad bid',
+  odd:[['u','cup bus put sun','put','В put буква u читается [ʊ]: «пут». Это бунтарь.'],['o','hot dog son box','son','В son буква o читается [ʌ]: «сан». Это бунтарь.'],['a','cat many bag hat','many','В many буква a читается [e]: «мэни». Это бунтарь.']],
+  read:'map|a|mæp|мэп|карта; jam|a|dʒæm|джэм|джем; red|e|red|рэд|красный; leg|e|leɡ|лэг|нога; milk|i|mɪlk|милк|молоко; six|i|sɪks|сикс|шесть; fox|o|fɒks|фокс|лиса; stop|o|stɒp|стоп|остановка; bug|u|bʌɡ|баг|жук; jump|u|dʒʌmp|джамп|прыгать',
+  build:'hat=h+a+t|e u|шляпа; pen=p+e+n|a i|ручка; sun=s+u+n|a i|солнце; dog=d+o+g|i u|собака',
+  sent:[['A big red bus.','Большой красный автобус.'],['The cat is on the bed.','Кошка на кровати.'],['Ten pigs sit in the sun.','Десять свиней сидят на солнце.'],['A hot dog in a box.','Хот-дог в коробке.']]},
+ s2:{hear:'ship: chip sip; chair: share hair; think: sink pink; three: tree free; sing: sin thing; chop: shop top',
+  odd:[['ch','chair cheese school lunch','school','В school сочетание ch читается [k]: «скул».'],['th','think three this bath','this','В this сочетание th звонкое [ð], а в остальных глухое [θ].'],['ch','chef machine chips parachute','chips','В chips сочетание ch читается [tʃ], а в остальных [ʃ], как в chef.']],
+  read:'shell|sh|ʃel|шэл|ракушка; chin|ch|tʃɪn|чин|подбородок; thin|th|θɪn|син*|тонкий; then|th|ðen|зэн*|затем; clock|ck|klɒk|клок|часы; king|ng|kɪŋ|кин*|король; which|wh|wɪtʃ|уич|который; brush|sh|brʌʃ|браш|щётка; much|ch|mʌtʃ|мач|много; with|th|wɪð|уиз*|с',
+  build:'ship=sh+i+p|ch th|корабль; chin=ch+i+n|sh th|подбородок; duck=d+u+ck|sh ng|утка; sing=s+i+ng|ck th|петь',
+  sent:[['This is a black duck.','Это чёрная утка.'],['Fish and chips for lunch.','Рыба с картошкой на обед.'],['When is the ship back?','Когда вернётся корабль?'],['I think that is a long song.','Я думаю, это длинная песня.']]},
+ s3:{hear:'cape: cap cup; bike: bake back; hope: hop hip; cute: cut cat; pine: pin pan; note: not nut',
+  odd:[['a','cake name have late','have','В have магическая e не работает: «хэв». Это бунтарь.'],['o','home nose come stone','come','В come читается [ʌ]: «кам». Это бунтарь.'],['i','bike give time nice','give','В give читается краткое [ɪ]: «гив». Это бунтарь.']],
+  read:'game|a|ɡeɪm|гейм|игра; lake|a|leɪk|лейк|озеро; plane|a|pleɪn|плейн|самолёт; smile|i|smaɪl|смайл|улыбка; kite|i|kaɪt|кайт|воздушный змей; drive|i|draɪv|драйв|водить; rope|o|rəʊp|роуп|верёвка; bone|o|bəʊn|боун|кость; tube|u|tjuːb|тьюб|тюбик; use|u|juːz|юз|использовать',
+  build:'cake=c+a+k+e|i o|торт; bike=b+i+k+e|a o|велосипед; home=h+o+m+e|a u|дом; nose=n+o+s+e|i a|нос',
+  sent:[['I like this cake.','Мне нравится этот торт.'],['He rides a bike home.','Он едет домой на велосипеде.'],['The lake is so nice in June.','Озеро так красиво в июне.'],['Take five white stones.','Возьми пять белых камней.']]},
+ s12:{hear:'ball: bell bull; fast: fist first; cold: called cod; find: fond fund; kind: king kid; tall: tell tool',
+  odd:[['a','ask fast cat last','cat','В cat обычное краткое [æ], а в остальных долгое [ɑː].'],['o','old cold hot gold','hot','В hot обычное краткое [ɒ], а в остальных [əʊ], как в old.'],['i','find kind wind child','wind','В wind (ветер) читается краткое [ɪ]: «уинд».']],
+  read:'past|a|pɑːst|паст|прошлое; glass|a|ɡlɑːs|глас|стакан; path|a|pɑːθ|пас*|тропинка; fall|all|fɔːl|фол|падать; salt|al|sɔːlt|солт|соль; blind|ind|blaɪnd|блайнд|слепой; mild|ild|maɪld|майлд|мягкий; hold|old|həʊld|хоулд|держать; sold|old|səʊld|соулд|продано; wasp|wa|wɒsp|уосп|оса',
+  build:'ball=b+all|ell old|мяч; cold=c+old|all ind|холодный; find=f+ind|old all|находить; wash=w+a+sh|o ch|мыть',
+  sent:[['The child is tall and kind.','Ребёнок высокий и добрый.'],['I want a cold drink.','Я хочу холодный напиток.'],['Ask the old man.','Спроси старика.'],['Wash the small ball.','Помой маленький мяч.']]},
+ s4:{hear:'rain: ran run; sheep: ship shop; boat: but bought; meat: met mat; day: die do; coat: cot cut',
+  odd:[['ai','rain train said wait','said','В said буквы ai читаются [e]: «сэд». Это бунтарь.'],['ea','eat sea bread team','bread','В bread буквы ea читаются [e]: «брэд». Это бунтарь.'],['ea','meat great read clean','great','В great буквы ea читаются [eɪ]: «грейт». Это бунтарь.']],
+  read:'paint|ai|peɪnt|пейнт|краска; snail|ai|sneɪl|снейл|улитка; tray|ay|treɪ|трей|поднос; sweet|ee|swiːt|суит|сладкий; queen|ee|kwiːn|куин|королева; cheap|ea|tʃiːp|чип|дешёвый; dream|ea|driːm|дрим|мечта, сон; toast|oa|təʊst|тоуст|тост; soap|oa|səʊp|соуп|мыло; goat|oa|ɡəʊt|гоут|коза',
+  build:'train=tr+ai+n|ee oa|поезд; boat=b+oa+t|ai ee|лодка; green=gr+ee+n|ai oa|зелёный; play=pl+ay|ee oa|играть',
+  sent:[['The train is late today.','Поезд сегодня опаздывает.'],['I see a green tree by the sea.','Я вижу зелёное дерево у моря.'],['We eat toast and drink tea.','Мы едим тосты и пьём чай.'],['The goat is on the boat in the rain.','Коза в лодке под дождём.']]},
+ s5:{hear:'star: stair store; turn: torn ten; short: shirt shot; hear: hair her; park: pork pack',
+  odd:[['or','fork corn word short','word','После w сочетание or читается [ɜː]: «уёд».'],['ear','ear hear bear near','bear','В bear читается [eə]: «бэа».'],['ar','car star warm park','warm','После w сочетание ar читается [ɔː]: «уом».']],
+  read:'farm|ar|fɑːm|фам|ферма; dark|ar|dɑːk|дак|тёмный; horse|or|hɔːs|хос|лошадь; storm|or|stɔːm|стом|буря; fear|ear|fɪə|фиэ|страх; clear|ear|klɪə|клиэ|ясный; shirt|ir|ʃɜːt|шёт*|рубашка; nurse|ur|nɜːs|нёс*|медсестра; term|er|tɜːm|тём*|семестр; burn|ur|bɜːn|бён*|гореть',
+  build:'star=st+ar|or ir|звезда; fork=f+or+k|ar ur|вилка; bird=b+ir+d|ar or|птица; turn=t+ur+n|ar or|поворачивать',
+  sent:[['Her bird is in the park.','Её птица в парке.'],['The car is near the farm.','Машина рядом с фермой.'],['Turn left at the corner.','Поверните налево на углу.'],['I hear a horse in the dark.','Я слышу лошадь в темноте.']]},
+ s6:{hear:'moon: man moan; book: back beak; house: horse hose; cow: car key; coin: cone can; saw: so sea; snow: now new',
+  odd:[['oo','moon food blood room','blood','В blood читается [ʌ]: «блад». Это бунтарь.'],['ow','cow down snow now','snow','В snow читается [əʊ]: «сноу», а в остальных [aʊ].'],['ou','out house you loud','you','В you читается [uː]: «ю».'],['oo','book look foot food','food','В food долгое [uː], а в остальных короткое [ʊ].']],
+  read:'spoon|oo|spuːn|спун|ложка; cool|oo|kuːl|кул|прохладный; cook|oo|kʊk|кук|готовить; good|oo|ɡʊd|гуд|хороший; cloud|ou|klaʊd|клауд|облако; mouth|ou|maʊθ|маус*|рот; brown|ow|braʊn|браун|коричневый; throw|ow|θrəʊ|сроу*|бросать; point|oi|pɔɪnt|пойнт|точка; enjoy|oy|ɪnˈdʒɔɪ|инджой|наслаждаться; law|aw|lɔː|ло|закон',
+  build:'moon=m+oo+n|ou oi|луна; house=h+ou+se|oo oi|дом; coin=c+oi+n|oo ou|монета; book=b+oo+k|ou aw|книга',
+  sent:[['Look at the moon!','Посмотри на луну!'],['The boy has a new toy.','У мальчика новая игрушка.'],['A brown cow is in the house.','Коричневая корова в доме.'],['It will snow tomorrow.','Завтра пойдёт снег.']]},
+ s7:{hear:'night: note neat; write: white wait; page: pig peg; walk: work woke; knife: life nine; lamb: lamp lab',
+  odd:[['g','giant page get gym','get','В get буква g твёрдая: «гэт». Это бунтарь.'],['c','city cat nice bicycle','cat','Перед a буква c читается [k]. Перед e, i, y — [s].'],['k','knee know king knife','king','В king буква k читается: после неё нет n.'],['gh','night light high ghost','ghost','В ghost сочетание gh читается [ɡ]: «гоуст».']],
+  read:'ice|ce|aɪs|айс|лёд; face|ce|feɪs|фейс|лицо; pencil|ci|ˈpensl|пэнсл|карандаш; large|ge|lɑːdʒ|ладж|большой; orange|ge|ˈɒrɪndʒ|ориндж|апельсин; knock|kn|nɒk|нок|стучать; wrap|wr|ræp|рэп|заворачивать; comb|mb|kəʊm|коум|расчёска; right|igh|raɪt|райт|правый; fight|igh|faɪt|файт|драться',
+  build:'knee=kn+ee|wr igh|колено; night=n+igh+t|ee kn|ночь; write=wr+i+t+e|kn a|писать; page=p+a+g+e|i c|страница',
+  sent:[['I know the right city.','Я знаю нужный город.'],['Write your name on the page.','Напиши своё имя на странице.'],['We walk and talk at night.','Мы гуляем и разговариваем по ночам.'],['The giant has a big knife.','У великана большой нож.']]},
+ s8:{hear:'worked: work works; played: play plays; buses: bus busy; wanted: want wants; cats: cat cut',
+  odd:[['ed','worked helped played washed','played','В played окончание звучит [d], а в остальных [t].'],['ed','wanted needed opened started','opened','В opened окончание [d], а в остальных [ɪd] — после t и d.'],['s','cats books dogs hats','dogs','В dogs окончание звонкое [z], а в остальных [s].'],['s','buses watches boxes pens','pens','В pens просто [z], а в остальных целый слог [ɪz].']],
+  read:'cups|s|kʌps|капс|чашки; beds|s|bedz|бэдз|кровати; dishes|es|ˈdɪʃɪz|дишиз|тарелки; foxes|es|ˈfɒksɪz|фоксиз|лисы; stopped|ed|stɒpt|стопт|остановился; liked|ed|laɪkt|лайкт|нравилось; lived|ed|lɪvd|ливд|жил; cleaned|ed|kliːnd|клинд|убирал; waited|ed|ˈweɪtɪd|уэйтид|ждал; decided|ed|dɪˈsaɪdɪd|дисайдид|решил',
+  sent:[['She washed the dishes.','Она помыла посуду.'],['He opened the boxes.','Он открыл коробки.'],['We waited for two buses.','Мы ждали два автобуса.'],['The dogs played with the cats.','Собаки играли с кошками.']]},
+ s9:{hear:'nature: nation native; future: feature few; famous: family fame; action: actor auction; mission: vision machine',
+  odd:[['sion','mission vision tension passion','vision','В vision после гласной звучит [ʒn]: «вижн», а в остальных [ʃn].'],['tion','station action question information','question','В question после s звучит [tʃən]: «куэсчэн».'],['ous','famous serious house nervous','house','В house это не суффикс: читается [aʊ], «хаус».']],
+  read:'nation|tion|ˈneɪʃn|нэйшн|нация; position|tion|pəˈzɪʃn|пэзишн|положение; education|tion|ˌedʒuˈkeɪʃn|эджукейшн|образование; discussion|sion|dɪˈskʌʃn|дискашн|обсуждение; confusion|sion|kənˈfjuːʒn|кэнфьюжн|путаница; adventure|ture|ədˈventʃə|эдвэнчэ|приключение; culture|ture|ˈkʌltʃə|калчэ|культура; politician|cian|ˌpɒləˈtɪʃn|политишн|политик; dangerous|ous|ˈdeɪndʒərəs|дэйнджэрэс|опасный; curious|ous|ˈkjʊəriəs|кьюэриэс|любопытный',
+  build:'station=sta+tion|ture ous|станция; picture=pic+ture|tion ous|картина; famous=fam+ous|tion ture|знаменитый; vision=vi+sion|ture ous|зрение',
+  sent:[['The station is famous.','Этот вокзал знаменит.'],['I saw a picture of the future.','Я видел картину будущего.'],['The musician is nervous.','Музыкант нервничает.'],['It was a serious decision.','Это было серьёзное решение.']]},
+ s10:{hear:'though: through thought; tough: thought though; bought: boat bough; cough: cow coat; through: tough thought',
+  odd:[['ough','thought bought though brought','though','В though читается [əʊ]: «зоу», а в остальных [ɔː].'],['ough','tough rough enough cough','cough','В cough читается [ɒf]: «коф», а в остальных [ʌf].'],['ough','though dough through although','through','В through читается [uː]: «сру», а в остальных [əʊ].']],
+  read:'fought|ough|fɔːt|фот|сражался; ought|ough|ɔːt|от|следует; nought|ough|nɔːt|нот|ноль; drought|ough|draʊt|драут|засуха; thorough|ough|ˈθʌrə|сарэ*|тщательный; doughnut|ough|ˈdəʊnʌt|доунат|пончик',
+  build:'thought=th+ough+t|igh b|мысль; bought=b+ough+t|igh th|купил; tough=t+ough|th igh|жёсткий',
+  sent:[['I thought it was enough.','Я думал, этого достаточно.'],['He bought a rough map.','Он купил грубую карту.'],['We walked through the snow.','Мы шли через снег.'],['She has a bad cough, though.','Правда, у неё сильный кашель.']]},
+ s11:{odd:[['','table happy begin water','begin','В begin ударение на втором слоге: biGIN. В остальных — на первом.',PR_ODD_STRESS],['','begin decide remember teacher','teacher','В teacher ударение на первом слоге: TEAcher.',PR_ODD_STRESS],['','about today banana table','table','В table ударение на первом слоге, а в остальных первый слог слабый [ə].',PR_ODD_STRESS]],
+  read:'around||əˈraʊnd|эРАУНД|вокруг; doctor||ˈdɒktə|ДОКтэ|врач; sofa||ˈsəʊfə|СОУфэ|диван; paper||ˈpeɪpə|ПЕЙпэ|бумага; lemon||ˈlemən|ЛЭмэн|лимон; hotel||həʊˈtel|хоуТЭЛ|отель; forget||fəˈɡet|фэГЭТ|забывать; tomato||təˈmɑːtəʊ|тэМАтоу|помидор; computer||kəmˈpjuːtə|кэмПЬЮтэ|компьютер; police||pəˈliːs|пэЛИС|полиция',
+  sent:[['The teacher is happy today.','Учитель сегодня счастлив.'],['Remember the banana!','Не забудь банан!'],['I begin at seven.','Я начинаю в семь.'],['A doctor and a police officer.','Врач и полицейский.']]}
+};
 const VOW='AEIOU';
 
 // short Russian meanings of the rebels: beginners meet many of these words here for the first time
@@ -1148,12 +1246,13 @@ function openSt(id,from){
     body+=`<div class="rbctl"><span class="rbn">${all?'✓ Все бунтари домика выучены':`Выучено: ${kn} из ${s.rebs.length}`}</span>
       <button class="btn primary" type="button" id="rbRun">Проверить бунтарей (${s.rebs.length})</button>${all?'':'<button class="btn ghost" type="button" id="rbAll">Знаю всех бунтарей домика</button>'}</div>`; }
   if(!HAS_TTS) body+=`<p class="noaudio">Озвучка в этом браузере недоступна. Слово можно проверить в онлайн-словаре.</p>`;
-  body+=`<h4>Проверь себя</h4><div id="quiz">${s.quiz.map((q,i)=>`<div class="q" data-i="${i}"><div class="p"><span>Как читается:</span> <b>${esc(q[0])}</b>${HAS_TTS?`<button type="button" class="ib" data-say="${esc(s.alphabet?(LET.find(l=>l[0]===q[0])||[0,q[0]])[1]:q[0])}" aria-label="Послушать">${ICON_SPK}</button>`:''}</div>
-    <div class="opts">${q[1].map((o,j)=>`<button type="button" class="opt" data-j="${j}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="res" hidden></div></div>`).join('')}</div>`;
+  { const n=prQueue(s).length, b=prBest[s.id];
+    body+=`<h4>Тренировка</h4><div class="pr-box"><p><b>${n} заданий на 3–4 минуты.</b><br>Услышать, найти лишнее, прочитать самому, собрать слово, прочитать фразу. Если верно ${Math.ceil(n*PR_PASS)} из ${n}, домик засчитывается.${b!=null?`<br>Лучший результат: ${Math.round(b*100)}%.`:''}</p>
+      <button class="btn primary" type="button" id="prStart">${b!=null?'Тренироваться ещё':'Начать тренировку'}</button></div>`; }
   body+=`<p class="legend">* — приблизительная транскрипция: в русском такого звука нет.</p>`;
   sheet.innerHTML=`<button class="close" type="button" aria-label="Закрыть">×</button>
     <div class="crumb">Остановка ${s.no+1} · ${esc(HOUSE[s.no].n)}</div><h3 id="sheetTitle">${esc(s.name)}</h3>${body}
-    <div class="actions"><button class="btn primary" type="button" id="check">Проверить</button><span class="score" id="score" aria-live="polite"></span><span style="flex:1"></span>
+    <div class="actions"><span style="flex:1"></span>
     <button class="btn ${done.has(id)?'done':'ghost'}" type="button" id="toggleDone">${done.has(id)?'✓ Пройдена':'Отметить как пройденную'}</button></div>
     <div class="actions"><button class="btn ghost closeb" type="button" data-close>Закрыть остановку</button></div>`;
   sheet.querySelector('.close').onclick=closeSt; sheet.querySelector('[data-close]').onclick=closeSt;
@@ -1161,7 +1260,7 @@ function openSt(id,from){
   sheet.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('is-correct','is-wrong');});
     const q=g.closest('.q'); q.classList.remove('need','right','wrong'); q.querySelector('.res').hidden=true;}));
   sheet.querySelectorAll('.wslink').forEach(b=>b.onclick=()=>openWs(b.dataset.ws,lastFocus));
-  sheet.querySelector('#check').onclick=()=>check(s);
+  sheet.querySelector('#prStart').onclick=()=>prRun(s);
   const rr=sheet.querySelector('#rbRun'); if(rr) rr.onclick=()=>rebRun(s,s.rebs);
   const ra=sheet.querySelector('#rbAll'); if(ra) ra.onclick=()=>{s.rebs.forEach(w=>known.add(w.w.toLowerCase()));store(K2,known);renderAll();const y=sheet.scrollTop;openSt(s.id,lastFocus);sheet.scrollTop=y;};
   sheet.querySelector('#toggleDone').onclick=()=>setDone(id,!done.has(id));
@@ -1186,6 +1285,93 @@ function rebRun(s,list,i=0,miss=[]){
     else{const k=w.w.toLowerCase();sheet.querySelector('#yes').onclick=()=>{known.add(k);store(K2,known);rebRun(s,list,i+1,miss);};sheet.querySelector('#no').onclick=()=>{known.delete(k);store(K2,known);rebRun(s,list,i+1,[...miss,w]);};}
   };
   card(false);
+}
+/* ── Practice («Тренировка») of a house: runs inside the sheet, like the rebel cards ── */
+const K5='sound-village-practice-v1'; let prBest={}; try{prBest=JSON.parse(localStorage.getItem(K5)||'{}')||{};}catch(e){}
+const PR_KIND={hear:['Услышь и выбери','#3B9567'],odd:['Найди лишнее','#2D6FB5'],read:['Прочитай сам','#7558BE'],build:['Собери слово','#C2577B'],sent:['Прочитай фразу','#E0951C']};
+const PR_PLAN={hear:3,odd:2,read:5,build:2,sent:2}, PR_TOTAL=14, PR_PASS=.8;
+const prShuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const prSay=t=>say(/^[A-Z]$/.test(t)?LET.find(l=>l[0]===t)[1]:t);
+const prList=t=>(t||'').split(';').map(x=>x.trim()).filter(Boolean);
+const prMark=(w,p)=>p&&w.includes(p)?esc(w).replace(p,`<mark>${p}</mark>`):esc(w);
+function prItems(s){ const d=PR[s.id]||{};
+  return {hear:prList(d.hear).map(x=>{const [w,o]=x.split(':');return [w.trim(),[w.trim(),...o.trim().split(/\s+/)]];}),
+    odd:d.odd||[],
+    read:s.alphabet?'A E I G J H Q R U W Y K'.split(' ').map(L=>[L,'','',LET.find(x=>x[0]===L)[2],'']):prList(d.read).map(x=>x.split('|')),
+    build:prList(d.build).map(x=>{const [a,ex,ru]=x.split('|'),[w,p]=a.split('=');return [w,p.split('+'),ex.split(' '),ru];}),
+    sent:d.sent||[]}; }
+function prQueue(s){ const it=prItems(s), q=[], rest=[];
+  Object.keys(PR_PLAN).forEach(k=>{const a=prShuf(it[k]); a.slice(0,PR_PLAN[k]).forEach(x=>q.push([k,x])); a.slice(PR_PLAN[k]).forEach(x=>rest.push([k,x]));});
+  const all=[...q,...prShuf(rest).slice(0,Math.max(0,PR_TOTAL-q.length))], ord=Object.keys(PR_PLAN);
+  return all.sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0])); }
+function prRun(s){
+  const back=lastFocus, queue=prQueue(s); let pos=0, score=0, missed=[];
+  const hd=()=>`<button class="close" type="button" aria-label="Закрыть">×</button><div class="crumb">Остановка ${s.no+1} · ${esc(HOUSE[s.no].n)} · тренировка</div>`;
+  const home=`<div class="actions"><span style="flex:1"></span><button class="btn ghost" type="button" data-home>Вернуться в домик</button></div>`;
+  const wire=()=>{sheet.querySelector('.close').onclick=closeSt;sheet.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>openSt(s.id,back));};
+  const top=k=>hd()+`<div class="pr" style="--c:${PR_KIND[k][1]}"><div class="pr-prog">${queue.map((_,i)=>`<i class="${i<pos?'done':i===pos?'now':''}"></i>`).join('')}</div>
+    <div class="pr-meta"><span class="pr-kind">${PR_KIND[k][0]}</span><span>Задание ${pos+1} из ${queue.length}</span></div>`;
+  const nextBtn=()=>`<button class="btn primary pr-next" type="button" id="prNext">${pos+1<queue.length?'Дальше':'Итог'}</button>`;
+  const go=()=>{pos++; pos<queue.length?show():result();};
+  const bindNext=()=>{const b=sheet.querySelector('#prNext'); b.onclick=go; b.focus();};
+  const mark=(ok,w)=>{ if(ok) score++; else if(w&&!missed.includes(w)) missed.push(w); };
+  const play=(label)=>`<button class="pr-play" type="button" id="prPlay">${ICON_SPK} ${label}</button>`;
+  function show(){
+    const [k,it]=queue[pos]; sheet.scrollTop=0;
+    if(k==='hear'){ const [w,opts]=it;
+      sheet.innerHTML=top(k)+`<h3 id="sheetTitle" class="pr-task">${s.alphabet?'Какую букву вы слышите?':'Какое слово вы слышите?'}</h3>${play('Слушать')}
+        <div class="pr-opts">${prShuf(opts).map(o=>`<button type="button" class="pr-opt" data-w="${esc(o)}" lang="en">${esc(o)}</button>`).join('')}</div><div id="prAfter"></div></div>`+home;
+      wire(); sheet.querySelector('#prPlay').onclick=()=>prSay(w); setTimeout(()=>prSay(w),350);
+      sheet.querySelectorAll('.pr-opt').forEach(b=>b.onclick=()=>{ const ok=b.dataset.w===w; mark(ok,w);
+        sheet.querySelectorAll('.pr-opt').forEach(x=>{ if(x.dataset.w===w) x.classList.add('right'); x.onclick=()=>prSay(x.dataset.w); });
+        if(!ok) b.classList.add('wrong');
+        sheet.querySelector('#prAfter').innerHTML=`<p class="pr-fb ${ok?'ok':'bad'}">${ok?'Верно!':`Это было <b lang="en">${esc(w)}</b>.`} Нажимайте на варианты, чтобы услышать разницу.</p>`+nextBtn(); bindNext(); }); }
+    if(k==='odd'){ const [p,ws,odd,why,ask]=it;
+      sheet.innerHTML=top(k)+`<h3 id="sheetTitle" class="pr-task">${ask?esc(ask):`В каком слове <b lang="en">${esc(p)}</b> читается не так, как в остальных?`}</h3><p class="pr-hint">Сначала прочитайте про себя. Послушать можно после ответа.</p>
+        <div class="pr-opts four">${prShuf(ws.split(' ')).map(o=>`<button type="button" class="pr-opt" data-w="${esc(o)}" lang="en">${prMark(o,p)}</button>`).join('')}</div><div id="prAfter"></div></div>`+home;
+      wire();
+      sheet.querySelectorAll('.pr-opt').forEach(b=>b.onclick=()=>{ const ok=b.dataset.w===odd; mark(ok,odd);
+        sheet.querySelectorAll('.pr-opt').forEach(x=>{ if(x.dataset.w===odd) x.classList.add('right'); x.onclick=()=>prSay(x.dataset.w); });
+        if(!ok) b.classList.add('wrong');
+        sheet.querySelector('#prAfter').innerHTML=`<p class="pr-fb ${ok?'ok':'bad'}">${ok?'Верно! ':''}${esc(why)} Нажимайте на варианты, чтобы послушать.</p>`+nextBtn(); prSay(odd); bindNext(); }); }
+    if(k==='read'||k==='sent'){ const sent=k==='sent', key=it[0];
+      const big=sent?esc(it[0]):prMark(it[0],it[1]);
+      const info=sent?`<span class="ru">${esc(it[1])}</span>`:`${it[2]?`[${esc(it[2])}] · `:''}<span class="ru">${esc(it[3])}</span>${it[4]?` · ${esc(it[4])}`:''}`;
+      const what=sent?(s.alphabet?'по буквам':'фразу'):(s.alphabet?'название буквы':'слово');
+      sheet.innerHTML=top(k)+`<h3 id="sheetTitle" class="pr-task">Прочитайте вслух ${what}, потом проверьте себя.</h3>
+        <div class="pr-big${sent&&!s.alphabet?' sent':''}" lang="en">${big}</div><p class="pr-rev" id="prRev"></p>${play('Проверить себя')}<div id="prAfter"></div></div>`+home;
+      wire();
+      sheet.querySelector('#prPlay').onclick=()=>{ prSay(key); sheet.querySelector('#prRev').innerHTML=info; sheet.querySelector('#prPlay').innerHTML=ICON_SPK+' Послушать ещё раз';
+        if(!sheet.querySelector('#prYes')){ sheet.querySelector('#prAfter').innerHTML=`<div class="pr-two"><button class="btn miss" type="button" id="prNo">Ошибся</button><button class="btn good" type="button" id="prYes">Прочитал верно</button></div>`;
+          sheet.querySelector('#prYes').onclick=()=>{mark(true);go();}; sheet.querySelector('#prNo').onclick=()=>{mark(false,key);go();}; } }; }
+    if(k==='build'){ const [w,parts,extra,ru]=it, pieces=prShuf([...parts,...extra]); let got=[], tries=0, over=false;
+      const draw=()=>{
+        sheet.innerHTML=top(k)+`<h3 id="sheetTitle" class="pr-task">Соберите слово, которое слышите.</h3><p class="pr-hint">Подсказка: «${esc(ru)}»</p>${play('Слушать')}
+          <div class="pr-slots" lang="en">${parts.map((_,i)=>`<span class="pr-slot${got[i]!=null?' full':''}">${got[i]!=null?esc(pieces[got[i]]):''}</span>`).join('')}</div>
+          <div class="pr-pieces" lang="en">${pieces.map((p,i)=>`<button type="button" class="pr-piece${got.includes(i)?' used':''}" data-i="${i}" ${over?'disabled':''}>${esc(p)}</button>`).join('')}</div>
+          ${over?'':'<button class="pr-link" type="button" id="prUndo">Убрать последний кусочек</button>'}<div id="prAfter"></div></div>`+home;
+        wire(); sheet.querySelector('#prPlay').onclick=()=>prSay(w);
+        const u=sheet.querySelector('#prUndo'); if(u) u.onclick=()=>{got.pop();draw();};
+        sheet.querySelectorAll('.pr-piece').forEach(b=>b.onclick=()=>{ if(got.length<parts.length){got.push(+b.dataset.i);draw();check();} }); };
+      const fin=(ok,msg)=>{ over=true; mark(ok,w); draw(); sheet.querySelector('#prAfter').innerHTML=`<p class="pr-fb ${ok?'ok':'bad'}">${msg}</p>`+nextBtn(); prSay(w); bindNext(); };
+      const check=()=>{ if(got.length<parts.length) return; const made=got.map(i=>pieces[i]).join('');
+        if(made===w) return fin(tries===0,`Верно: <b lang="en">${esc(w)}</b> — ${esc(ru)}.`);
+        tries++; if(tries>=2){ got=[]; parts.forEach(p=>{got.push(pieces.findIndex((x,i)=>x===p&&!got.includes(i)));}); return fin(false,`Правильно так: <b lang="en">${esc(w)}</b> — ${esc(ru)}.`); }
+        sheet.querySelector('#prAfter').innerHTML=`<p class="pr-fb bad">Получилось «${esc(made)}», а это другое слово. Послушайте ещё раз и поправьте.</p>`; };
+      draw(); setTimeout(()=>prSay(w),350); }
+  }
+  function result(){
+    const n=queue.length, pass=score/n>=PR_PASS, was=done.has(s.id);
+    if(!(prBest[s.id]>=score/n)){ prBest[s.id]=score/n; try{localStorage.setItem(K5,JSON.stringify(prBest));}catch(e){} }
+    if(pass&&!was) setDone(s.id,true);
+    sheet.innerHTML=hd()+`<div class="pr pr-res" style="--c:${pass?'#2E8A57':'#E0951C'}"><h3 id="sheetTitle">${pass?'Отлично!':score/n>=.6?'Хорошо, ещё немного':'Стоит повторить домик'}</h3>
+      <div class="pr-num">${score} / ${n}</div>
+      <p class="pnote">${pass?(was?'Домик уже отмечен как пройденный.':'Домик отмечен как пройденный.'):`Чтобы домик засчитался, нужно ${Math.ceil(n*PR_PASS)} из ${n}. Слова в тренировке каждый раз немного другие.`}</p>
+      ${missed.length?`<p class="pnote">Эти слова стоит послушать ещё раз:</p><div class="pr-miss" lang="en">${missed.map(w=>`<button type="button" class="pr-chip" data-w="${esc(w)}">${ICON_SPK} ${esc(w)}</button>`).join('')}</div>`:'<p class="pnote">Ни одной ошибки.</p>'}
+      <div class="actions"><button class="btn primary" type="button" id="prAgain">Ещё раз</button><span style="flex:1"></span><button class="btn ghost" type="button" data-home>Вернуться в домик</button></div></div>`;
+    wire(); sheet.querySelectorAll('.pr-chip').forEach(b=>b.onclick=()=>prSay(b.dataset.w)); sheet.querySelector('#prAgain').onclick=()=>prRun(s); sheet.scrollTop=0; renderAll();
+  }
+  show();
 }
 function setDone(id,v){
   v?done.add(id):done.delete(id); store(K1,done); renderAll();
@@ -1362,7 +1548,7 @@ ruT.onchange=()=>{showRu=ruT.checked;try{localStorage.setItem(K3,showRu?'1':'0')
 const reset=document.getElementById('reset'); let armed=false,armT;
 reset.onclick=()=>{
   if(!armed){armed=true;reset.classList.add('confirm');reset.textContent='Нажмите ещё раз, чтобы сбросить';armT=setTimeout(()=>{armed=false;reset.classList.remove('confirm');reset.textContent='Сбросить отметки';},4000);return;}
-  clearTimeout(armT);armed=false;done.clear();known.clear();store(K1,done);store(K2,known);setGate(false);renderAll();
+  clearTimeout(armT);armed=false;done.clear();known.clear();store(K1,done);store(K2,known);prBest={};try{localStorage.removeItem(K5);}catch(e){}setGate(false);renderAll();
   reset.classList.remove('confirm');reset.textContent='Отметки сброшены';setTimeout(()=>reset.textContent='Сбросить отметки',2000);
 };
 
