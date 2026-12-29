@@ -1246,7 +1246,7 @@ function openSt(id,from){
     body+=`<div class="rbctl"><span class="rbn">${all?'✓ Все бунтари домика выучены':`Выучено: ${kn} из ${s.rebs.length}`}</span>
       <button class="btn primary" type="button" id="rbRun">Проверить бунтарей (${s.rebs.length})</button>${all?'':'<button class="btn ghost" type="button" id="rbAll">Знаю всех бунтарей домика</button>'}</div>`; }
   if(!HAS_TTS) body+=`<p class="noaudio">Озвучка в этом браузере недоступна. Слово можно проверить в онлайн-словаре.</p>`;
-  { const n=prQueue(s).length, b=prBest[s.id];
+  if(!s.alphabet){ const n=prQueue(s).length, b=prBest[s.id];
     body+=`<h4>Тренировка</h4><div class="pr-box"><p><b>${n} заданий на 3–4 минуты.</b><br>Услышать, найти лишнее, прочитать самому, собрать слово, прочитать фразу. Если верно ${Math.ceil(n*PR_PASS)} из ${n}, домик засчитывается.${b!=null?`<br>Лучший результат: ${Math.round(b*100)}%.`:''}</p>
       <button class="btn primary" type="button" id="prStart">${b!=null?'Тренироваться ещё':'Начать тренировку'}</button></div>`; }
   body+=`<p class="legend">* — приблизительная транскрипция: в русском такого звука нет.</p>`;
@@ -1260,7 +1260,7 @@ function openSt(id,from){
   sheet.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('is-correct','is-wrong');});
     const q=g.closest('.q'); q.classList.remove('need','right','wrong'); q.querySelector('.res').hidden=true;}));
   sheet.querySelectorAll('.wslink').forEach(b=>b.onclick=()=>openWs(b.dataset.ws,lastFocus));
-  sheet.querySelector('#prStart').onclick=()=>prRun(s);
+  const ps=sheet.querySelector('#prStart'); if(ps) ps.onclick=()=>prRun(s);
   const rr=sheet.querySelector('#rbRun'); if(rr) rr.onclick=()=>rebRun(s,s.rebs);
   const ra=sheet.querySelector('#rbAll'); if(ra) ra.onclick=()=>{s.rebs.forEach(w=>known.add(w.w.toLowerCase()));store(K2,known);renderAll();const y=sheet.scrollTop;openSt(s.id,lastFocus);sheet.scrollTop=y;};
   sheet.querySelector('#toggleDone').onclick=()=>setDone(id,!done.has(id));
