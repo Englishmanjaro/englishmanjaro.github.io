@@ -3,7 +3,7 @@
 // Topics of a closed step can still be read (search, peek), but not marked.
 const STEPS = {
   a1: [['Кто я и что это', 'a1-be a1-pron a1-a a1-plural a1-this'], ['Моё и какое', 'a1-poss a1-have a1-adj a1-num'],
-       ['Где что находится', 'a1-there a1-the a1-prep a1-imp'], ['Мой день', 'a1-ps a1-qw a1-time a1-like a1-can'], ['Вспоминаем прошлое', 'a1-waswere a1-conj']],
+       ['Где что находится', 'a1-there a1-the a1-prep a1-imp'], ['Мой день', 'a1-ps a1-wo a1-qw a1-time a1-like a1-can'], ['Вспоминаем прошлое', 'a1-waswere a1-conj']],
   a2: [['Сейчас и обычно', 'a2-pc a2-pcvsps a2-stative a2-freq'], ['Что было', 'a2-past a2-pastc a2-subjq a2-preptime'],
        ['Вещи и количество', 'a2-count a2-zeroart a2-somebody a2-objpr'], ['Сравниваем и описываем', 'a2-comp a2-tooenough a2-intens a2-adv'],
        ['Планы и правила', 'a2-goingto a2-will a2-must a2-should'], ['Мой опыт', 'a2-ppintro a2-ppjust']],

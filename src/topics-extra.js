@@ -6,6 +6,7 @@ const EXTRA_TOPICS = [
  ['a1', 'a1-be', { id: 'a1-pron', t: 'Personal pronouns', d: 'I, you, he, she, it, we, they' }],
  ['a1', 'a1-plural', { id: 'a1-adj', t: 'Adjectives', d: 'Прилагательное перед существительным: a big house' }],
  ['a1', 'a1-prep', { id: 'a1-time', t: 'Time & dates', d: 'at 5 o’clock, on Monday, in May; порядковые числительные' }],
+ ['a1', 'a1-ps', { id: 'a1-wo', t: 'Word order', d: 'Порядок слов: кто → что делает → что → где, когда' }],
  ['a1', 'a1-can', { id: 'a1-like', t: 'Like / love / hate + -ing; would like', d: 'Что нравится и чего хочется: I like reading, I’d like a tea' }],
  ['a1', 'a1-qw', { id: 'a1-conj', t: 'Linking words', d: 'and, but, or, because, so' }],
  ['a1', 'a1-plural', { id: 'a1-num', t: 'Numbers', d: 'Количественные и порядковые: one, twenty-one, a hundred; first, second' }],

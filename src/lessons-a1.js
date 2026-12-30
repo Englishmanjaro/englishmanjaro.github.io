@@ -740,4 +740,27 @@ Object.assign(A1_LESSONS, {
   ]
  }
 });
+A1_LESSONS['a1-wo'] = {
+  rule: `<p>В русском слова можно переставлять: окончания подскажут, кто что делает. В английском окончаний почти нет, поэтому смысл держится на <b>порядке слов</b>. У каждого слова своё место.</p>
+<h5>Утверждение</h5>
+<span class="formula">кто (subject) + что делает (verb) + что (object) + где, когда (adverbial)</span>
+<ul>
+<li><b>Подлежащее и глагол есть всегда</b>, и подлежащее стоит первым: <i><b>The dog</b> sleeps.</i></li>
+<li><b>Дополнение</b> (кого? что?) идёт сразу после глагола, между ними ничего не вставляем: <i>I like <b>tea</b> very much.</i> (не <s>I like very much tea</s>)</li>
+<li><b>Место и время</b> — в конце, сначала место, потом время: <i>We play football <b>in the park on Sundays</b>.</i></li>
+</ul>
+<h5>Отрицание и вопрос в Present Simple</h5>
+<span class="formula">кто + don’t / doesn’t + глагол + …  ·  Do / Does + кто + глагол + …?</span>
+<p>В отрицании помощник встаёт перед глаголом, в вопросе — в самое начало. Остальные слова остаются на своих местах: <i>We <b>don’t</b> eat ice cream in winter. <b>Do</b> you eat ice cream in winter?</i></p>
+<div class="note"><p><b>Don’t / doesn’t и do / does — помощники только для Present Simple.</b> В других временах помощник другой, а глаголам <i>to be</i> и <i>can</i> помощник не нужен: <i>She <b>isn’t</b> at home. <b>Can</b> you swim?</i> Но порядок мест в предложении тот же.</p></div>`,
+  ex: [['We eat ice cream in summer.', 'Летом мы едим мороженое.'], ['Parents love their children.', 'Родители любят своих детей.'], ['The dog sleeps outside.', 'Собака спит на улице.'], ['I don’t drink coffee in the evening.', 'Я не пью кофе вечером.'], ['Does your sister work at the theatre?', 'Твоя сестра работает в театре?']],
+  q: [
+   { p: 'Какое предложение правильное?', o: ['My brother plays football on Sundays.', 'On Sundays plays my brother football.', 'My brother football plays on Sundays.'], a: 0, w: 'Кто → что делает → что → когда.' },
+   { p: 'Какое предложение правильное?', o: ['I very much like music.', 'I like music very much.', 'I like very much music.'], a: 1, w: 'Глагол и дополнение не разлучаем: <i>like music</i>, а потом всё остальное.' },
+   { p: 'Какое предложение правильное?', o: ['We have lunch at home at two o’clock.', 'We have lunch at two o’clock at home.', 'We at home have lunch at two o’clock.'], a: 0, w: 'В конце сначала место (<i>at home</i>), потом время.' },
+   { p: 'Какой вопрос правильный?', o: ['You do like tea?', 'Like you tea?', 'Do you like tea?'], a: 2, w: 'В вопросе Present Simple <i>Do</i> стоит первым, дальше порядок обычный.' },
+   { p: 'Какое отрицание правильное?', o: ['She doesn’t eat meat.', 'She eats not meat.', 'She not eats meat.'], a: 0, w: '<i>Doesn’t</i> встаёт перед глаголом, глагол без -s.' },
+   { p: 'Tom ___ in a bank. (work)', gap: ['works'], w: 'Подлежащее, затем глагол: <i>Tom works</i>. С he / she / it — окончание -s.' }
+  ]
+};
 LEVELS[0].topics.forEach(t => { if (A1_LESSONS[t.id]) Object.assign(t, A1_LESSONS[t.id]); });

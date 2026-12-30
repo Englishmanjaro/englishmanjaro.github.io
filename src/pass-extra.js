@@ -80,6 +80,7 @@ PASSES.c2.push(
 PASSES.a1.push(
   {k:'c',t:'a1-pron',p:'Where is my phone? — ___ is on the table.',o:['It','He','She'],a:0,w:'Предмет — <i>it</i>.'},
   {k:'e',t:'a1-ps',parts:['Does','your sister','works','in a bank?'],a:2,fix:'work',w:'После <i>does</i> глагол без -s.'},
+  {k:'t',t:'a1-wo',ru:'Летом мы едим мороженое.',o:['We eat ice cream in summer.','In summer eat we ice cream.','We eat in summer ice cream.'],a:0,w:'Порядок: кто → что делает → что → когда.'},
   {k:'t',t:'a1-adj',ru:'У них большой дом.',o:['They have got a big house.','They have got a house big.','They have got a bigs house.'],a:0,w:'Прилагательное — перед существительным и не меняется.'},
   {k:'c',t:'a1-time',p:'We have English ___ Tuesday.',o:['on','in','at'],a:0,w:'Дни недели — <i>on</i>.'},
   {k:'c',t:'a1-like',p:'I ___ a cup of tea, please.',o:['’d like','like','liking'],a:0,w:'Вежливая просьба — <i>I’d like</i>.'},

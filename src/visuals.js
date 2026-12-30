@@ -136,7 +136,56 @@ const VZ_TOBE = `<div class="vz-wrap tb">
   <!-- 6. mascot: main mistake -->
   <div class="vz-tip trap"><p><b>Главная ловушка — пропустить глагол, как в русском.</b><br><s>I student</s> → I <em class="ok">am</em> a student. &nbsp; <s>She at home</s> → She <em class="ok">is</em> at home.<br>И не путай с обычными глаголами: <s>I am work</s> → I work.</p></div>
 </div>`;
+// Word order: four coloured places in a sentence (the teacher's slide), then − and ? for Present Simple.
+const VZ_WO = `<div class="vz-wrap wo">
+
+ <section class="vz vz-blue"><div class="vz-head"><b>Порядок слов</b><span>у каждого слова своё место</span></div>
+  <div class="vs">
+   <div><span class="flag">RU · можно переставлять</span><p>Мы едим мороженое летом.</p><p>Летом мы едим мороженое.</p><p>Мороженое мы едим летом.</p></div>
+   <div><span class="flag">EN · порядок один</span><p class="okk">We eat ice cream in summer.</p><p class="bad">Ice cream eat we in summer.</p><p class="bad">Eat we ice cream in summer.</p></div>
+  </div>
+ </section>
+
+ <section class="vz vz-a"><div class="vz-head"><b>+</b><span>утверждение: кто → что делает → что → где, когда</span></div>
+  <div class="grid">
+   <div class="hd ks"><b>SUBJECT</b><span>подлежащее</span><small>кто? что?</small></div>
+   <div class="hd kv"><b>VERB</b><span>глагол</span><small>что делает?</small></div>
+   <div class="hd ko"><b>OBJECT</b><span>дополнение</span><small>кого? что?</small></div>
+   <div class="hd ka"><b>ADVERBIAL</b><span>обстоятельство</span><small>где? когда? как?</small></div>
+   <div class="sp"></div>
+   <div class="w ks">We</div><div class="w kv">eat</div><div class="w ko">ice cream</div><div class="w ka">in summer</div>
+   <div class="w ks">Parents</div><div class="w kv">love</div><div class="w ko">their children</div><div class="w ka none">—</div>
+   <div class="w ks">Actors</div><div class="w kv">work</div><div class="w ko none">—</div><div class="w ka">at the theatre</div>
+   <div class="w ks">The dog</div><div class="w kv">sleeps</div><div class="w ko none">—</div><div class="w ka">outside</div>
+   <p class="cap"><b>Первые два места заняты всегда</b>: кто и что делает. Третье и четвёртое — если есть что сказать.</p>
+  </div>
+ </section>
+
+ <section class="vz vz-rose"><div class="vz-head"><b>−</b><span>отрицание в Present Simple: don’t / doesn’t перед глаголом</span></div>
+  <div class="grid five">
+   <div class="hd ks"><b>SUBJECT</b><span>кто</span></div><div class="hd kh"><b>DON’T</b><span>помощник</span></div><div class="hd kv"><b>VERB</b><span>глагол</span></div><div class="hd ko"><b>OBJECT</b><span>что</span></div><div class="hd ka"><b>ADVERBIAL</b><span>где, когда</span></div>
+   <div class="sp"></div>
+   <div class="w ks">We</div><div class="w not">don’t</div><div class="w kv">eat</div><div class="w ko">ice cream</div><div class="w ka">in winter</div>
+   <div class="w ks">The dog</div><div class="w not">doesn’t</div><div class="w kv">sleep</div><div class="w ko none">—</div><div class="w ka">outside</div>
+   <p class="cap">Остальные слова стоят на своих местах. После <b>doesn’t</b> глагол без -s: <b>sleep</b>, не sleeps.</p>
+  </div>
+ </section>
+
+ <section class="vz vz-violet"><div class="vz-head"><b>?</b><span>вопрос в Present Simple: Do / Does в самом начале</span></div>
+  <div class="grid five">
+   <div class="hd kh"><b>DO / DOES</b><span>помощник</span></div><div class="hd ks"><b>SUBJECT</b><span>кто</span></div><div class="hd kv"><b>VERB</b><span>глагол</span></div><div class="hd ko"><b>OBJECT</b><span>что</span></div><div class="hd ka"><b>ADVERBIAL</b><span>где, когда</span></div>
+   <div class="sp"></div>
+   <div class="w kh">Do</div><div class="w ks">we</div><div class="w kv">eat</div><div class="w ko">ice cream</div><div class="w ka">in summer?</div>
+   <div class="w kh">Does</div><div class="w ks">the dog</div><div class="w kv">sleep</div><div class="w ko none">—</div><div class="w ka">outside?</div>
+   <p class="cap">Дальше порядок тот же, что в утверждении: <b>кто → что делает → что → где, когда</b>.</p>
+  </div>
+ </section>
+
+ <div class="ps-note"><b>Don’t / doesn’t и Do / Does — помощники только для Present Simple</b>, то есть для того, что происходит обычно, регулярно. В других временах помощник будет другой, а глаголам <b>to be</b> и <b>can</b> помощник не нужен: <i>She <b>isn’t</b> at home. <b>Can</b> you swim?</i> Но места в предложении остаются теми же.</div>
+ ${vzTip('surik', `<b>Запомни цепочку: кто → что делает → что → где → когда.</b><br>Место и время идут в самом конце, и сначала место: I work <em>at home</em> <em>on Mondays</em>.`)}
+ <div class="vz-tip trap"><p><b>Главная ловушка — переставить слова, как в русском.</b><br><s>In summer eat we ice cream.</s> → We eat ice cream in summer.<br><s>I very much like tea.</s> → I like tea very much. Глагол и дополнение не разлучаем.</p></div>`;
 const VISUALS = {
+  'a1-wo': VZ_WO,
   'a1-be': VZ_TOBE,
   'a1-a': `<div class="vz-wrap">${VZ_A}${vzTip('surik', '<b>a / an</b> произошёл от слова <i>one</i> — «один». Поэтому он только с тем, что можно посчитать по одной штуке.')}</div>`,
   'a1-the': `<div class="vz-wrap">${VZ_STORY}${VZ_THE}${VZ_ZERO}</div>`
