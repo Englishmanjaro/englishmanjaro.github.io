@@ -50,7 +50,7 @@
   <div class="grid">
     <section aria-label="Карта уровней">
       <div class="mapcard">
-        <svg id="map" viewBox="0 0 1000 560" role="group" aria-label="Гора с лагерями по уровням A1–C2">
+        <svg id="map" class="art" viewBox="0 0 1000 560" role="group" aria-label="Гора с лагерями по уровням A1–C2">
           <image id="mapArt" class="map-art" x="0" y="0" width="1000" height="560" preserveAspectRatio="xMidYMid slice"/>
           <polygon class="ridge-back" points="0,560 0,430 120,380 230,400 330,300 410,330 470,250 760,190 850,260 1000,300 1000,560"/>
           <polygon class="ridge" points="0,560 80,470 200,440 300,330 380,300 460,160 520,70 600,170 680,230 760,290 860,380 1000,450 1000,560"/>
@@ -63,6 +63,12 @@
           <g id="camps"></g>
           <g id="climber" class="climber"></g>
         </svg>
+        <script>
+/* The painted mountain is shown as soon as this part of the page arrives, before the rest of the scripts load. */
+/*@include map-art.js*/
+(function(){try{var ph=matchMedia('(max-width:640px)').matches,im=document.getElementById('mapArt'),m=document.getElementById('map');
+  im.setAttribute('href',ph?MAP_ART_PHONE:MAP_ART);im.setAttribute('width',ph?610:1000);im.setAttribute('height',ph?825:560);m.setAttribute('viewBox',ph?'0 0 610 825':'0 0 1000 560');}catch(e){}})();
+        </script>
       </div>
       <div class="tabs" role="tablist" id="tabs" aria-label="Уровни"></div>
     </section>
@@ -88,7 +94,6 @@
 <script>
 /*@include mode.js*/
 /*@include levels.js*/
-/*@include map-art.js*/
 /*@include topics-extra.js*/
 /*@include steps.js*/
 /*@include lessons-a1.js*/
