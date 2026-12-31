@@ -14,6 +14,7 @@ const EXTRA_TOPICS = [
  // A2
  ['a2', 'a2-pc', { id: 'a2-pcvsps', t: 'Present Simple vs Continuous', d: 'Обычно или прямо сейчас: I work / I’m working' }],
  ['a2', 'a2-ppintro', { id: 'a2-ppjust', t: 'Present Perfect: just / already / yet', d: 'Свежие новости и результат' }],
+ ['a2', 'a2-ppjust', { id: 'a2-questions', t: 'Questions: all types', d: 'Все типы вопросов: с чего начать вопрос' }],
  ['a2', 'a2-comp', { id: 'a2-tooenough', t: 'Too / enough', d: 'too expensive, not old enough' }],
  ['a2', 'a2-freq', { id: 'a2-adv', t: 'Adverbs of manner', d: 'quickly, carefully, well, hard' }],
  ['a2', 'a2-count', { id: 'a2-somebody', t: 'Something / anybody / nowhere', d: 'Сложные слова с some-, any-, no-, every-' }],

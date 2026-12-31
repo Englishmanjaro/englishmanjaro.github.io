@@ -476,6 +476,31 @@ const A2_LESSONS_B = {
   ]
  }
 };
+A2_LESSONS_B['a2-questions'] = {
+  rule: `<p>Чтобы задать вопрос, сначала посмотрите на глагол в предложении. От него зависит, <b>какое слово встанет первым</b>.</p>
+<h5>Общие вопросы: ответ «да» или «нет»</h5>
+<ul>
+<li><b>Обычный глагол</b> — нужен помощник (auxiliary verb): <i><b>Do</b> you work? <b>Does</b> he eat meat? <b>Did</b> she call? <b>Will</b> they come? <b>Have</b> you seen it?</i> После <i>do / does / did / will</i> глагол в начальной форме, после <i>have / has</i> — в третьей.</li>
+<li><b>To be</b> встаёт вперёд сам: <i><b>Are</b> you happy? <b>Was</b> she at home? <b>Is</b> there a bank near here? <b>Is</b> he going to swim? <b>Are</b> you listening?</i></li>
+<li><b>Модальный глагол</b> тоже встаёт вперёд сам: <i><b>Can</b> you swim? <b>Should</b> I wait? <b>May</b> I come in?</i></li>
+</ul>
+<h5>Специальные вопросы: ответ — информация</h5>
+<span class="formula">вопросительное слово + общий вопрос</span>
+<p><i><b>Where</b> do you live? <b>What</b> did she say? <b>How</b> are you? <b>When</b> can we meet?</i></p>
+<h5>Вопрос к подлежащему: who? what?</h5>
+<span class="formula">Who / What + глагол + …?</span>
+<p>Когда спрашиваем, <b>кто</b> или <b>что</b> совершает действие, помощник не нужен, а глагол остаётся как в утверждении: <i>Who <b>sings</b> this song? What <b>happened</b>?</i> Сравните: <i>Who <b>loves</b> you?</i> — Кто тебя любит? <i>Who <b>do</b> you love?</i> — Кого ты любишь?</p>
+<div class="note"><p><b>Есть ещё два типа вопросов.</b> Альтернативный строится как общий, только с выбором через <i>or</i>: <i>Do you like tea <b>or</b> coffee?</i> Вопрос с «хвостиком» (<i>It’s cold, <b>isn’t it</b>?</i>) ждёт вас в лагере B1, в теме «Question tags».</p></div>`,
+  ex: [['Do you work in an office?', 'Ты работаешь в офисе?'], ['Were you at home yesterday?', 'Ты был дома вчера?'], ['Can you swim?', 'Ты умеешь плавать?'], ['What do you like doing in your free time?', 'Чем ты любишь заниматься в свободное время?'], ['Who sings this song?', 'Кто поёт эту песню?']],
+  q: [
+   { p: '___ your sister speak English?', o: ['Does', 'Is', 'Do'], a: 0, w: 'Обычный глагол <i>speak</i>, she — помощник <i>does</i>.' },
+   { p: '___ they at school yesterday?', o: ['Did', 'Were', 'Was'], a: 1, w: 'Здесь глагол to be в прошедшем: they — <i>were</i>. Помощник <i>did</i> не нужен.' },
+   { p: 'Какой вопрос правильный?', o: ['Do you can drive?', 'Can you drive?', 'You can drive?'], a: 1, w: 'Модальный глагол сам встаёт вперёд, без <i>do</i>.' },
+   { p: 'Where ___ you live?', o: ['are', 'do', 'does'], a: 1, w: 'Вопросительное слово + общий вопрос: <i>Where do you live?</i>' },
+   { p: 'Who ___ in this house?', o: ['does live', 'lives', 'do live'], a: 1, w: 'Вопрос к подлежащему: без помощника, глагол как в утверждении.' },
+   { p: '___ you see the film last night?', gap: ['Did', 'did'], w: '<i>Last night</i> — Past Simple, помощник <i>did</i>.' }
+  ]
+};
 LEVELS.find(l => l.id === 'a2').topics.forEach(t => { if (A2_LESSONS_B[t.id]) Object.assign(t, A2_LESSONS_B[t.id]); });
 PASSES.a2.push(
  {k:'e',t:'a2-tooenough',parts:['This bag','isn’t','enough big','for my laptop.'],a:2,fix:'big enough',w:'С прилагательным <i>enough</i> ставим после: <i>big enough</i>.'},

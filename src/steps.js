@@ -6,7 +6,7 @@ const STEPS = {
        ['Где что находится', 'a1-there a1-the a1-prep a1-imp'], ['Мой день', 'a1-ps a1-wo a1-qw a1-time a1-like a1-can'], ['Вспоминаем прошлое', 'a1-waswere a1-conj']],
   a2: [['Сейчас и обычно', 'a2-pc a2-pcvsps a2-stative a2-freq'], ['Что было', 'a2-past a2-pastc a2-subjq a2-preptime'],
        ['Вещи и количество', 'a2-count a2-zeroart a2-somebody a2-objpr'], ['Сравниваем и описываем', 'a2-comp a2-tooenough a2-intens a2-adv'],
-       ['Планы и правила', 'a2-goingto a2-will a2-must a2-should'], ['Мой опыт', 'a2-ppintro a2-ppjust']],
+       ['Планы и правила', 'a2-goingto a2-will a2-must a2-should'], ['Мой опыт', 'a2-ppintro a2-ppjust a2-questions']],
   b1: [['Опыт и прошлое', 'b1-ppps b1-ppc b1-pastperf b1-usedto'], ['Будущее и условия', 'b1-future b1-timecl b1-1cond b1-2cond'],
        ['Модальные глаголы', 'b1-modals b1-modposs b1-qtags'], ['Слова и формы', 'b1-quant b1-geoart b1-edings b1-sosuch b1-gerinf'],
        ['Сложные предложения', 'b1-rel b1-passive b1-reported']],

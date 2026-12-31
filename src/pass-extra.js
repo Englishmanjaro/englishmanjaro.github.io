@@ -14,6 +14,7 @@ PASSES.a1.push(
   {k:'c',t:'a1-prep',p:'The keys are ___ the table.',o:['on','in','at'],a:0,w:'На поверхности — <i>on</i>.'}
 );
 PASSES.a2.push(
+  {k:'e',t:'a2-questions',parts:['Where','you','live','now?'],a:1,fix:'do you',w:'Специальный вопрос: вопросительное слово + помощник: <i>Where do you live?</i>'},
   {k:'c',t:'a2-pc',p:'What ___ you doing now?',o:['are','do','is'],a:0,w:'Present Continuous: <i>are you doing</i>.'},
   {k:'c',t:'a2-past',p:'___ you see the film yesterday?',o:['Did','Do','Were'],a:0,w:'Вопрос в Past Simple — <i>Did</i>.'},
   {k:'e',t:'a2-pastc',parts:['While','I','was cook,','the phone rang.'],a:2,fix:'was cooking',w:'Past Continuous: was + V-ing.'},

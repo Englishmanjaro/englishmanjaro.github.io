@@ -31,6 +31,7 @@ const ALIASES = {
   'a2-goingto': 'гоинг ту собираюсь планы намерения будущее going to',
   'a2-will': 'вил будущее время future simple прогнозы спонтанные решения обещания',
   'a2-ppintro': 'презент перфект настоящее совершенное время present perfect опыт ever never been gone',
+  'a2-questions': 'вопросы типы вопросов общий специальный вопрос к подлежащему вспомогательные глаголы помощники auxiliary do does did will have questions who what',
   'a2-ppjust': 'презент перфект just already yet только что уже еще',
   'a2-comp': 'степени сравнения прилагательных сравнительная превосходная er est more most',
   'a2-tooenough': 'слишком достаточно too enough',

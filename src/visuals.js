@@ -184,7 +184,83 @@ const VZ_WO = `<div class="vz-wrap wo">
  <div class="ps-note"><b>Don’t / doesn’t и Do / Does — помощники только для Present Simple</b>, то есть для того, что происходит обычно, регулярно. В других временах помощник будет другой, а глаголам <b>to be</b> и <b>can</b> помощник не нужен: <i>She <b>isn’t</b> at home. <b>Can</b> you swim?</i> Но места в предложении остаются теми же.</div>
  ${vzTip('surik', `<b>Запомни цепочку: кто → что делает → что → где → когда.</b><br>Место и время идут в самом конце, и сначала место: I work <em>at home</em> <em>on Mondays</em>.`)}
  <div class="vz-tip trap"><p><b>Главная ловушка — переставить слова, как в русском.</b><br><s>In summer eat we ice cream.</s> → We eat ice cream in summer.<br><s>I very much like tea.</s> → I like tea very much. Глагол и дополнение не разлучаем.</p></div>`;
+// Question types: what a question starts with (the teacher's mind-map «Questions»).
+const VZ_QS = `<div class="vz-wrap qs">
+
+ <div class="hub"><div class="qbadge"><b>Questions</b><span>с какого слова начать?</span></div>
+  <div class="map"><i class="kh">do / does / did / will…</i><i class="kb">to be</i><i class="km">can / must / should…</i><i class="kq">what / where / how…</i><i class="ks">who / what = кто, что</i></div></div>
+
+ <section class="vz kv"><div class="vz-head"><b>Как выбрать</b><span>посмотрите на глагол</span></div>
+  <div class="how">
+   <div class="kb"><h6>Есть to be?</h6><p><em>am, is, are, was, were</em> сами встают вперёд.</p></div>
+   <div class="km"><h6>Есть модальный?</h6><p><em>can, could, must, should, may…</em> тоже встают вперёд сами.</p></div>
+   <div class="kh"><h6>Обычный глагол?</h6><p>Зовём помощника: <em>do, does, did, will…</em></p></div>
+  </div>
+ </section>
+
+ <p class="grp"><b>Общие вопросы</b> · ответ «да» или «нет»</p>
+
+ <section class="vz kh"><div class="vz-head"><b>Auxiliary verbs</b><span>глаголы-помощники: do / does / did / will / have / has…</span></div>
+  <div class="fm"><span class="w kh first">Do / Does / Did / Will / Have…</span><span class="pl">+</span><span class="w ks">кто</span><span class="pl">+</span><span class="w kv">глагол</span><span class="pl">+</span><span class="w r">…?</span></div>
+  <div class="lines">
+   <div class="ln"><span class=tag>Present Simple</span><span class="w kh first">Do</span><span class="w ks">you</span><span class="w kv">work</span><span class="w r">in an office?</span></div>
+   <div class="ln"><span class=tag>Present Simple · he, she, it</span><span class="w kh first">Does</span><span class="w ks">he</span><span class="w kv">eat</span><span class="w r">broccoli?</span></div>
+   <div class="ln"><span class=tag>Past Simple</span><span class="w kh first">Did</span><span class="w ks">she</span><span class="w kv">do</span><span class="w r">her homework?</span></div>
+   <div class="ln"><span class=tag>Future Simple</span><span class="w kh first">Will</span><span class="w ks">they</span><span class="w kv">go</span><span class="w r">to the party?</span></div>
+   <div class="ln"><span class=tag>Present Perfect</span><span class="w kh first">Have</span><span class="w ks">you</span><span class="w kv">seen</span><span class="w r">this film?</span></div>
+  </div>
+  <p class="cap">После do / does / did / will глагол в начальной форме: Does he <b>eat</b> (не <s>eats</s>), Did she <b>do</b> (не <s>did</s>). После have / has — третья форма: Have you <b>seen</b>?</p>
+ </section>
+
+ <section class="vz kb"><div class="vz-head"><b>To be</b><span>am / is / are / was / were</span></div>
+  <div class="fm"><span class="w kb first">Am / Is / Are / Was / Were</span><span class="pl">+</span><span class="w ks">кто</span><span class="pl">+</span><span class="w r">…?</span></div>
+  <div class="lines">
+   <div class="ln"><span class=tag>am / is / are</span><span class="w kb first">Are</span><span class="w ks">you</span><span class="w r">happy?</span></div>
+   <div class="ln"><span class=tag>was / were</span><span class="w kb first">Were</span><span class="w ks">you</span><span class="w r">at home yesterday?</span></div>
+   <div class="ln"><span class=tag>there is / there are</span><span class="w kb first">Is</span><span class="w ks">there</span><span class="w r">a chair in the living room?</span></div>
+   <div class="ln"><span class=tag>be going to</span><span class="w kb first">Is</span><span class="w ks">he</span><span class="w r">going to swim?</span></div>
+   <div class="ln"><span class=tag>Present Continuous</span><span class="w kb first">Am</span><span class="w ks">I</span><span class="w r">sleeping?</span></div>
+   <div class="ln"><span class=tag>Past Continuous</span><span class="w kb first">Was</span><span class="w ks">she</span><span class="w r">watching TV?</span></div>
+  </div>
+  <p class="cap">To be встаёт вперёд сам, и когда он главный глагол (Are you happy?), и когда он помощник во времени (Am I sleeping? Was she watching TV?). Другой помощник ему не нужен: <s>Do you are happy?</s> → <b>Are you</b> happy?</p>
+ </section>
+
+ <section class="vz km"><div class="vz-head"><b>Modal verbs</b><span>can / could / must / should / may / might / would…</span></div>
+  <div class="fm"><span class="w km first">Can / Could / Must / Should / May…</span><span class="pl">+</span><span class="w ks">кто</span><span class="pl">+</span><span class="w kv">глагол</span><span class="pl">+</span><span class="w r">…?</span></div>
+  <div class="lines">
+   <div class="ln"><span class="w km first">Can</span><span class="w ks">you</span><span class="w kv">swim?</span></div>
+   <div class="ln"><span class="w km first">May</span><span class="w ks">I</span><span class="w kv">go out?</span></div>
+   <div class="ln"><span class="w km first">Should</span><span class="w ks">you</span><span class="w kv">wear</span><span class="w r">a school uniform?</span></div>
+  </div>
+  <p class="cap">Модальному глаголу помощник тоже не нужен: <s>Do you can swim?</s> → <b>Can you</b> swim?</p>
+ </section>
+
+ <p class="grp"><b>Специальные вопросы</b> · ответ — информация</p>
+
+ <section class="vz kq"><div class="vz-head"><b>Special questions</b><span>what / when / where / who / how / which…</span></div>
+  <div class="fm"><span class="w kq first">Вопросительное слово</span><span class="pl">+</span><span class="w kh">общий вопрос</span><span class="pl">+</span><span class="w r">…?</span></div>
+  <div class="lines one">
+   <div class="ln"><span class="w kq first">What</span><span class="w kh">do</span><span class="w ks">you</span><span class="w kv">like doing</span><span class="w r">in your free time?</span></div>
+   <div class="ln"><span class="w kq first">Where</span><span class="w kb">is</span><span class="w ks">John?</span></div>
+   <div class="ln"><span class="w kq first">How</span><span class="w kb">are</span><span class="w ks">you?</span></div>
+  </div>
+  <p class="cap">Вопросительное слово встаёт <b>перед</b> общим вопросом, а дальше всё как выше: Do you like…? → <b>What</b> do you like…?</p>
+ </section>
+
+ <section class="vz ks"><div class="vz-head"><b>Who / what question</b><span>вопрос к подлежащему: кто? что?</span></div>
+  <div class="fm"><span class="w ks first">Who / What</span><span class="pl">+</span><span class="w kv">глагол</span><span class="pl">+</span><span class="w r">…?</span></div>
+  <div class="lines">
+   <div class="ln"><span class="w ks first">Who</span><span class="w kv">sings</span><span class="w r">the song?</span></div>
+   <div class="ln"><span class="w ks first">What</span><span class="w kv">happened?</span></div>
+   <div class="ln"><span class="w ks first">What</span><span class="w kv">made</span><span class="w r">you laugh?</span></div>
+  </div>
+  <p class="cap">Who / What здесь стоит на месте «кто», поэтому <b>помощник не нужен</b>, а глагол как в утверждении: Who <b>sings</b>? (не <s>Who does sing?</s>)</p>
+ </section>
+
+ ${vzTip('surik', `<b>Сравни два вопроса с who.</b><br>Who <b>loves</b> you? — Кто тебя любит? (спрашиваем, кто действует: без помощника)<br>Who <b>do</b> you love? — Кого ты любишь? (спрашиваем про дополнение: с помощником)`)}
+ <div class="vz-tip trap"><p><b>Главные ловушки.</b><br><s>Where you live?</s> → Where <b>do</b> you live? Забыли помощника.<br><s>Do you are tired?</s> → <b>Are</b> you tired? Лишний помощник.<br><s>Does she likes tea?</s> → Does she <b>like</b> tea? После does глагол без -s.</p></div>`;
 const VISUALS = {
+  'a2-questions': VZ_QS,
   'a1-wo': VZ_WO,
   'a1-be': VZ_TOBE,
   'a1-a': `<div class="vz-wrap">${VZ_A}${vzTip('surik', '<b>a / an</b> произошёл от слова <i>one</i> — «один». Поэтому он только с тем, что можно посчитать по одной штуке.')}</div>`,
